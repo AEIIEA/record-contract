@@ -1,0 +1,168 @@
+{
+  "about": "The checker's releases (the owner, 30 Oct 2026): each release's number; the SHA-256 of its one-file build (shared/assurance/browser/aeiiea-verify.browser.js, served at /verify/aeiiea-verify.browser.js); the published schemas it applies, by their SHA-256; the witness's native reader it ships, by its toolchain and the SHA-256 of its module and runtime script; from 0.3.1, the versions of the written contract it knows (contracts: a record names the one it was made under in contractVersion, G4; 0.3.0 read none); what changed, in plain words; and, once it is live, when it took effect, the SHA-256 of the commit-to-snapshot map it was released with, and the code commit it was promoted from. A new minor at each stop of the core sitting that changes what a check accepts or refuses, a patch where no result changes; 1.0 when the spec is public and an outside verifier agrees. It is the checker's number, not the verification profile's: the profile's version moves only with the profile.",
+  "before": "Until stop 1 the checker called itself 0.2.0 (from 13 Oct 2026), and its code changed under that number; for those deploys, each deploy's own code, by its commit, is the record of what ran.",
+  "releases": [
+    {
+      "version": "0.3.0",
+      "stop": 1,
+      "fingerprint": "sha256:ceb5fa93d312be0a455c2c83180bb96ea6928c1f12d268ce9ec52ac071cb95d0",
+      "schemas": {
+        "envelope.schema.json": "sha256:bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+        "index-line.schema.json": "sha256:bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41"
+      },
+      "witnessReader": {
+        "toolchain": "go1.27.3",
+        "module": "sha256:d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
+        "runtime": "sha256:0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+      },
+      "changes": [
+        "A key part that isn't text no longer becomes the text \"undefined\": the key check fails (G29).",
+        "A lookup reads a value's own members, never names every object inherits (G31).",
+        "generatedAt must be an ISO date-time naming a real day and time (G11); an index line's timestamp must name a real day (G28).",
+        "The checksum list must be sorted, name each file once and end with a line break (G26).",
+        "JSON of the wrong shape (an array, null, a number where an object is meant) is refused by its file's own code, never read as an object (G30).",
+        "JSON is read strictly: bytes that aren't UTF-8, or a member named twice, are refused (G10).",
+        "The index line must be carried in its own day's file, or the commitment check fails index_line_misfiled (G7).",
+        "The witness's native reader (verify.wasm) built with Go 1.27.3: crypto/x509 refuses the known compromised intermediates that 1.27.0 lacked (GO-2026-6809, found by the dependency check)."
+      ],
+      "effectiveAt": "2026-11-02T16:42:46Z",
+      "map": "sha256:7e1f76b871ee53e165328cbb498ea561608f3282b43176c3ee1ea74c9032db16",
+      "codeCommit": "24b85490e06981dc0097644936689d1a9dec88c3"
+    },
+    {
+      "version": "0.3.1",
+      "stop": 2,
+      "fingerprint": "sha256:d053e83afa3ddcb663924c1f5d1e92d6e0f0905789873081cf192468d5be3dcb",
+      "schemas": {
+        "envelope.schema.json": "sha256:bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+        "index-line.schema.json": "sha256:bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41"
+      },
+      "witnessReader": {
+        "toolchain": "go1.27.3",
+        "module": "sha256:d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
+        "runtime": "sha256:0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+      },
+      "contracts": [
+        "0.2.0"
+      ],
+      "changes": [
+        "No check accepts or refuses anything it didn't in 0.3.0. Which kinds of record exist, and each kind's run types, sources, profile and schemas, are read from one registry (shared/assurance/kinds.js), the rows the harness and the Explorer read too (G1, G2, G5). A row whose profile this checker does not run at that version is not registered, and its records are reported as such.",
+        "The debate kind's own rules are its profile's, never the core's: its commit-to-snapshot map, its carried snapshot, check 6's one claim taken as a hypothesis, its sentences and its capability (G18, G25). Every result checked under a profile is as it was; a result no profile resolved a commit for (no profile for its kind, or a record not read) names no map (map: null), where it named the verifier's own.",
+        "A checker implementing only the core is defined (the spec's Q1, G18): --core-only runs the nine core checks, holds the record to its kind's schemas from its registry row, compares in check 6 every member the core derives, and reports each check of the kind's profile not checked with its own code, core_only (\"not recomputed: this checker implements the core only\"), as it does checks 6 and 8 where the core's part agrees and the profile's is left. So it never passes a kind that has a profile; on every check it runs, its status is the full checker's; and where the two verdicts differ, every failing check in the full result is one it skipped. The full checker's results are as they were.",
+        "Each result names the version of the written contract its record says it was made under (G4): the record's own contractVersion, MAJOR.MINOR.PATCH, where draft 0.2 is 0.2.0, the one version this release knows. A record that names none is undeclared, \"Contract version: not stated in the record\", never inferred (every debate record, until its next envelope version at stop 3); one this release doesn't know is unknown, \"Contract version 9.9.9: not one this checker knows\". No verdict turns on it."
+      ],
+      "effectiveAt": "2026-11-10T21:29:49Z",
+      "map": "sha256:a0c0133447c8c44b5e9d2c0274c260ecaa4c026e895819c473a78dd49445f167",
+      "codeCommit": "9f1e5441123ec629dcf02ff6a3dfc6519ef8fbf9"
+    },
+    {
+      "version": "0.4.0",
+      "stop": 3,
+      "fingerprint": "sha256:fa2a1a27bfeffaffee91ce63a3020ad869d2939ae02456fc05d2d26257a6e2e5",
+      "schemas": {
+        "envelope.schema.json": "sha256:bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+        "index-line.schema.json": "sha256:bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41"
+      },
+      "witnessReader": {
+        "toolchain": "go1.27.3",
+        "module": "sha256:d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
+        "runtime": "sha256:0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+      },
+      "contracts": [
+        "0.2.0"
+      ],
+      "changes": [
+        "Each result carries the record's history, as far as the checker states it (F-28, step 1a): the rules bundle.json says the record was made under, as its statement, never checked as true; the rules these checks ran under; and that when the record was made, and which rules it was entitled to, are not established. Beside the verdict, never changing it. Where check 6's comparison held only under bundle.json's own claim about a commit the checker's map doesn't cover (G27), the result names that claim, not established.",
+        "Each record is read by its own sealed schemaVersion (F-28, step 1c): its kind lists every schema version it has published, each with its pinned pair, and the checker and the exporter take the pair the record's version names; a version the list doesn't hold is refused at the schema check, schema_version_unlisted, and not packed. The checks still come from the profile alone; the profile names no schemas. Every debate record says 1.3.0, the one version listed, read by the pair it always was.",
+        "Check 6 judges a bundle against its own format (F-28, step 1b): where bundle.json differs from what today's profile derives from the carried bytes, the checker tries the frozen derivations it holds for that format, one for each released profile version, each pinned by SHA-256 and never edited. Only where one reproduces bundle.json exactly does the difference pass, and each member it differs in is said in the result's history: what the bundle's version derived, and what today's derives. bundle.json naming a version chooses nothing; anything else fails, as before; the verdict is today's checks'. Bundles made under 0.2.0, the profile in force, show no differences."
+      ],
+      "effectiveAt": "2026-11-13T18:05:06Z",
+      "map": "sha256:77522da2e450ce2636709c0a8bcf2f42768d2ea0a2976d042cc783e4e0bda4e4",
+      "codeCommit": "11216009893527dfe3ab30eb484d2d8942a28fd6"
+    },
+    {
+      "version": "0.5.0",
+      "stop": 4,
+      "fingerprint": "sha256:d65624254d01d30203a168ec9417841390c2ad54bf01bec4c00edae5dde632f6",
+      "schemas": {
+        "envelope.schema.json": "sha256:bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+        "index-line.schema.json": "sha256:bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41"
+      },
+      "witnessReader": {
+        "toolchain": "go1.27.3",
+        "module": "sha256:d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
+        "runtime": "sha256:0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+      },
+      "contracts": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "changes": [
+        "A refused input's result carries its own history entry: nothing stated, nothing ran, and the sentence that no rules were reached (stop 4, unit 1; the outside read of stop 3, fresh Codex 4 and ChatGPT S3-01). No verdict moves.",
+        "Where check 6 finds bundle.json equal to the derivation of an older profile this checker holds, the result says so in those words, the key `reproduces` naming that derivation, never that the record was made under it (the outside read of stop 3, review 3). No bundle takes this path while 0.2.0 runs.",
+        "A record's own links (G23): `relations`, inside its sealed bytes, each `{ type, target: { sha256 } }`, two types closed, derivedFrom and partOf. Bundle format 0.3, known from this release, is 0.2 plus the record's links, derived into bundle.json's relations, the targets carried under linked/ by their SHA-256, and the maker's statement of why any is not carried (notCarried). Check 8 holds them: a malformed link, a carried target whose bytes don't hash to its name, a carried file no link names, a malformed statement of what is not carried, a 0.2 bundle with links or a linked file, and a 0.3 bundle whose record has none each fail, each with its own code; a link whose target is not carried is not checked, never passed, its stated reason shown as a statement not checked. A record without links, or with an empty list of them, every debate record, is bundled and read as before. The v0.1 vector n06 (a bundle labelled 0.3) now fails at check 8, relations_absent, not at check 1: superseded by s19.",
+        "Three kinds registered, not live, each checked by the core alone, by design (stop 4, unit 4; the design session's answers 1 and 4): source_capture, reading and model_snapshot, each with its own two schemas, whose envelope requires contractVersion from the kind's first record. A record of one passes when every core check passes, its links included: its profile check passes, code core_by_design, and the result says what that pass establishes and what it does not. A row naming a profile the checker does not hold stays profile_missing, partial. The writer, the exporter and the Explorer refuse a kind not live. The schema evaluator knows minItems (a reading links to at least one receipt); no schema published before uses it. No debate result moves.",
+        "The written contract's 0.3.0 (the design session, 15 Nov): 0.2.0 plus a record's links, by fingerprint, the two types; this release knows 0.2.0 and 0.3.0. A number means one shape to every checker, so check 8 fails a record carrying links that declares no contract version, or one before 0.3.0: relations_need_newer_contract, before anything of the bundle is read. An empty list carries none. The new kinds' records declare 0.3.0: the sitting's vectors s20 to s31, whose records declare 0.2.0, are made again as s32 to s43, the same results; s20 to s31 stay as made, superseded, their bundles failing check 8 with that code where they carry links. The debate's records declare nothing and carry no links: no debate result moves.",
+        "A contract version this release doesn't know is said, never passed (the design session, 15 Nov): a record declaring one is at most partial, check 8 not checked, contract_unknown, its reason naming the version and that whatever it adds is not checked; a failure there still fails. The vectors s44 (a receipt with links, declaring 0.4.0) and s45 (a refusal with none, declaring 1.0.0), both partial. Undeclared, 0.2.0 and 0.3.0 unchanged: no debate result moves."
+      ],
+      "effectiveAt": "2026-11-16T22:32:00Z",
+      "map": "sha256:4d23086f0826ecad16ce3fca4a2869e9d64690c48a12f147d0c2677142abc674",
+      "codeCommit": "769e5cc221f5ff81867fdaf15ca1b32bd6e16c9e"
+    },
+    {
+      "version": "0.6.0",
+      "stop": 5,
+      "fingerprint": "sha256:6353a8520032a4a720e262352aa3e007931285dc4747da6c9831ee2becd37daa",
+      "schemas": {
+        "envelope.schema.json": "sha256:bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+        "index-line.schema.json": "sha256:bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41"
+      },
+      "witnessReader": {
+        "toolchain": "go1.27.3",
+        "module": "sha256:d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
+        "runtime": "sha256:0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+      },
+      "contracts": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "changes": [
+        "The maker states a target not carried once (stop 5a, unit 1; the outside read of stop 4, Codex F1): where two links of different types name one target, bundle.json's notCarried holds one entry for it, at its first link, and the checker, which fails a target stated twice (not_carried_malformed), reads it as before. The vector s46 (a receipt whose derivedFrom and partOf name one target, not carried) is partial, check 8 not checked, link_not_carried. No verdict of the checker moves; no debate result moves.",
+        "Each sitting vector's bundle carries the checker number it was made under (0.2.0 for the eight made at step 2, s01 to s17; 0.5.0 for s20 to s45; 0.6.0 for s46), and the maker's --check fails on any file that differs or is missing, where it only printed before (stop 5a, unit 1). The vectors' results are unchanged.",
+        "Each kind's row names the version from which its records' keys are made from the record itself, and the field holding its sealed time (sealedKeys; stop 5, unit 2, the design session's answer 2, 17 Nov): the debate kind's from 1.4.0, its exportedAt; the kinds not live, none yet. The writer names a record by it from this release; check 5 reads it with 1.4.0 (unit 3). No version a stored record holds takes it: no verdict moves.",
+        "Debate records sealed at 1.4.0 are read (stop 5a, unit 3, G4; the design session's answer 4, 17 Nov): the debate kind lists 1.4.0, its envelope requiring contractVersion and exportedAt in its exact form (sha256:adc721c0…, published 18 Nov), its line the one published with the first pair; and check 5 rebuilds a 1.4.0 record's filename from its own bytes (its slug, the first 16 hex of its seal, its exportedAt), with the writer's very function, now in kinds.js. The schemas this entry names stay the core's and the 1.3.0 records'. Every 1.3.0 record reads as before: no verdict of a stored record moves."
+      ],
+      "effectiveAt": "2026-11-21T13:59:34Z",
+      "map": "sha256:0303fba1b19ac1e28ee0d69f1f637ab33d0352f4f672c1a5b567fe903451abbd",
+      "codeCommit": "5d98fad8f7c2bcf6ec89c97fd6bda8384a0ca191"
+    },
+    {
+      "version": "0.7.0",
+      "stop": 5,
+      "fingerprint": "sha256:f45c18254284419d2e4eadb53bfe49161bad7c13646335282dcaf3033f705b2b",
+      "schemas": {
+        "envelope.schema.json": "sha256:bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+        "index-line.schema.json": "sha256:bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41"
+      },
+      "witnessReader": {
+        "toolchain": "go1.27.3",
+        "module": "sha256:d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
+        "runtime": "sha256:0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+      },
+      "contracts": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "changes": [
+        "Check 6 takes nothing of bundle.json's on trust (G27 removed at contract 0.3.0; the owner, 18 Nov; stop 5b; the spec's §6.4, check 6, step 5): where this checker's map does not cover the record's commit, the four members the profile derives from the resolution (assurance.instrumentMatch, provenance.instrument, verification.verdict, verification.codes) are left out on both sides, unread, and every other member compared, in formats 0.2 and 0.3; the check is not_checked, resolution_not_covered, or fail, projection_mismatch where a compared member differs and no held derivation reproduces the compared members (for format 0.2, step 7 tried over the members step 5 compares; the spec's ad5299b7, 22 Nov: one that reproduces them leaves the check not_checked, its differences in the history). Before, a 0.2 bundle was compared under bundle.json's own claim of the commit's snapshot, named in the result's history as not established, and a 0.3 bundle compared in full, so a right one failed. The history entry's claims are empty, kept so its shape does not change. No verdict of a stored record moves: source is already unresolved where the map does not cover, and with the lab's map no record in the archive is in that state.",
+        "The checksum list's bytes are read as strictly as the JSON files are (G32; the owner, 18 Nov; stop 5b; the spec's §6.2): bytes that are not UTF-8 are refused, checksums_unreadable, never decoded with U+FFFD in their place. Every list the generator writes is UTF-8: no stored bundle's result moves.",
+        "An index line's timestamp names a day only when the whole of it has the line schema's form and names a real day and time (stop 5b's outside read; the design session, 22 Nov): one real for its first nineteen characters and something else after names no day, in checks 3 and 6 and the record-to-witness walk alike, where before it named that day whatever followed. The line schema already refused such a timestamp at check 7, so no verdict moves, and every line in the archive has the schema's form.",
+        "A file in a bundle whose name is not UTF-8 is a file the checksum list does not name: checksums_mismatch, in a folder and in a dropped archive alike, its name never decoded with U+FFFD in its place (stop 5b's outside read; the design session, 22 Nov). Before, such a folder stopped the checker with an error, and an archive's name was decoded with U+FFFD. No stored bundle holds such a name.",
+        "The record-to-witness walk refuses an input not given at its own step: the record at record_digest, where before it was refused with the line at line_parsed. A timestamp checked against a digest in place of a request is at most not_checked, never established, since its binding to a request cannot be checked (stop 5b's outside read). Neither is a step any stored result rests on."
+      ],
+      "effectiveAt": "2026-11-23T14:34:27Z",
+      "map": "sha256:b6071b95963bfbf6eb8909d7ac88d2db9a079f2f67cdeec4f89f184fb116ac58",
+      "codeCommit": "28edf1b08488f3440c5645afe33b29e52e09c013"
+    }
+  ]
+}

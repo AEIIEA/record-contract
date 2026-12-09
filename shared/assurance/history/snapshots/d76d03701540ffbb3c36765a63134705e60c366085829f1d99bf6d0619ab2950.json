@@ -1,0 +1,50 @@
+{
+  "what": "The fingerprints that identify Symposium's instrument. Regenerate only on purpose: node symposium/scripts/instrument-snapshot.js --write --note \"<decision>\". A difference between this file and the live fingerprints fails the test suite.",
+  "recordedAt": "2026-10-10T01:03:22.242Z",
+  "note": "D-027: Batch 3 of Q50 (2026-10-09); first snapshot, taken 2026-10-10 when the gate was adopted (HOW_WE_BUILD section 4)",
+  "fingerprints": {
+    "auditor": {
+      "promptHashes": {
+        "system": "sha256:e7bed551e8baeaaea460c82b1761e3d965caf565d0ebc8640a4adec941a2aeab",
+        "assessmentTemplate": "sha256:47461a0d0a8d714402aa7e38a603a63ef61667259e5ed1acabdb1f809ebe7242"
+      },
+      "validationHash": "sha256:0b688747af66f0f480297468439749a9aeeb1d740cf1dc04deb0c75fd5fd7127",
+      "samplingParams": {
+        "maxTokens": 8192,
+        "thinking": "enabled",
+        "reasoningEffort": "high",
+        "temperatureNote": "ignored-in-thinking-mode"
+      }
+    },
+    "heuristics": {
+      "engineVersion": "2",
+      "sourceHash": "sha256:0803fbd2482b4e83692db05c9af09dd246be783ff133edde0217948ca12874fe"
+    },
+    "dialogue": {
+      "systemPromptHash": "sha256:b47cf3f04e734dce1b1a9778c7b64a25681df05430ff6124fed4361c0f37b3b8",
+      "turnPromptHash": "sha256:0fe91d6a0d66a87f8b6ddfe04945f87197f861992c9529ab4ba5e684a76ca0cd",
+      "tokenPolicy": {
+        "maxTokensPerTurn": 150,
+        "maxTokensByModel": {
+          "deepseek": 150,
+          "mistral": 250,
+          "gptoss": 150,
+          "gemini": 150,
+          "qwen": 150,
+          "haiku": 150,
+          "sonnet": 150,
+          "gptmini": 150
+        },
+        "maxTokensCeiling": 350,
+        "adaptiveTokenStep": 50,
+        "truncationThreshold": 0.95,
+        "truncationWindow": 4,
+        "truncationTrigger": 3,
+        "maxTurnsPerConversation": 50
+      }
+    },
+    "narrator": {
+      "systemPromptHash": "sha256:446fdf2b52ef96de915ed515a3122a2dfc4d9d98b6f157794025ac2de75c1dc7"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "mapVersion": "0.1",
+  "path": "symposium/src/instrument-fingerprints.json",
+  "scope": {
+    "heads": [
+      "37b9952a39870ad6a68b3719e8d102a752dcf713"
+    ],
+    "rule": "an excerpt for tests, not a map promote.sh writes: the three commits the fixture records name, each entry confirmed against the repository history by shared/assurance/test/resolve.test.js"
+  },
+  "commits": {
+    "37b9952a39870ad6a68b3719e8d102a752dcf713": "f26bbaf477edf550aa5f44795e12c2bed96f6081a7b7c1642c81e3622a42a2e3",
+    "4c20fee6da7042085cb2b376f7c44e3ef44c541a": "90cb4b420b46ff255ff3fd85e72ed2085b3b59c38c56ed55eb556a8a5ec3ecb4",
+    "dae276f9356be68f9ec11814d0c460ab08fbecfb": "absent"
+  }
+}

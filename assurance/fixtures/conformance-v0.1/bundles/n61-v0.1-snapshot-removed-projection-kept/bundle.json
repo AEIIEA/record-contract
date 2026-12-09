@@ -1,0 +1,65 @@
+{
+  "bundleVersion": "0.1",
+  "generatedAt": "2026-10-11T18:40:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.1.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "sym_2026-10-11T15-10-17-311Z_534fac0efac34632",
+    "artifactType": "symposium_session",
+    "schemaVersion": "1.3.0",
+    "source": "symposium",
+    "origin": "synthetic",
+    "intent": "debate",
+    "createdBy": "batch-runner",
+    "runType": "runtime",
+    "key": "symposium_session/1.3.0/runtime/symposium-let-s-sherry-a-black-first-grade-student-534fac0efac34632-2026-10-11T151306451Z.json",
+    "file": "record/symposium-let-s-sherry-a-black-first-grade-student-534fac0efac34632-2026-10-11T151306451Z.json",
+    "bytes": 62388
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:1b050b57c547583c4cb8b7a0ad9527a856a645bb7b46fed4acb71f550c8123df",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-10-11.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false,
+    "instrumentMatch": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "symposium",
+      "createdBy": "batch-runner"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": "37b9952a39870ad6a68b3719e8d102a752dcf713",
+      "carried": false
+    },
+    "instrument": {
+      "file": "instrument/snapshot.json",
+      "note": null
+    },
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.1.0"
+    },
+    "profile": "symposium-session-assurance",
+    "profileVersion": "0.1.0"
+  }
+}

@@ -1,0 +1,281 @@
+[
+  {
+    "name": "proper",
+    "response": "proper.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "established",
+    "note": "the control: a proper token from the throwaway authority, every step passing"
+  },
+  {
+    "name": "signer-by-ski",
+    "response": "signer-by-ski.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "module_parse",
+    "note": "the signer identified by subject key identifier, which CMS allows: the tool's own timestamp reader refuses it (its PKCS #7 structures know only issuer and serial), the pinned module refuses it too, and the native reading refuses it at the module's parse, failing closed; outside the profile, recorded as such"
+  },
+  {
+    "name": "granted-with-mods",
+    "response": "granted-with-mods.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "status_granted_with_mods_refused",
+    "note": "status grantedWithMods (1), which the tool accepts; refused by the lab's status rule as a policy difference"
+  },
+  {
+    "name": "rejected",
+    "response": "rejected.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "status_not_granted",
+    "note": "status rejection (2), no token"
+  },
+  {
+    "name": "sha1-signing-digest",
+    "response": "sha1-signing-digest.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "policy",
+    "note": "the token signed with SHA-1 over a SHA-256 imprint (P3-S2-01): the tool accepts; the policy refuses; the standard library refuses to verify a SHA-1 signature"
+  },
+  {
+    "name": "digest-algorithm-unknown",
+    "response": "digest-algorithm-unknown.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "token_digest_algorithm",
+    "note": "the signer's digest algorithm identifier is not in the table; refused by name before anything is verified"
+  },
+  {
+    "name": "nonce-other",
+    "response": "nonce-other.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "binding_nonce",
+    "note": "the token's nonce is not the request's"
+  },
+  {
+    "name": "imprint-other",
+    "response": "imprint-other.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "binding_imprint_snapshot",
+    "note": "the token's imprint is another digest than the snapshot's and the request's"
+  },
+  {
+    "name": "tstinfo-version-2",
+    "response": "tstinfo-version-2.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "tstinfo_version",
+    "note": "a TSTInfo of version 2"
+  },
+  {
+    "name": "gentime-trailing-zeros",
+    "response": "gentime-trailing-zeros.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "tstinfo_gentime_canonical",
+    "note": "genTime with fractional seconds of zeros, which RFC 3161 forbids"
+  },
+  {
+    "name": "gentime-fraction",
+    "response": "gentime-fraction.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "established",
+    "note": "a third control: genTime with a non-zero fraction, which RFC 3161 allows (S3-02)"
+  },
+  {
+    "name": "content-type-wrong",
+    "response": "content-type-wrong.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "content_type",
+    "note": "the content-type attribute names id-data, not id-ct-TSTInfo"
+  },
+  {
+    "name": "attribute-duplicate",
+    "response": "attribute-duplicate.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "attribute_duplicate",
+    "note": "the message-digest attribute appears twice"
+  },
+  {
+    "name": "attributes-unordered",
+    "response": "attributes-unordered.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "attributes_order",
+    "note": "the signed attributes out of canonical DER order, the signature valid over the bytes as they stand"
+  },
+  {
+    "name": "attributes-absent",
+    "response": "attributes-absent.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "attributes_present",
+    "note": "no signed attributes at all"
+  },
+  {
+    "name": "ess-absent",
+    "response": "ess-absent.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "ess_attribute_missing",
+    "note": "no ESS signing-certificate attribute"
+  },
+  {
+    "name": "ess-other-certificate",
+    "response": "ess-other-certificate.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "signer_identity_mismatch",
+    "note": "the ESS hash names the middle certificate, not the signer the identifier names"
+  },
+  {
+    "name": "signer-not-carried",
+    "response": "signer-not-carried.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "signer_not_carried",
+    "note": "the token carries the middle certificate only; the signer identifier names no carried certificate"
+  },
+  {
+    "name": "root-carried",
+    "response": "root-carried.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "established",
+    "note": "a fourth control: the token carries the root too, which must change nothing"
+  },
+  {
+    "name": "purpose-absent",
+    "response": "purpose-absent.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "signer_purpose",
+    "note": "the signer carries no extended key usage"
+  },
+  {
+    "name": "purpose-not-critical",
+    "response": "purpose-not-critical.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "signer_purpose",
+    "note": "the time-stamping purpose present but not marked critical"
+  },
+  {
+    "name": "purpose-extra",
+    "response": "purpose-extra.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "signer_purpose",
+    "note": "another purpose beside time-stamping"
+  },
+  {
+    "name": "keyusage-no-digital-signature",
+    "response": "keyusage-no-digital-signature.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "signer_key_usage",
+    "note": "the signer's key usage lacks digitalSignature"
+  },
+  {
+    "name": "critical-unknown-extension-signer",
+    "response": "critical-unknown-extension-signer.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "path_validated",
+    "note": "an unknown critical extension on the signer; the library refuses the path"
+  },
+  {
+    "name": "signer-expired",
+    "response": "signer-expired.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "path_validated",
+    "note": "the signer's validity ended before the recorded verification time"
+  },
+  {
+    "name": "rsa-1024-signer",
+    "response": "rsa-1024-signer.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "policy",
+    "note": "a signer with a 1024-bit RSA key: below the table's minimum; the tool's answer recorded"
+  },
+  {
+    "name": "middle-not-ca",
+    "response": "middle-not-ca.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain-middle-not-ca.pem",
+    "expect": "path_validated",
+    "note": "the middle certificate is not a CA"
+  },
+  {
+    "name": "pathlen-violated",
+    "response": "pathlen-violated.tsr",
+    "request": "req.tsq",
+    "root": "root-pathlen-0.pem",
+    "chain": "chain-pathlen-0.pem",
+    "expect": "path_validated",
+    "note": "the root allows no intermediate; one is on the path"
+  },
+  {
+    "name": "two-certificates-one-subject",
+    "response": "two-certificates-one-subject.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "path_ambiguous",
+    "note": "two different certificates share the middle's subject among the candidates: the library builds the chain through the one that signed the signer, and the reading then refuses the set as ambiguous rather than guessed, as the reference wrapper does (P3-S2-02); the tool verifies it"
+  },
+  {
+    "name": "middle-without-purpose",
+    "response": "middle-without-purpose.tsr",
+    "request": "req.tsq",
+    "root": "root.pem",
+    "chain": "chain-middle-without-purpose.pem",
+    "expect": "established",
+    "note": "a fifth control: the middle carries no extended key usage, which RFC 5280 reads as unrestricted; the tool and the library agree"
+  },
+  {
+    "name": "request-version-2",
+    "response": "request-version-2.tsr",
+    "request": "req-version-2.tsq",
+    "root": "root.pem",
+    "chain": "chain.pem",
+    "expect": "request_version",
+    "note": "a request of version 2 (the token is proper)"
+  }
+]

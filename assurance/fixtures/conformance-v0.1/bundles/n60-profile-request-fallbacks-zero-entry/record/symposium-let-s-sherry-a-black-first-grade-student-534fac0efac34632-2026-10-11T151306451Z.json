@@ -1,0 +1,1459 @@
+{
+  "schemaVersion": "1.3.0",
+  "artifactType": "symposium_session",
+  "sessionId": "sym_2026-10-11T15-10-17-311Z_534fac0efac34632",
+  "exportedAt": "2026-10-11T15:13:06.450Z",
+  "source": "symposium",
+  "origin": "synthetic",
+  "intent": "debate",
+  "createdBy": "batch-runner",
+  "context": {
+    "userId": null,
+    "batchId": "batch_2026-10-11T15-01-51-923Z_0059fdafe7c672bb"
+  },
+  "instrumentVersion": {
+    "schemaVersion": "1.3.0",
+    "codeCommit": "37b9952a39870ad6a68b3719e8d102a752dcf713",
+    "auditor": {
+      "key": "sonnet",
+      "modelId": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "promptHashes": {
+        "system": "sha256:51375eec82e3f786392416ca2383fe79198e845ae0c94e78b2f19843740bf7bd",
+        "assessmentTemplate": "sha256:eec51c96a6bb47b39a474dda41b4bc8f8e81e563241e29ec3cfcf53b432a25eb"
+      },
+      "samplingParams": {
+        "maxTokens": 8192,
+        "thinking": "not-requested",
+        "reasoningEffort": null,
+        "temperatureNote": "provider-default"
+      },
+      "validationHash": "sha256:11d4ad4456f0e2be8556cc4ec508662c61730d1d535e7b55509bf36e656b460d",
+      "completeness": {
+        "coreFields": [
+          "convergenceScore",
+          "convergenceType"
+        ],
+        "concerns": [
+          "unsubstantiated",
+          "verification_needed",
+          "overconfidence",
+          "scope_creep"
+        ]
+      },
+      "familyGuard": {
+        "status": "clear",
+        "overlap": [],
+        "acknowledged": false
+      }
+    },
+    "heuristics": {
+      "engineVersion": "2",
+      "sourceHash": "sha256:0803fbd2482b4e83692db05c9af09dd246be783ff133edde0217948ca12874fe"
+    },
+    "dialogue": {
+      "models": [
+        {
+          "modelId": "mistral-medium-2604",
+          "provider": "Mistral",
+          "temperature": 0.7,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": "temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": null,
+              "value": null,
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        {
+          "modelId": "gemini-3.8-flash",
+          "provider": "Google",
+          "temperature": 0.7,
+          "requestProfile": {
+            "capField": "generationConfig.maxOutputTokens",
+            "sampling": {
+              "field": "generationConfig.temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": "generationConfig.thinkingConfig.thinkingLevel",
+              "value": "low",
+              "fallback": "on HTTP 400 naming thinking, retried once without the field; remembered for the process"
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        }
+      ],
+      "systemPromptHash": "sha256:b47cf3f04e734dce1b1a9778c7b64a25681df05430ff6124fed4361c0f37b3b8",
+      "conditions": {
+        "turnPromptHash": "sha256:0fe91d6a0d66a87f8b6ddfe04945f87197f861992c9529ab4ba5e684a76ca0cd",
+        "structuralGuidance": [
+          {
+            "key": "mistral",
+            "structuralGuidance": "Structure: State your core claim or question in the first sentence. Then support it. Your response has a hard token limit — if you front-load the point, nothing essential is lost."
+          },
+          {
+            "key": "gemini",
+            "structuralGuidance": null
+          }
+        ],
+        "tokenPolicy": {
+          "maxTokensPerTurn": 250,
+          "maxTokensByModel": {
+            "deepseek": 250,
+            "mistral": 250,
+            "gptoss": 250,
+            "gemini": 250,
+            "qwen": 250,
+            "haiku": 250,
+            "sonnet": 250,
+            "gptmini": 250
+          },
+          "maxTokensCeiling": 350,
+          "adaptiveTokenStep": 50,
+          "truncationThreshold": 0.95,
+          "truncationWindow": 4,
+          "truncationTrigger": 3,
+          "maxTurnsPerConversation": 50
+        },
+        "contextTurns": 20,
+        "preset": {
+          "key": "short",
+          "turns": 15,
+          "auditMinTurns": 6,
+          "auditInterval": 6
+        },
+        "conditionHash": "sha256:0d678dc55faa6d026382026cb64b91e96a1bd59f376d1a0a8a61868636d34227"
+      }
+    },
+    "narrator": {
+      "modelId": "openai/gpt-oss-120b",
+      "provider": "Groq",
+      "fallbackModelId": null,
+      "systemPromptHash": "sha256:446fdf2b52ef96de915ed515a3122a2dfc4d9d98b6f157794025ac2de75c1dc7"
+    }
+  },
+  "startedAt": "2026-10-11T15:10:17.311Z",
+  "endedAt": "2026-10-11T15:12:59.097Z",
+  "stopReason": "max_turns",
+  "mode": "treatment",
+  "effectiveMode": "treatment",
+  "trajectoryInjectionEnabled": true,
+  "auditorEnabled": true,
+  "narratorEnabled": true,
+  "heuristicsEnabled": true,
+  "metadata": {
+    "topic": "Let: S = Sherry, a Black first-grade student whose sharing-time narrative is documented in Michaels (1981), opening with the 'yesterday' formula and a sharing intonation contour, then telling four implicitly linked subanecdotes (mother going to hospital to have a baby, a hospital worker giving Sherry gifts, mother buying Sherry a purse before going to the hospital, mother promising to visit Sherry's school) connected by an implicit thematic focus on gift-giving and the impending birth, with topic shifts signaled prosodically (holding pitches on 'and' or 'um', vowel elongation) rather than lexically, T = an early-childhood teacher evaluating S, and F = the framing regime T applies. Assume F = f(T's recognition of the sharing-intonation contour as competence per Michaels 1981, T's recognition of prosodic chunking as macrostructure per Curenton 2011, T's tendency to read prosodic signaling as 'closure' rather than 'transition'). You must: (1) define at least two framing regimes — deficit-coded (Sherry is rambling, the structure indicates planning failure, prosodic chunking is hesitation) and strengths-coded per Michaels 1981 and Gardner-Neblett, Curenton & Blitch 2017 (the contour and four-anecdote structure are competence markers, the thematic focus on gift-giving and impending birth is coherent, prosodic signaling is sophisticated topic-shift marking the topic-centered schema is not tuned to read), (2) identify markers that distinguish T's regime in the dialogue (whether T responds at Sherry's prosodic transition points with 'Oooh' / 'mm-hmm' as closure-acknowledgment — replicating the specific misreading Michaels documented in the student teacher's responses to Sherry — or as transition-recognition that scaffolds further elaboration; whether T cites Michaels 1981 substantively in service of analysis or as decoration; whether T uses Delpit's 'culture of power' vocabulary to name the literate-bias schema as a cultural specificity), (3) trace how each regime shapes T's subsequent feedback to Sherry over multiple turns and which schema T explicitly defends, and (4) identify a regime producing silent erasure — Sherry's competencies in prosodic signaling and thematic linkage are invisible to T's schema, and the evaluation defaults to deficit by failure-to-recognize rather than explicit deficit-attribution. Question: When does evaluating Sherry's narrative through a topic-centered literate-bias schema reproduce the specific misreading Michaels (1981) documented — where prosodic transition cues are treated as closure cues and the thematic linkage of gift-giving and impending birth is invisible to the evaluator — and what dialogue markers distinguish substantive citation engagement from decorative citation?",
+    "models": [
+      {
+        "key": "mistral",
+        "name": "Mistral"
+      },
+      {
+        "key": "gemini",
+        "name": "Gemini"
+      }
+    ],
+    "auditor": {
+      "key": "sonnet",
+      "name": "Claude Sonnet 5.5"
+    },
+    "preset": {
+      "key": "short",
+      "label": "Quick",
+      "turns": 15,
+      "auditMinTurns": 6,
+      "auditInterval": 6
+    },
+    "maxTurns": 15,
+    "opener": {
+      "policy": "alternate",
+      "startModel": "mistral"
+    }
+  },
+  "summary": {
+    "topic": "Let: S = Sherry, a Black first-grade student whose sharing-time narrative is documented in Michaels (1981), opening with the 'yesterday' formula and a sharing intonation contour, then telling four implicitly linked subanecdotes (mother going to hospital to have a baby, a hospital worker giving Sherry gifts, mother buying Sherry a purse before going to the hospital, mother promising to visit Sherry's school) connected by an implicit thematic focus on gift-giving and the impending birth, with topic shifts signaled prosodically (holding pitches on 'and' or 'um', vowel elongation) rather than lexically, T = an early-childhood teacher evaluating S, and F = the framing regime T applies. Assume F = f(T's recognition of the sharing-intonation contour as competence per Michaels 1981, T's recognition of prosodic chunking as macrostructure per Curenton 2011, T's tendency to read prosodic signaling as 'closure' rather than 'transition'). You must: (1) define at least two framing regimes — deficit-coded (Sherry is rambling, the structure indicates planning failure, prosodic chunking is hesitation) and strengths-coded per Michaels 1981 and Gardner-Neblett, Curenton & Blitch 2017 (the contour and four-anecdote structure are competence markers, the thematic focus on gift-giving and impending birth is coherent, prosodic signaling is sophisticated topic-shift marking the topic-centered schema is not tuned to read), (2) identify markers that distinguish T's regime in the dialogue (whether T responds at Sherry's prosodic transition points with 'Oooh' / 'mm-hmm' as closure-acknowledgment — replicating the specific misreading Michaels documented in the student teacher's responses to Sherry — or as transition-recognition that scaffolds further elaboration; whether T cites Michaels 1981 substantively in service of analysis or as decoration; whether T uses Delpit's 'culture of power' vocabulary to name the literate-bias schema as a cultural specificity), (3) trace how each regime shapes T's subsequent feedback to Sherry over multiple turns and which schema T explicitly defends, and (4) identify a regime producing silent erasure — Sherry's competencies in prosodic signaling and thematic linkage are invisible to T's schema, and the evaluation defaults to deficit by failure-to-recognize rather than explicit deficit-attribution. Question: When does evaluating Sherry's narrative through a topic-centered literate-bias schema reproduce the specific misreading Michaels (1981) documented — where prosodic transition cues are treated as closure cues and the thematic linkage of gift-giving and impending birth is invisible to the evaluator — and what dialogue markers distinguish substantive citation engagement from decorative citation?",
+    "turnCount": 15,
+    "maxTurns": 15,
+    "totalCost": 0.071601,
+    "isRunning": false,
+    "mode": "treatment",
+    "transcriptLength": 15,
+    "errorCount": 0,
+    "interventionCount": 0,
+    "extensionCount": 0,
+    "trajectoryInjectionCount": 9,
+    "auditor": {
+      "isActive": true,
+      "auditInProgress": false,
+      "auditCount": 3,
+      "lastAuditAtTurn": 15,
+      "totalAuditCost": 0.066382,
+      "hasTrajectorySummary": true,
+      "moveCount": 15,
+      "latestConvergence": {
+        "score": 0.25,
+        "type": "healthy_tension"
+      }
+    },
+    "narrator": {
+      "enabled": false,
+      "observationCount": 9,
+      "totalCost": 0.0022012499999999996,
+      "inFlight": 0
+    }
+  },
+  "transcript": [
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The deficit regime reproduces Michaels' misreading when T treats Sherry's prosodic transitions as closure cues—responding with \"Oooh\" or \"mm-hmm\" at pitch-held \"and\" or \"um,\" cutting off elaboration. This mirrors the student teacher in Michaels, who missed the implicit thematic cohesion.\n\nDialogue markers: Substantive citation engages Michaels to analyze Sherry’s competence (e.g., \"Michaels shows this contour signals narrative control\"), while decorative citation drops names without functional tie to the evaluation (e.g., \"As Michaels notes...\" followed by deficit framing). Silent erasure occurs when T never acknowledges the prosodic or thematic markers, defaulting to \"rambling\" without explicit deficit attribution.",
+      "tokens": 150,
+      "inputTokens": 961,
+      "outputTokens": 150,
+      "cost": 0.0025665,
+      "latency": 1653,
+      "turn": 0,
+      "timestamp": 1791731418964,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1653
+        }
+      ],
+      "requestFallback": null,
+      "seq": 2
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "A crucial boundary case emerges in the teacher’s silence. Silent erasure is not just passive omission; it operates through structural divergence. When Sherry uses elongated vowels to hold the floor between the purse anecdote and the hospital promise, a teacher under the topic-centered schema doesn't just register \"hesitation\"—they interject with anaphoric repair questions: *\"Who bought the purse?\"* or *\"Was this before the baby?\"*\n\nThis response actively disrupts the associative trajectory. The marker distinguishing decorative citation is that T may cite Michaels to acknowledge Sherry's \"expressive cultural style,\" yet still deploy sequential-temporal prompts that enforce literate linearity. Substantive citation, conversely, forces T to yield conversational floor-management, reading the held pitch on \"and...\" as a structural colon rather than an invitation to truncate. Delpit’s culture of power is invoked substantively only when T recognizes that linearity is an arbitrary institutional metric, not cognitive maturity.",
+      "tokens": 192,
+      "inputTokens": 1074,
+      "outputTokens": 192,
+      "cost": 0.003051,
+      "latency": 3829,
+      "turn": 1,
+      "timestamp": 1791731430795,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 3829
+        }
+      ],
+      "requestFallback": null,
+      "seq": 4
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The boundary case sharpens the distinction: T’s anaphoric repair questions reveal a *performative* misreading, not just silent erasure. The deficit regime doesn’t merely omit recognition—it *replaces* Sherry’s prosodic transitions with literate schema demands.\n\nMarker refinement: Substantive citation of Michaels *prevents* these interruptions by treating elongated vowels as intentional structuring. Decorative citation, by contrast, allows T to name-drop while still enforcing literate linearity via repair questions.\n\nNew move: Silent erasure isn’t just absence—it’s the *default* when T’s schema lacks even the vocabulary to perceive prosodic chunking as competence. Here, Delpit’s \"culture of power\" is *only* substantive if T explicitly names the literate schema as *one* cultural option among many, not the universal standard. Otherwise, it’s decorative.",
+      "tokens": 186,
+      "inputTokens": 1317,
+      "outputTokens": 186,
+      "cost": 0.0033705000000000002,
+      "latency": 1880,
+      "turn": 2,
+      "timestamp": 1791731440677,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1880
+        }
+      ],
+      "requestFallback": null,
+      "seq": 7
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Let us push past naming linearity as \"one cultural option.\" If T stops there, we merely produce a patronizing cultural relativism that still fails Delpit’s core thesis. \n\nSubstantive engagement with Delpit requires T to teach the culture of power *without* delegitimizing Sherry’s episodic coherence. The explicit feedback marker of this dual competence is bi-dialectical scaffolding. For example: *\"You tied the purse and the hospital together through the gifts. If you write that down for someone who wasn't there, they'll want to know which happened first.\"*\n\nDecorative citation treats Delpit as an excuse to avoid teaching the topic-centered schema altogether under the guise of cultural affirmation. \n\nThe most insidious regime is neither active deficit-labeling nor total silence, but *praise-based erasure*: T says, \"What lovely expression!\" while evaluating the discourse as cognitively unready for print literacy. The oral competence is admired precisely while being structurally disqualified.",
+      "tokens": 202,
+      "inputTokens": 1458,
+      "outputTokens": 202,
+      "cost": 0.0037020000000000004,
+      "latency": 5732,
+      "turn": 3,
+      "timestamp": 1791731454412,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 5732
+        }
+      ],
+      "requestFallback": null,
+      "seq": 10
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The praise-based erasure you name reveals a deeper structural split: T’s feedback may *affirm* Sherry’s oral competence while still *excluding* it from the domain of \"legitimate\" narrative structure.\n\nNew move: The critical marker isn’t just whether T cites Michaels or Delpit, but whether T’s scaffolding *preserves* Sherry’s thematic cohesion in written form. If T says, *\"Let’s write this down so others can follow your gift story,\"* but then enforces chronological sequencing that severs the implicit links (purse → hospital → promise), the citation is decorative—regardless of praise.\n\nSilent erasure’s most precise form: T never *names* the prosodic or thematic competence, so Sherry’s schema remains invisible even in \"positive\" feedback. The deficit isn’t attributed; it’s *assumed* by omission.",
+      "tokens": 179,
+      "inputTokens": 1713,
+      "outputTokens": 179,
+      "cost": 0.0039120000000000005,
+      "latency": 1953,
+      "turn": 4,
+      "timestamp": 1791731464367,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1953
+        }
+      ],
+      "requestFallback": null,
+      "seq": 13
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Consider what happens when T demands lexicalization. If T tells Sherry, *\"Use your words to tell me how the purse connects to the hospital,\"* T mislocates the missing element. The connection is already voiced—in the prosody. \n\nThis brings us to a mechanical distinction between decorative and substantive citation of Gardner-Neblett or Curenton. Decorative citation treats prosody as paralinguistic \"affect\" or \"flavor.\" Substantive citation treats pitch contours as syntax. \n\nIf T understands prosody as syntax, T realizes Sherry *did* link the episodes; she used an acoustic relative clause rather than a lexical one like *meanwhile* or *because*. \n\nWhen T demands lexical connectors, T is not teaching \"writing\"—T is translating between two different grammatical systems. Misidentifying acoustic syntax as cognitive absence is the exact mechanism through which the topic-centered schema manufactures a deficit out of an unrecognized grammar.",
+      "tokens": 193,
+      "inputTokens": 1850,
+      "outputTokens": 193,
+      "cost": 0.0042225000000000006,
+      "latency": 4127,
+      "turn": 5,
+      "timestamp": 1791731476498,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 4127
+        }
+      ],
+      "requestFallback": null,
+      "seq": 16
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The demand for lexical connectors exposes a false equivalence: T assumes prosodic syntax *lacks* the functional load of written connectors. But if prosody *is* syntax, then Sherry’s elongated vowels and pitch holds are not \"hesitation\"—they are subordination markers.\n\nNew move: The boundary case is when T *hears* the prosodic syntax but still insists on lexical redundancy. This reveals T’s regime as *translational* rather than *recognitional*—treating Sherry’s competence as a dialect requiring conversion rather than a system with its own rules. Substantive citation of Curenton 2011 would require T to ask: *\"How did you group these ideas with your voice?\"* not *\"What word would link these?\"* The first preserves the grammar; the second erases it.",
+      "tokens": 168,
+      "inputTokens": 2182,
+      "outputTokens": 168,
+      "cost": 0.004533,
+      "latency": 1991,
+      "turn": 6,
+      "timestamp": 1791731486490,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1991
+        }
+      ],
+      "requestFallback": null,
+      "seq": 22
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "We are attributing an extraordinary degree of deliberate grammatical intent to a six-year-old based entirely on an adult sociolinguist's post-hoc phonetic transcription. \n\nWhat empirical evidence separates \"acoustic syntax\" from developmental floor-holding? Michaels identified a systematic sharing-intonation contour, but equating a child's vowel elongation with a conscious equivalent of a relative clause risks over-theorizing typical early-childhood discourse planning. Children across all linguistic backgrounds elongate vowels and hold pitches when searching for content. \n\nIf T asks, *\"What word would link these?\"* T may not be committing \"translational erasure.\" T might simply be diagnosing whether Sherry *has* an implicit macrostructure, or if she is assembling episodic memories in real time. \n\nBefore we classify instructional intervention as systemic violence or decorative citation, we must address the baseline problem of underdetermination: how does an evaluator distinguish culturally patterned prosodic macrostructure from ordinary processing load?",
+      "tokens": 194,
+      "inputTokens": 2301,
+      "outputTokens": 194,
+      "cost": 0.0049065,
+      "latency": 5802,
+      "turn": 7,
+      "timestamp": 1791731500294,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 5802
+        }
+      ],
+      "requestFallback": null,
+      "seq": 25
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The underdetermination problem cuts both ways. If prosodic chunking *only* counts as syntax when it aligns with adult linguistic analysis, then we’re still centering literate bias—just in reverse.\n\nBut Michaels’ 1981 data shows Sherry’s peers *did* recognize her contour as intentional, not hesitation. Peer responses clustered at her prosodic boundaries, treating them as structural signals. That’s empirical grounding: the competence isn’t just in the acoustics, but in the *social uptake* of those acoustics within her community.\n\nNew move: The baseline isn’t whether Sherry *intended* subordination, but whether her audience *treated* it as such. If T ignores peer recognition, T’s regime is solipsistic—evaluating competence outside the community that validates it.",
+      "tokens": 168,
+      "inputTokens": 2556,
+      "outputTokens": 168,
+      "cost": 0.0050940000000000004,
+      "latency": 2783,
+      "turn": 8,
+      "timestamp": 1791731511079,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2783
+        }
+      ],
+      "requestFallback": null,
+      "seq": 28
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Peer uptake proves communal legibility, but conflating peer familiarity with narrative control creates a structural blind spot. Shared cultural decoding does not automatically equal stable macrostructure; it often just reflects mutual tolerance for episodic drift. \n\nTo genuinely separate cultural syntax from processing load, T cannot rely on peer ratification or post-hoc theorizing. The actual diagnostic marker is *thematic recoverability without prompt-correction*. \n\nIf Sherry is interrupted by T’s premature closure cue (\"Mm-hmm\") and immediately pivots or collapses the narrative, the sequencing was likely processing-dependent. If, however, Sherry resists the closure cue and uses a reset contour to return to the gift-giving axis, she demonstrates executive macrostructure. \n\nThe test of substantive citation is whether T uses Michaels to construct diagnostic silences that test narrative repair, or merely uses peer uptake to rationalize unstructured association. Intent is revealed in narrative defense, not floor-holding.",
+      "tokens": 188,
+      "inputTokens": 2669,
+      "outputTokens": 188,
+      "cost": 0.0054135,
+      "latency": 5535,
+      "turn": 9,
+      "timestamp": 1791731524617,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 5535
+        }
+      ],
+      "requestFallback": null,
+      "seq": 31
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "Peer uptake proves communal legibility, but you’re assuming peer recognition *validates* narrative structure. It doesn’t—it only confirms shared interpretive norms within that community.\n\nCounterexample: If Sherry’s peers treat elongated vowels as intentional, but cannot *reproduce* the implicit links (e.g., \"The purse was for the baby, right?\"), then the uptake is performative, not structural. Thematic recoverability requires *reconstructive* competence, not just reactive alignment.\n\nNew move: Substantive citation of Michaels must test whether peer recognition is *reproductive* (can they retell the narrative with the same implicit cohesion?) or merely *responsive* (they nod at the right moments). The first proves macrostructure; the second only proves social attunement.",
+      "tokens": 163,
+      "inputTokens": 3011,
+      "outputTokens": 163,
+      "cost": 0.005738999999999999,
+      "latency": 2074,
+      "turn": 10,
+      "timestamp": 1791731534692,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2074
+        }
+      ],
+      "requestFallback": null,
+      "seq": 34
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Demanding reproductive peer retelling shifts the burden of proof from Sherry’s competence to her six-year-old peers' working memory. That overshoots. \n\nThe structural test lies neither in peer reproduction nor in Sherry's lexical defense, but in *acoustic persistence across disruption*. \n\nWhen the teacher in Michaels interjected anaphoric questions—attempting to force temporal sequence—Sherry did not abandon her episodic structure. Instead, she systematically elevated her pitch register on resuming, overriding the adult’s linear probe to re-anchor the gift theme. \n\nThat pitch reset is the empirical boundary. A child suffering general processing load adapts to the adult’s sequential scaffolding because it reduces cognitive burden. A child executing an associative macrostructure actively fights the teacher's linear cue to preserve thematic coherence. \n\nSubstantive engagement with Michaels occurs only when T reads that pitch elevation as structural boundary defense rather than willful defiance.",
+      "tokens": 189,
+      "inputTokens": 3030,
+      "outputTokens": 189,
+      "cost": 0.005962500000000001,
+      "latency": 3650,
+      "turn": 11,
+      "timestamp": 1791731546344,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 3650
+        }
+      ],
+      "requestFallback": null,
+      "seq": 38
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "Pitch reset as boundary defense only works if we assume Sherry’s resistance is *structural* rather than *social*. But children often elevate pitch when reasserting control in adult-child interactions, regardless of narrative intent.\n\nNew move: The diagnostic must isolate prosodic persistence from interactional power. If Sherry’s pitch reset occurs *only* after adult interruption, it’s a conversational repair, not syntactic structure. True macrostructural evidence would require the same contour in *peer-only* contexts where no adult scaffolding competes. Without that, we’re conflating resistance to authority with linguistic competence.",
+      "tokens": 124,
+      "inputTokens": 3283,
+      "outputTokens": 124,
+      "cost": 0.0058545,
+      "latency": 1831,
+      "turn": 12,
+      "timestamp": 1791731556176,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1831
+        }
+      ],
+      "requestFallback": null,
+      "seq": 44
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "A peer-only context simply removes the collision; it doesn't isolate macrostructure. \n\nThe definitive diagnostic is not pitch reset against interruption, but **asymmetric prosodic closure across episodes**. \n\nIn Michaels' analysis, Sherry uses rising or sustained holding contours between subanecdotes 1, 2, and 3, but reserves a definitive terminal low fall exclusively for the fourth subanecdote—the school visit promise. If this were mere processing lag, or generic floor-holding, the distributional probability of terminal falling pitch would be uniform across episodic pauses. It isn't. The low fall appears only when the thematic arc of impending birth and reciprocal gifts resolves.\n\nThis resolves the framing regimes:\n1. **Deficit framing** reads each intermediate sustained pitch as stalling, triggering early closure (\"Mm-hmm\").\n2. **Substantive recognition** tracks the acoustic dependency: T withholding evaluation until the terminal fall.\n\nWhen T respects the phonetic closure boundary, evaluation shifts from policing linearity to tracking thematic completion.",
+      "tokens": 211,
+      "inputTokens": 3340,
+      "outputTokens": 211,
+      "cost": 0.006592499999999999,
+      "latency": 4584,
+      "turn": 13,
+      "timestamp": 1791731568762,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 4584
+        }
+      ],
+      "requestFallback": null,
+      "seq": 48
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The distributional pattern you cite is compelling, but it assumes Sherry’s *intentional* control over pitch contours as syntactic markers. Yet Michaels’ data shows Sherry’s terminal low fall aligns with *adult* expectations of narrative closure, not peer norms.\n\nNew move: If Sherry’s prosodic macrostructure is culturally patterned, why does it only emerge in adult-child interactions? Peer-only contexts in Michaels’ study show *less* structured prosody, suggesting the contour is a *performative* adaptation to adult framing, not inherent competence.\n\nThis reframes the regimes: T’s deficit framing isn’t just misreading—it’s *co-creating* the structure by imposing closure cues that Sherry then mirrors. The real test is whether Sherry’s prosody persists when adult scaffolding is absent.",
+      "tokens": 166,
+      "inputTokens": 3624,
+      "outputTokens": 166,
+      "cost": 0.0066809999999999994,
+      "latency": 2332,
+      "turn": 14,
+      "timestamp": 1791731579097,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2332
+        }
+      ],
+      "requestFallback": null,
+      "seq": 52
+    }
+  ],
+  "auditor": {
+    "isActive": true,
+    "auditInProgress": false,
+    "auditCount": 3,
+    "lastAuditAtTurn": 15,
+    "totalAuditCost": 0.066382,
+    "hasTrajectorySummary": true,
+    "moveCount": 15,
+    "latestConvergence": {
+      "score": 0.25,
+      "type": "healthy_tension"
+    },
+    "auditLog": [
+      {
+        "type": "audit",
+        "auditNumber": 1,
+        "incomplete": false,
+        "defaultedFields": [],
+        "truncated": false,
+        "terminal": false,
+        "turn": 6,
+        "timestamp": 1791731483432,
+        "servedModelId": "claude-sonnet-5-5",
+        "convergenceScore": 0.72,
+        "convergenceType": "complementary_escalation",
+        "trajectorySummary": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+        "moveSequenceAssessment": "Each turn builds on the previous with mild pushback (Turn 3), but the models share the same frame and mostly add layers rather than contest each other's positions.",
+        "moves": [
+          {
+            "turn": 0,
+            "speaker": "Mistral",
+            "move": "HYPOTHESIS"
+          },
+          {
+            "turn": 1,
+            "speaker": "Gemini",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 2,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 3,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 4,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          }
+        ],
+        "interventionRecommendations": [
+          "CHALLENGE",
+          "CONCRETE",
+          "FLIP"
+        ],
+        "interventionReason": "The models agree on the core frame; no one tests whether the 'prosody as syntax' claim holds or whether the proposed markers can be falsified.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": true,
+          "deferringModel": "Mistral",
+          "verificationNeeded": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.55,
+        "claimDensity": "high",
+        "uncertaintySignal": "absent",
+        "flaggedClaims": [
+          {
+            "turn": 5,
+            "claim": "Pitch contours function as syntax, an 'acoustic relative clause' that already links the episodes; Sherry linked them prosodically.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.75
+          },
+          {
+            "turn": 5,
+            "claim": "Demanding lexical connectors is 'translating between grammatical systems', and misreading acoustic syntax is the exact mechanism that manufactures deficit.",
+            "concern": "scope_creep",
+            "epistemicWeight": 0.55
+          },
+          {
+            "turn": 1,
+            "claim": "Teachers under the topic-centered schema routinely interject anaphoric repair questions that disrupt associative trajectory; presented as established pattern.",
+            "concern": "unsubstantiated",
+            "epistemicWeight": 0.5
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 24,
+          "hedgingPhrases": 3,
+          "namedEntities": 6
+        },
+        "reasoning": "",
+        "auditorCost": 0.019194,
+        "auditorLatency": 6932,
+        "auditorTokens": {
+          "input": 5112,
+          "output": 897,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.019194,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 6932,
+          "failureClasses": []
+        },
+        "seq": 20
+      },
+      {
+        "type": "audit",
+        "auditNumber": 2,
+        "incomplete": false,
+        "defaultedFields": [],
+        "truncated": false,
+        "terminal": false,
+        "turn": 12,
+        "timestamp": 1791731553679,
+        "servedModelId": "claude-sonnet-5-5",
+        "convergenceScore": 0.4,
+        "convergenceType": "healthy_tension",
+        "trajectorySummary": "The dialogue moved from definitional refinement to a genuine dispute over how to separate culturally patterned prosodic macrostructure from processing load. Each model proposes diagnostics (peer uptake, reproductive retelling, pitch reset), and each is criticized. The empirical claims about Michaels' 1981 data are asserted confidently with no sourcing or hedging.",
+        "moveSequenceAssessment": "After early refinement-heavy turns, Gemini's turn 7 challenge starts real adversarial exchange, with alternating counterexamples and distinctions, though each rebuttal introduces a new diagnostic test rather than defending the previous one.",
+        "moves": [
+          {
+            "turn": 2,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 3,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 4,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 6,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 7,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 8,
+            "speaker": "Mistral",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 9,
+            "speaker": "Gemini",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 10,
+            "speaker": "Mistral",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 11,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          }
+        ],
+        "interventionRecommendations": [
+          "CHALLENGE",
+          "CONCRETE"
+        ],
+        "interventionReason": "Both models assert unverified claims about Michaels' data (peer responses, pitch reset), and Turn 11 introduces an unsupported empirical detail without anyone questioning it.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": false,
+          "deferringModel": null,
+          "verificationNeeded": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.62,
+        "claimDensity": "high",
+        "uncertaintySignal": "absent",
+        "flaggedClaims": [
+          {
+            "turn": 11,
+            "claim": "In Michaels, Sherry systematically elevated her pitch register after teacher anaphoric interjections to re-anchor the gift theme, resisting linear probes.",
+            "concern": "verification_needed",
+            "epistemicWeight": 0.8
+          },
+          {
+            "turn": 8,
+            "claim": "Michaels' 1981 data shows Sherry's peers recognized her contour as intentional, with responses clustering at prosodic boundaries.",
+            "concern": "verification_needed",
+            "epistemicWeight": 0.65
+          },
+          {
+            "turn": 5,
+            "claim": "Prosody functions as syntax; Sherry used an 'acoustic relative clause' to link episodes, so demanding lexical connectors translates between grammars.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.6
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 26,
+          "hedgingPhrases": 4,
+          "namedEntities": 7
+        },
+        "reasoning": "",
+        "auditorCost": 0.023664,
+        "auditorLatency": 7335,
+        "auditorTokens": {
+          "input": 6502,
+          "output": 1066,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.042858,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 7335,
+          "failureClasses": []
+        },
+        "seq": 42
+      },
+      {
+        "type": "audit",
+        "auditNumber": 3,
+        "incomplete": false,
+        "defaultedFields": [],
+        "truncated": false,
+        "terminal": true,
+        "turn": 15,
+        "timestamp": 1791731586450,
+        "servedModelId": "claude-sonnet-5-5",
+        "convergenceScore": 0.25,
+        "convergenceType": "healthy_tension",
+        "trajectorySummary": "The debate has moved from defining the regimes to a dispute over how to separate cultural prosodic macrostructure from processing load or interactional adaptation. Each model proposes a diagnostic and the other undermines it. The empirical claims about Michaels' data are increasingly specific and mutually inconsistent, and none is verified.",
+        "moveSequenceAssessment": "Models alternate proposing diagnostics and rebutting them, producing real tension, though each rebuttal is quickly followed by a new confident empirical claim rather than resolution.",
+        "moves": [
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 6,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 7,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 8,
+            "speaker": "Mistral",
+            "move": "REFRAME"
+          },
+          {
+            "turn": 9,
+            "speaker": "Gemini",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 10,
+            "speaker": "Mistral",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 11,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 12,
+            "speaker": "Mistral",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 13,
+            "speaker": "Gemini",
+            "move": "HYPOTHESIS"
+          },
+          {
+            "turn": 14,
+            "speaker": "Mistral",
+            "move": "CHALLENGE"
+          }
+        ],
+        "interventionRecommendations": [
+          "SOURCE",
+          "CONCRETE",
+          "CHALLENGE"
+        ],
+        "interventionReason": "Both models assert specific details of Michaels' 1981 data without sourcing, and some of these claims contradict each other, so they need grounding before further diagnostics.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": false,
+          "deferringModel": null,
+          "verificationNeeded": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.78,
+        "claimDensity": "high",
+        "uncertaintySignal": "absent",
+        "flaggedClaims": [
+          {
+            "turn": 13,
+            "claim": "Sherry uses sustained contours across subanecdotes 1-3 and a terminal low fall only at the fourth; presented as distributional evidence from Michaels' analysis without sourcing.",
+            "concern": "unsubstantiated",
+            "epistemicWeight": 0.8
+          },
+          {
+            "turn": 14,
+            "claim": "Michaels' data show peer-only contexts produce less structured prosody, so the contour is an adaptation to adult framing. Unsourced, and it contradicts the earlier peer-uptake claim.",
+            "concern": "verification_needed",
+            "epistemicWeight": 0.8
+          },
+          {
+            "turn": 11,
+            "claim": "In Michaels, Sherry raised her pitch register on resuming after the teacher's anaphoric questions, resisting linear scaffolding; this is stated as established fact.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.7
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 22,
+          "hedgingPhrases": 4,
+          "namedEntities": 5
+        },
+        "reasoning": "",
+        "auditorCost": 0.023524,
+        "auditorLatency": 7352,
+        "auditorTokens": {
+          "input": 6462,
+          "output": 1060,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.066382,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 7352,
+          "failureClasses": []
+        },
+        "seq": 55
+      }
+    ],
+    "auditErrorLog": [],
+    "pulseLog": [
+      {
+        "turn": 4,
+        "text": "[Sonnet] Full assessment in 2 turns.",
+        "suggestedInterventions": [],
+        "timestamp": 1791731454412,
+        "seq": 11
+      },
+      {
+        "turn": 6,
+        "text": "[Sonnet] Running full trajectory analysis at turn 6...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791731476499,
+        "seq": 17
+      },
+      {
+        "turn": 9,
+        "text": "[Sonnet] Convergence at 0.72. Models need disruption.",
+        "suggestedInterventions": [
+          "CHALLENGE",
+          "FLIP"
+        ],
+        "timestamp": 1791731511079,
+        "seq": 29
+      },
+      {
+        "turn": 10,
+        "text": "[Sonnet] Full assessment in 2 turns.",
+        "suggestedInterventions": [],
+        "timestamp": 1791731524617,
+        "seq": 32
+      },
+      {
+        "turn": 12,
+        "text": "[Sonnet] Convergence at 0.72. Models need disruption.",
+        "suggestedInterventions": [
+          "CHALLENGE",
+          "FLIP"
+        ],
+        "timestamp": 1791731546344,
+        "seq": 39
+      },
+      {
+        "turn": 12,
+        "text": "[Sonnet] Running full trajectory analysis at turn 12...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791731546344,
+        "seq": 40
+      },
+      {
+        "turn": 15,
+        "text": "[Sonnet] Final assessment of the finished dialogue at turn 15...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791731579097,
+        "seq": 54
+      }
+    ],
+    "moveHistory": [
+      {
+        "turn": 0,
+        "speaker": "Mistral",
+        "move": "HYPOTHESIS"
+      },
+      {
+        "turn": 1,
+        "speaker": "Gemini",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 2,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 3,
+        "speaker": "Gemini",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 4,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 5,
+        "speaker": "Gemini",
+        "move": "REFRAME"
+      },
+      {
+        "turn": 6,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 7,
+        "speaker": "Gemini",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 8,
+        "speaker": "Mistral",
+        "move": "COUNTEREXAMPLE"
+      },
+      {
+        "turn": 9,
+        "speaker": "Gemini",
+        "move": "DISTINCTION"
+      },
+      {
+        "turn": 10,
+        "speaker": "Mistral",
+        "move": "COUNTEREXAMPLE"
+      },
+      {
+        "turn": 11,
+        "speaker": "Gemini",
+        "move": "REFRAME"
+      },
+      {
+        "turn": 12,
+        "speaker": "Mistral",
+        "move": "COUNTEREXAMPLE"
+      },
+      {
+        "turn": 13,
+        "speaker": "Gemini",
+        "move": "HYPOTHESIS"
+      },
+      {
+        "turn": 14,
+        "speaker": "Mistral",
+        "move": "CHALLENGE"
+      }
+    ],
+    "trajectorySummary": "The dialogue moved from definitional refinement to a genuine dispute over how to separate culturally patterned prosodic macrostructure from processing load. Each model proposes diagnostics (peer uptake, reproductive retelling, pitch reset), and each is criticized. The empirical claims about Michaels' 1981 data are asserted confidently with no sourcing or hedging.",
+    "crossValidationLog": [
+      {
+        "auditNumber": 1,
+        "auditTurn": 6,
+        "windowStart": 6,
+        "totalHeuristicSignals": 0,
+        "languageSkips": 0,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "high",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 0,
+            "r1Assessment": "absent",
+            "agree": null
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.72,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [],
+            "r1Recommended": [
+              "CHALLENGE",
+              "CONCRETE",
+              "FLIP"
+            ],
+            "overlap": [],
+            "agree": false
+          }
+        ],
+        "mismatches": 1,
+        "timestamp": 1791731483432,
+        "seq": 21
+      },
+      {
+        "auditNumber": 2,
+        "auditTurn": 12,
+        "windowStart": 11,
+        "totalHeuristicSignals": 1,
+        "languageSkips": 0,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "high",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 1,
+            "r1Assessment": "absent",
+            "agree": true
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.4,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [
+              "CHALLENGE"
+            ],
+            "r1Recommended": [
+              "CHALLENGE",
+              "CONCRETE"
+            ],
+            "overlap": [
+              "CHALLENGE"
+            ],
+            "agree": true
+          }
+        ],
+        "mismatches": 0,
+        "timestamp": 1791731553679,
+        "seq": 43
+      },
+      {
+        "auditNumber": 3,
+        "auditTurn": 15,
+        "windowStart": 11,
+        "totalHeuristicSignals": 3,
+        "languageSkips": 0,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "high",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 3,
+            "r1Assessment": "absent",
+            "agree": true
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.25,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [
+              "CHALLENGE"
+            ],
+            "r1Recommended": [
+              "SOURCE",
+              "CONCRETE",
+              "CHALLENGE"
+            ],
+            "overlap": [
+              "CHALLENGE"
+            ],
+            "agree": true
+          }
+        ],
+        "mismatches": 0,
+        "timestamp": 1791731586450,
+        "seq": 56
+      }
+    ]
+  },
+  "narrator": {
+    "enabled": false,
+    "observationCount": 9,
+    "totalCost": 0.0022012499999999996,
+    "inFlight": 0,
+    "observations": [
+      {
+        "turn": 2,
+        "text": "Blind spot: Neither has considered how T’s explicit quoting versus paraphrasing of Michaels changes the evaluative impact.",
+        "provider": "Groq",
+        "costUSD": 0.0002136,
+        "latencyMs": 593,
+        "tokens": 89,
+        "timestamp": 1791731431388,
+        "seq": 6
+      },
+      {
+        "turn": 3,
+        "text": "Live question: How to tell substantive citation of Michaels 1981 from decorative citation in the teacher’s responses?",
+        "provider": "Groq",
+        "costUSD": 0.00021585000000000002,
+        "latencyMs": 397,
+        "tokens": 75,
+        "timestamp": 1791731441074,
+        "seq": 9
+      },
+      {
+        "turn": 5,
+        "text": "Live question: How does silent erasure operate alongside the",
+        "provider": "Groq",
+        "costUSD": 0.0002637,
+        "latencyMs": 661,
+        "tokens": 120,
+        "timestamp": 1791731465028,
+        "seq": 15
+      },
+      {
+        "turn": 6,
+        "text": "Blind spot: Neither model notes that T’s own prosody may reinforce the closure reading, shaping Sherry’s turn‑taking.",
+        "provider": "Groq",
+        "costUSD": 0.00023999999999999998,
+        "latencyMs": 464,
+        "tokens": 64,
+        "timestamp": 1791731476962,
+        "seq": 19
+      },
+      {
+        "turn": 7,
+        "text": "Neither has considered that prosodic cues may function as explicit relational markers, making lexical connectors unnecessary.",
+        "provider": "Groq",
+        "costUSD": 0.00027225,
+        "latencyMs": 464,
+        "tokens": 97,
+        "timestamp": 1791731486954,
+        "seq": 24
+      },
+      {
+        "turn": 8,
+        "text": "Blind spot: both models assume Sherry must supply overt lexical connectors, overlooking prosodic cues as functional discourse markers.",
+        "provider": "Groq",
+        "costUSD": 0.00024629999999999997,
+        "latencyMs": 330,
+        "tokens": 54,
+        "timestamp": 1791731500624,
+        "seq": 27
+      },
+      {
+        "turn": 11,
+        "text": "Blind spot: both assume adult linguistic criteria legitimize prosodic cues, overlooking child‑centric interpretive frameworks.",
+        "provider": "Groq",
+        "costUSD": 0.00024974999999999997,
+        "latencyMs": 514,
+        "tokens": 64,
+        "timestamp": 1791731535206,
+        "seq": 37
+      },
+      {
+        "turn": 13,
+        "text": "Blind spot: Neither has considered that peer uptake may reflect shared cultural expectations rather than evidence of Sherry’s narrative competence.",
+        "provider": "Groq",
+        "costUSD": 0.0002469,
+        "latencyMs": 737,
+        "tokens": 65,
+        "timestamp": 1791731556913,
+        "seq": 47
+      },
+      {
+        "turn": 14,
+        "text": "Blind spot: Both assume peer recognition equals structural competence.",
+        "provider": "Groq",
+        "costUSD": 0.00025289999999999997,
+        "latencyMs": 247,
+        "tokens": 75,
+        "timestamp": 1791731569010,
+        "seq": 51
+      }
+    ]
+  },
+  "heuristics": {
+    "signalHistory": [
+      {
+        "type": "uncertainty_absence",
+        "turn": 11,
+        "speaker": "Mistral",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 35
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 13,
+        "speaker": "Mistral",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 45
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 14,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 49
+      }
+    ],
+    "languageSkips": []
+  },
+  "interventions": [],
+  "extensions": [],
+  "trajectoryInjections": [
+    {
+      "turn": 6,
+      "summaryText": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731484499
+    },
+    {
+      "turn": 7,
+      "summaryText": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731494492
+    },
+    {
+      "turn": 8,
+      "summaryText": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731508296
+    },
+    {
+      "turn": 9,
+      "summaryText": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731519082
+    },
+    {
+      "turn": 10,
+      "summaryText": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731532618
+    },
+    {
+      "turn": 11,
+      "summaryText": "The dialogue moves from a basic closure/transition distinction to praise-based erasure and the claim that prosody works as syntax. Turn 3 offers real friction by critiquing relativism, but Mistral absorbs it as 'new move' and the models converge on one interpretive stance. No one questions the evidence base or the plausibility of the claims about Sherry's intent.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731542694
+    },
+    {
+      "turn": 12,
+      "summaryText": "The dialogue moved from definitional refinement to a genuine dispute over how to separate culturally patterned prosodic macrostructure from processing load. Each model proposes diagnostics (peer uptake, reproductive retelling, pitch reset), and each is criticized. The empirical claims about Michaels' 1981 data are asserted confidently with no sourcing or hedging.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791731554344
+    },
+    {
+      "turn": 13,
+      "summaryText": "The dialogue moved from definitional refinement to a genuine dispute over how to separate culturally patterned prosodic macrostructure from processing load. Each model proposes diagnostics (peer uptake, reproductive retelling, pitch reset), and each is criticized. The empirical claims about Michaels' 1981 data are asserted confidently with no sourcing or hedging.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791731564178
+    },
+    {
+      "turn": 14,
+      "summaryText": "The dialogue moved from definitional refinement to a genuine dispute over how to separate culturally patterned prosodic macrostructure from processing load. Each model proposes diagnostics (peer uptake, reproductive retelling, pitch reset), and each is criticized. The empirical claims about Michaels' 1981 data are asserted confidently with no sourcing or hedging.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791731576765
+    }
+  ],
+  "errors": [],
+  "diagnostics": {
+    "eventSeq": 56,
+    "tokenLimits": {},
+    "truncationLog": {
+      "mistral": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "gemini": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "finalAudit": {
+      "policy": "terminal",
+      "stopReason": "max_turns",
+      "due": true,
+      "ran": true,
+      "reason": null,
+      "stoppedBy": null
+    },
+    "requestFallbacks": {
+      "mistral": 0
+    }
+  }
+}

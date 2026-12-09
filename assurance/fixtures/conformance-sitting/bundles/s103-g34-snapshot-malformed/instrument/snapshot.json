@@ -1,0 +1,5 @@
+{
+  "what": "The fingerprints that identify Symposium's instrument. Regenerate only on purpose: node symposium/scripts/instrument-snapshot.js --write --note \"<decision>\". A difference between this file and the live fingerprints fails the test suite.",
+  "recordedAt": "2026-10-10T05:04:33.401Z",
+  "note": "Gate coverage extended to the whole static policy surface (registry Q53, the outside reader's finding of 2026-10-10): presets, every model-registry entry's behaviour fields, every auditor and the default key, the narrator's default order, the start-order and audit-schedule policies as code. The instrument itself is unchanged; the D-027 hashes stand."
+}

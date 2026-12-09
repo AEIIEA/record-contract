@@ -1,0 +1,2 @@
+manifest/symposium_session/2026-10-10.jsonl di1vdGhlcg sha256:ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356
+manifest/symposium_session/2026-10-11.jsonl di13aXRuZXNzZWQ sha256:d03783b005e4600ceb966621b78df89488f625279d6432007eb8ccbe38a2d14b

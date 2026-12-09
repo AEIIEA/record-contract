@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEIIEA record envelope, source_capture 0.1.0",
+  "description": "The identity fields of a source_capture record, the receipt for one capture: where it was fetched, when, what the server and robots.txt said, and the originals it kept, a list by fingerprint, empty for a refusal or a transfer cut off, many for a browser capture of many responses (research/atlas-agora/06-source-capture.md §3; RECEIPT-SHAPES.md, on claude/atlas-agora-planning; the design session, 14 Nov, item 3), and their rules: each a non-empty string; artifactType source_capture; schemaVersion a semver triple; sessionId cap_<capture time in ms>_<first 8 hex of the capture's fingerprint>; source one of the kind's own (shared/assurance/kinds.js), and origin the class its source is fixed to; and contractVersion, the written contract's version the record was made under, from the kind's first record (G4; the design session's answer 6, 14 Nov). The two reserved optional fields are constrained when present. Of the body, the kind's own: `originals`, a list (it may be empty), each named by its fingerprint (\"sha256:\" and 64 lowercase hex characters), whatever else the kind says of it beside; and the record's links, each `derivedFrom`, one to each original. That every original is linked, and every link names an original, is the kind's rule, not checked here. Whether the record's links are well formed, and whether each target carried is the bytes its link names, is the core's to check (check 8, references), not this schema's. Everything else in a record is its body and is not constrained here.",
+  "type": "object",
+  "required": [
+    "artifactType",
+    "schemaVersion",
+    "sessionId",
+    "source",
+    "origin",
+    "intent",
+    "createdBy",
+    "contractVersion",
+    "originals"
+  ],
+  "properties": {
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "source_capture"
+      ]
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^cap_[0-9]+_[0-9a-f]{8}$"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "agora"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "organic"
+      ]
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "accessPolicy": {
+      "type": "string",
+      "enum": [
+        "public",
+        "community",
+        "paid",
+        "private"
+      ]
+    },
+    "ownerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "originals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sha256"
+        ],
+        "properties": {
+          "sha256": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "derivedFrom"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "agora"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "organic"
+          }
+        }
+      }
+    }
+  ]
+}

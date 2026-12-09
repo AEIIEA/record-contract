@@ -1,0 +1,24 @@
+{
+  "toolchain": "go1.27.3",
+  "command": "GOOS=js GOARCH=wasm GOTOOLCHAIN=go1.27.3 GOFLAGS=-mod=vendor CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags=\"-s -w\" -o verify.wasm .",
+  "modules": [
+    {
+      "module": "github.com/digitorus/pkcs7",
+      "version": "v0.0.0-20260914070511-d678ea5ea03f",
+      "hash": "h1:LBDTasGDT7gkpSl3tIq+V4Yy0nr+l+ZmI6VN9MY9FU0="
+    },
+    {
+      "module": "github.com/digitorus/timestamp",
+      "version": "v0.0.0-20260914073129-b4b58b92aa51",
+      "hash": "h1:C5oJXjXaNiSSCs4b+yXP3JmMGKgJhuIakXD0UdjhB2k="
+    }
+  ],
+  "module": {
+    "bytes": 8278426,
+    "sha256": "d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264"
+  },
+  "runtime": {
+    "bytes": 16992,
+    "sha256": "0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14"
+  }
+}

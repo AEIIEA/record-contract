@@ -1,0 +1,11 @@
+{
+  "name": "aeiiea-assurance",
+  "version": "0.1.0",
+  "description": "The Assurance Layer, v0.1: a portable bundle for one AEIIEA record and an offline verifier for it. No dependencies, no network.",
+  "private": true,
+  "main": "verify.js",
+  "scripts": {
+    "test": "node --test 'test/**/*.test.js'"
+  },
+  "license": "Apache-2.0"
+}

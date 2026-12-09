@@ -1,0 +1,223 @@
+{
+  "verifier": {
+    "name": "aeiiea-verify",
+    "version": "0.2.0"
+  },
+  "bundle": "aeiiea-bundle-sym_2026-10-11T15-10-17-311Z_534fac0efac34632",
+  "verdict": "pass",
+  "profile": {
+    "name": "symposium-session-assurance",
+    "version": "0.2.0"
+  },
+  "declared": {
+    "bundleVersion": "0.1",
+    "profile": "symposium-session-assurance",
+    "profileVersion": "0.1.0"
+  },
+  "profileMissing": null,
+  "map": {
+    "origin": "explicit-override",
+    "status": "loaded",
+    "digest": "0654a5670d955dd6d52231028e93786c4c85d4c1f598e6c30ebf8fd110a4b209",
+    "heads": [
+      "37b9952a39870ad6a68b3719e8d102a752dcf713"
+    ],
+    "commits": 3
+  },
+  "checks": [
+    {
+      "id": "bundle-integrity",
+      "status": "pass",
+      "code": "ok",
+      "reason": "8 files named in checksums.sha256 and each matches; bundleVersion 0.1"
+    },
+    {
+      "id": "record-bytes",
+      "status": "pass",
+      "code": "ok",
+      "reason": "`record/symposium-let-s-sherry-a-black-first-grade-student-534fac0efac34632-2026-10-11T151306451Z.json`, 62388 bytes"
+    },
+    {
+      "id": "commitment",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the record's bytes hash to sha256:1b050b57c547583c4cb8b7a0ad9527a856a645bb7b46fed4acb71f550c8123df, as the index line commits"
+    },
+    {
+      "id": "identity",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the seven identity fields are present, non-empty and equal in the record and the index line (symposium_session 1.3.0, sym_2026-10-11T15-10-17-311Z_534fac0efac34632)"
+    },
+    {
+      "id": "key",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the index line's key equals the reconstruction symposium_session/1.3.0/runtime/symposium-let-s-sherry-a-black-first-grade-student-534fac0efac34632-2026-10-11T151306451Z.json"
+    },
+    {
+      "id": "projection-consistency",
+      "status": "pass",
+      "code": "ok",
+      "reason": "every derived value in bundle.json equals its recomputation from the carried files under the projection of bundle 0.1; declared profile 0.1.0, verified under 0.2.0; profile selected from the record's type: symposium-session-assurance 0.2.0"
+    },
+    {
+      "id": "schema",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the envelope schema accepts the record and the index-line schema accepts the line; the carried schemas are the verifier's own"
+    },
+    {
+      "id": "references",
+      "status": "pass",
+      "code": "ok",
+      "reason": "referenced, not carried: the code at commit 37b9952a39870ad6a68b3719e8d102a752dcf713 of https://github.com/DeMEdPit/personal-lab; the day's index manifest/symposium_session/2026-10-11.jsonl"
+    },
+    {
+      "id": "claims",
+      "status": "pass",
+      "code": "ok",
+      "reason": "core capabilities consistent with the carried material: contentCommitment true, publisherSignature false, trustedTimestamp false, externalWitness false, custodyIntegrity false; instrumentMatch left to the profile"
+    },
+    {
+      "id": "source",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the carried instrument snapshot is f26bbaf4, exactly the one committed at 37b9952a; resolved with a commit-to-snapshot map supplied by the caller (sha256:0654a567), not this verifier's own",
+      "detail": {
+        "state": "present",
+        "commit": "37b9952a39870ad6a68b3719e8d102a752dcf713",
+        "expected": "f26bbaf477edf550aa5f44795e12c2bed96f6081a7b7c1642c81e3622a42a2e3",
+        "carried": "f26bbaf477edf550aa5f44795e12c2bed96f6081a7b7c1642c81e3622a42a2e3",
+        "map": "explicit-override"
+      }
+    },
+    {
+      "id": "instrument",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the instrument material of this run matches the snapshot the repository called \"D-029, repaired after the cold read of 2026-10-10 (finding 4): the verification_needed vocabulary completed in the auditor's system prompt, the flag and the validator (DECISION_LOG D-029)\", for every field the snapshot speaks to (30 fields; models mistral, gemini)",
+      "detail": {
+        "compared": [
+          "auditor.modelId",
+          "auditor.provider",
+          "auditor.samplingParams",
+          "auditor.promptHashes.system",
+          "auditor.promptHashes.assessmentTemplate",
+          "auditor.validationHash",
+          "auditor.completeness",
+          "heuristics.engineVersion",
+          "heuristics.sourceHash",
+          "dialogue.systemPromptHash",
+          "dialogue.turnPromptHash",
+          "dialogue.tokenPolicy",
+          "dialogue.contextTurns",
+          "dialogue.conditions.conditionHash",
+          "dialogue.models.mistral.modelId",
+          "dialogue.models.mistral.provider",
+          "dialogue.models.mistral.temperature",
+          "dialogue.models.mistral.requestProfile",
+          "dialogue.models.mistral.structuralGuidance",
+          "dialogue.models.gemini.modelId",
+          "dialogue.models.gemini.provider",
+          "dialogue.models.gemini.temperature",
+          "dialogue.models.gemini.requestProfile",
+          "dialogue.models.gemini.structuralGuidance",
+          "presets.short.turns",
+          "presets.short.auditMinTurns",
+          "presets.short.auditInterval",
+          "narrator.systemPromptHash",
+          "policies.auditSchedule.final",
+          "policies.startOrder.defaultOpenerPolicy"
+        ],
+        "reported": [
+          "auditor sonnet (the snapshot's default is \"v4pro\")",
+          "preset short: defaults auditEnabled true, narratorEnabled true, heuristicsEnabled true; this run auditorEnabled true, narratorEnabled true, heuristicsEnabled true (operator switches, reported not compared)",
+          "narrator model \"openai/gpt-oss-120b\"; the snapshot's default order [\"gptoss\",\"deepseek\",\"gemini\",\"qwen\",\"mistral\"]"
+        ],
+        "note": "D-029, repaired after the cold read of 2026-10-10 (finding 4): the verification_needed vocabulary completed in the auditor's system prompt, the flag and the validator (DECISION_LOG D-029)"
+      }
+    },
+    {
+      "id": "run",
+      "status": "pass",
+      "code": "ok",
+      "reason": "runType \"runtime\": the canonical rule (D-026) does not apply; stopReason max_turns"
+    },
+    {
+      "id": "invariants",
+      "status": "pass",
+      "code": "ok",
+      "reason": "the snapshot's policies hold in the record: final audit: note present (ran true); request fallbacks: every turn carries requestFallback; diagnostics count {}; opener: policy alternate, start \"mistral\"",
+      "detail": {
+        "held": [
+          "final audit: note present (ran true)",
+          "request fallbacks: every turn carries requestFallback; diagnostics count {}",
+          "opener: policy alternate, start \"mistral\""
+        ]
+      }
+    }
+  ],
+  "established": [
+    "the record's bytes match the carried commitment sha256:1b050b57c547583c4cb8b7a0ad9527a856a645bb7b46fed4acb71f550c8123df",
+    "the instrument material of this run matches the snapshot the repository called \"D-029, repaired after the cold read of 2026-10-10 (finding 4): the verification_needed vocabulary completed in the auditor's system prompt, the flag and the validator (DECISION_LOG D-029)\", for every field the snapshot speaks to"
+  ],
+  "notEstablished": [
+    "that the commit-to-snapshot map used is the repository's own history: it was supplied by the caller (sha256:0654a5670d955dd6d52231028e93786c4c85d4c1f598e6c30ebf8fd110a4b209), not the one this verifier was released with, so the source result holds only as far as that map does",
+    "who published the record: no publisher signature is carried",
+    "when the record existed: no trusted timestamp is carried",
+    "that the record and the index line were not rewritten together: no custody-integrity material is carried; both were kept by AEIIEA in one custody, and a match shows that they agree with each other",
+    "an external witness to the record: none is carried",
+    "that the auditor was right, or that anything the record says is true"
+  ],
+  "notEstablishedKinds": [
+    "not-checked",
+    "limit",
+    "limit",
+    "limit",
+    "limit",
+    "limit"
+  ],
+  "assurance": {
+    "declared": {
+      "contentCommitment": true,
+      "publisherSignature": false,
+      "trustedTimestamp": false,
+      "externalWitness": false,
+      "custodyIntegrity": false,
+      "instrumentMatch": true
+    },
+    "evaluated": {
+      "contentCommitment": true,
+      "publisherSignature": false,
+      "trustedTimestamp": false,
+      "externalWitness": false,
+      "custodyIntegrity": false,
+      "instrumentMatch": true
+    }
+  },
+  "custody": {
+    "fetchedAt": "2026-10-11T15:18:28Z",
+    "fetchedBy": "the owner's read-only AWS session, by GetObject under its read-only identity policy",
+    "record": {
+      "key": "symposium_session/1.3.0/runtime/symposium-let-s-sherry-a-black-first-grade-student-534fac0efac34632-2026-10-11T151306451Z.json",
+      "versionId": "SBjM6gw38t5iyjrwmCkGVw1rW0VZJyWR",
+      "lastModified": "2026-10-11T15:13:07Z"
+    },
+    "index": {
+      "path": "manifest/symposium_session/2026-10-11.jsonl",
+      "versionsRead": [
+        "YkOkGplw… at 15:15:49Z",
+        "sJ6XJwpZ… at 15:18:28Z"
+      ],
+      "note": "The day's index is rewritten whole on every append (registry Q50 D1, D2) and versioning keeps every copy; a batch was adding lines during the read, so two versions were seen, and this record's line is byte-identical in both. The version ids are recorded as the README of the export kept them, by their first eight characters."
+    },
+    "keyPrefix": "",
+    "repository": "https://github.com/DeMEdPit/personal-lab",
+    "locator": null,
+    "notes": [
+      "fetchedAt is the time of the second read of the day's index; the record's own download was not timed to the second.",
+      "These facts say where the bytes were fetched from and when, never what the record is. The verifier reports them and checks nothing against them in v0.1."
+    ]
+  }
+}

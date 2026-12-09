@@ -1,0 +1,47 @@
+AEIIEA record contract, Release 1
+Copyright 2026 DeMar Pitman (AEIIEA)
+
+The contract's text is licensed under CC BY 4.0, the checker's code under the Apache License 2.0,
+and the conformance cases are dedicated to the public domain under CC0 1.0, each only to the extent
+of the rights AEIIEA holds. The licence texts, and what each covers, are in assurance/licences/ and
+in each folder's LICENSE-SCOPE.md.
+
+The records of structured multi-model observation sessions that this release carries are also
+dedicated to the public domain under CC0 1.0, to the extent of any rights AEIIEA holds in them, by a
+decision of 8 Dec 2026. That decision is later than the case package's sealed pages and the folders'
+LICENSE-SCOPE.md, which call their licence not yet decided, and for these records it governs. The
+archive's other records, not in this release, stay undecided. See LICENSE.md.
+
+TEXT WRITTEN BY AI MODELS
+
+The structured multi-model observation sessions in the conformance cases (records of the kind
+symposium_session), and the notes on them, were written by AI models, not by people. The content is
+AI-generated, may contain errors or omissions, and is for reference only. Factual assertions in it
+should not be relied upon, including what it says about named people and their published work.
+Nothing a model says in these files is AEIIEA's claim.
+
+The models, through their providers' paid APIs, each with the exact id the records store:
+  - Google: Gemini 3.8 Flash (gemini-3.8-flash) and Gemini 2.5 Flash (gemini-2.5-flash) (responding)
+  - Mistral AI: Mistral Medium (mistral-medium-2604) (responding); Mistral Medium
+    (mistral-medium-latest) (narrating)
+  - Anthropic: Claude Sonnet 5.5 (claude-sonnet-5-5) (auditing)
+  - DeepSeek: DeepSeek Reasoner (deepseek-reasoner) (auditing); DeepSeek Flash (deepseek-flash)
+    (narrating)
+  - OpenAI: gpt-oss-120b (openai/gpt-oss-120b), an open-weight model served by Groq (responding,
+    narrating)
+  - Meta: Llama 3.3 70B (llama-3.3-70b-versatile), served by Groq (responding). Llama 3.3 is
+    licensed under the Llama 3.3 Community License, Copyright (c) Meta Platforms, Inc. All Rights
+    Reserved.
+
+These names identify where the text came from. No provider sponsors, endorses or is affiliated with
+this repository. Each provider's own terms continue to govern the use of its service.
+
+OTHER PEOPLE'S WORK, UNDER THEIR OWN TERMS
+
+  - DigiCert's timestamp responses and certificates, carried unchanged (assurance/witness/,
+    assurance/fixtures/).
+  - The North Carolina General Assembly's publication of G.S. 115C-242, carried unchanged, and its
+    words where a reading quotes them.
+  - The Go modules vendored under shared/assurance/witness/native/go/vendor/ (each with its own
+    licence file), the Go distribution's wasm_exec.js, and what is compiled into verify.wasm
+    (assurance/licences/Go-LICENSE.txt).

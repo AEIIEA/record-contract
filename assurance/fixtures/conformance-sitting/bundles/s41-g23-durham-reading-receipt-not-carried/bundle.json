@@ -1,0 +1,70 @@
+{
+  "bundleVersion": "0.3",
+  "generatedAt": "2026-11-14T12:00:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.2.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "read_1794679200000_879b5b25",
+    "artifactType": "reading",
+    "schemaVersion": "0.1.0",
+    "source": "atlas",
+    "origin": "synthetic",
+    "intent": "read",
+    "createdBy": "reader",
+    "runType": "reading",
+    "key": "reading/0.1.0/reading/reading-session-879b5b25-2026-11-14T180000000Z.json",
+    "file": "record/reading-session-879b5b25-2026-11-14T180000000Z.json",
+    "bytes": 1476
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:9d33dc4afbfe6d4fcec0f1a7591834c905bded4f7b9c06258ba39a30427b6daf",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-11-14.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "atlas",
+      "createdBy": "reader"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": null,
+      "carried": false
+    },
+    "instrument": null,
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [
+    {
+      "type": "derivedFrom",
+      "target": {
+        "sha256": "sha256:0d69a02c2032bad64aad13746b4422e0d3e1e7a106329175c228127b3d682d82"
+      }
+    }
+  ],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.5.0"
+    },
+    "profile": null,
+    "profileVersion": null,
+    "verdict": "pass",
+    "codes": []
+  }
+}

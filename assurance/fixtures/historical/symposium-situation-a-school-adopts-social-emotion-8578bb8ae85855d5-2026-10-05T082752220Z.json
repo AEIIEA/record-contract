@@ -1,0 +1,1198 @@
+{
+  "schemaVersion": "1.3.0",
+  "artifactType": "symposium_session",
+  "sessionId": "sym_2026-10-05T08-25-42-925Z_8578bb8ae85855d5",
+  "exportedAt": "2026-10-05T08:27:52.220Z",
+  "source": "symposium",
+  "origin": "synthetic",
+  "intent": "debate",
+  "createdBy": "batch-runner",
+  "context": {
+    "userId": null,
+    "batchId": "batch_2026-10-05T07-58-47-834Z_6dc0dc9f8e7ed79c"
+  },
+  "instrumentVersion": {
+    "schemaVersion": "1.3.0",
+    "codeCommit": "dae276f9356be68f9ec11814d0c460ab08fbecfb",
+    "auditor": {
+      "key": "sonnet",
+      "modelId": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "promptHashes": {
+        "system": "sha256:e7bed551e8baeaaea460c82b1761e3d965caf565d0ebc8640a4adec941a2aeab",
+        "assessmentTemplate": "sha256:7f36a58622981bae66b2701560b3763768313e9d275230f43cf3fdfe7609ce64"
+      },
+      "samplingParams": {
+        "maxTokens": 8192,
+        "thinking": "not-requested",
+        "reasoningEffort": null,
+        "temperatureNote": "provider-default"
+      },
+      "validationHash": "sha256:ad9e5e5a327918478167092b52c9088415807ecbee8b7a331a7191d5b0765c18",
+      "familyGuard": {
+        "status": "clear",
+        "overlap": [],
+        "acknowledged": false
+      }
+    },
+    "heuristics": {
+      "engineVersion": "1",
+      "sourceHash": "sha256:2df1cd64b9e2154c6f4bbbb44768488fc61ffe9862fa76d4a65aad2f78cac2b3"
+    },
+    "dialogue": {
+      "models": [
+        {
+          "modelId": "openai/gpt-oss-120b",
+          "provider": "Groq",
+          "temperature": 0.7
+        },
+        {
+          "modelId": "gemini-3.8-flash",
+          "provider": "Google",
+          "temperature": 0.7
+        }
+      ],
+      "systemPromptHash": "sha256:b47cf3f04e734dce1b1a9778c7b64a25681df05430ff6124fed4361c0f37b3b8"
+    },
+    "narrator": {
+      "modelId": "deepseek-flash",
+      "provider": "DeepSeek",
+      "fallbackModelId": null,
+      "systemPromptHash": "sha256:446fdf2b52ef96de915ed515a3122a2dfc4d9d98b6f157794025ac2de75c1dc7"
+    }
+  },
+  "startedAt": "2026-10-05T08:25:42.926Z",
+  "endedAt": "2026-10-05T08:27:52.220Z",
+  "stopReason": "max_turns",
+  "mode": "treatment",
+  "effectiveMode": "treatment",
+  "trajectoryInjectionEnabled": true,
+  "auditorEnabled": true,
+  "narratorEnabled": true,
+  "heuristicsEnabled": true,
+  "metadata": {
+    "topic": "Situation: A school adopts social-emotional learning (SEL) curriculum that teaches students to 'manage emotions,' 'resolve conflicts peacefully,' and 'set goals.' The curriculum was developed and normed on predominantly white suburban populations. A Black student who expresses anger about a racist incident in class is coached to 'use calming strategies' and 'express feelings appropriately.' His anger — a legitimate response to racial harm — is treated as a self-regulation deficit. Players: (1) the SEL curriculum, which defines emotional health through culturally specific norms, (2) the teacher, who applies the curriculum as designed, (3) the Black student, whose racial experience is pathologized as emotional dysregulation. You must: (1) define the boundary between emotional regulation and emotional suppression in racialized contexts, (2) identify the equilibrium where SEL teaches Black students to manage their response to racism rather than naming racism as the problem, (3) include one case where racially conscious SEL validates anger as information, and (4) identify what changes when the curriculum distinguishes between personal distress and response to injustice. Question: When does social-emotional learning become a tool for teaching Black students to tolerate racism quietly?",
+    "models": [
+      {
+        "key": "gptoss",
+        "name": "GPT-OSS"
+      },
+      {
+        "key": "gemini",
+        "name": "Gemini"
+      }
+    ],
+    "auditor": {
+      "key": "sonnet",
+      "name": "Claude Sonnet 5.5"
+    },
+    "preset": {
+      "key": "short",
+      "label": "Quick",
+      "turns": 15
+    },
+    "maxTurns": 15
+  },
+  "summary": {
+    "topic": "Situation: A school adopts social-emotional learning (SEL) curriculum that teaches students to 'manage emotions,' 'resolve conflicts peacefully,' and 'set goals.' The curriculum was developed and normed on predominantly white suburban populations. A Black student who expresses anger about a racist incident in class is coached to 'use calming strategies' and 'express feelings appropriately.' His anger — a legitimate response to racial harm — is treated as a self-regulation deficit. Players: (1) the SEL curriculum, which defines emotional health through culturally specific norms, (2) the teacher, who applies the curriculum as designed, (3) the Black student, whose racial experience is pathologized as emotional dysregulation. You must: (1) define the boundary between emotional regulation and emotional suppression in racialized contexts, (2) identify the equilibrium where SEL teaches Black students to manage their response to racism rather than naming racism as the problem, (3) include one case where racially conscious SEL validates anger as information, and (4) identify what changes when the curriculum distinguishes between personal distress and response to injustice. Question: When does social-emotional learning become a tool for teaching Black students to tolerate racism quietly?",
+    "turnCount": 15,
+    "maxTurns": 15,
+    "totalCost": 0.02776905,
+    "isRunning": false,
+    "mode": "treatment",
+    "transcriptLength": 15,
+    "errorCount": 0,
+    "interventionCount": 0,
+    "extensionCount": 0,
+    "trajectoryInjectionCount": 9,
+    "auditor": {
+      "isActive": true,
+      "auditInProgress": false,
+      "auditCount": 2,
+      "lastAuditAtTurn": 12,
+      "totalAuditCost": 0.03745,
+      "hasTrajectorySummary": true,
+      "moveCount": 12,
+      "latestConvergence": {
+        "score": 0.6,
+        "type": "complementary_escalation"
+      }
+    },
+    "narrator": {
+      "enabled": false,
+      "observationCount": 8,
+      "totalCost": 0.0033682
+    }
+  },
+  "transcript": [
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "The line draws where the curriculum’s “skill set” stops treating the affective signal as data and starts treating it as a defect. Regulation‑as‑skill preserves the *content* of the feeling (anger points to injustice) while shaping *expression* so the student can act strategically; suppression‑as‑norm erases the content, demanding calm regardless of cause.  \n\nEquilibrium appears when a lesson frames “anger about racism” as a *resource*: identify the trigger, name the structural harm, then choose a concrete response (e.g., a letter,",
+      "tokens": 150,
+      "inputTokens": 623,
+      "outputTokens": 150,
+      "cost": 0.00018345,
+      "latency": 547,
+      "turn": 0,
+      "timestamp": 1791188743473,
+      "tokenLimit": 150,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 547
+        }
+      ],
+      "seq": 2
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Regulation becomes suppression the moment the pedagogy locates the disturbance inside the student's nervous system rather than in the room. When anger is treated merely as a physiological state to down-regulate, the curriculum severs the affect from its referent.\n\nConsider a concrete distinction: a student clenches their fists after a slur. Standard SEL offers deep breathing to lower the heart rate. Racially conscious SEL pauses to say, \"Your body is signaling a boundary violation; the anger is accurate information about what just happened.\" Here, regulation is not calming down; it is deciding what to do with the evidence.\n\nThe curriculum becomes an instrument of quiet tolerance when calm is made a prerequisite for credibility. Once a school demands peace as the price",
+      "tokens": 146,
+      "inputTokens": 698,
+      "outputTokens": 146,
+      "cost": 0.002142,
+      "latency": 2302,
+      "turn": 1,
+      "timestamp": 1791188753776,
+      "tokenLimit": 150,
+      "finishReason": "length",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2302
+        }
+      ],
+      "seq": 4
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "A useful boundary case is the “report‑or‑protest” dilemma. If a Black student witnesses a teacher’s microaggression, a non‑racial SEL frame would prompt “take three breaths, then speak calmly.” A racially aware frame asks: *Is the goal to protect the student’s physiological calm, or to preserve the political signal of their anger?*  \n\n**Boundary definition:** Regulation = shaping the *means* of action while keeping the *why* visible; suppression = erasing the *why* so the feeling",
+      "tokens": 150,
+      "inputTokens": 898,
+      "outputTokens": 150,
+      "cost": 0.0002247,
+      "latency": 1139,
+      "turn": 2,
+      "timestamp": 1791188762917,
+      "tokenLimit": 150,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1139
+        }
+      ],
+      "seq": 7
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The tension sharpens when we",
+      "tokens": 6,
+      "inputTokens": 976,
+      "outputTokens": 6,
+      "cost": 0.002559,
+      "latency": 1501,
+      "turn": 3,
+      "timestamp": 1791188772418,
+      "tokenLimit": 150,
+      "finishReason": "length",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1501
+        }
+      ],
+      "seq": 10
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "A sharper line appears when the curriculum assigns *who* decides the “appropriate” outcome.  \n\n**Boundary:** regulation = student‑chosen strategy after the teacher acknowledges the injustice; suppression = teacher‑mandated calm before the student can name the harm.  \n\n**Equilibrium point** occurs when a lesson’s rubric lists two parallel goals: (1) “identify the structural trigger” and (2) “select a response (e.g., petition, art, dialogue)”. If the rubric drops (1) and keeps only (2), the SEL model has shifted to tolerance‑training.",
+      "tokens": 150,
+      "inputTokens": 1028,
+      "outputTokens": 150,
+      "cost": 0.00024419999999999997,
+      "latency": 694,
+      "turn": 4,
+      "timestamp": 1791188778113,
+      "tokenLimit": 150,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 694
+        }
+      ],
+      "seq": 13
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The risk in that rubric is privatizing the structural fix. Even when the curriculum validates anger as information and permits a \"petition or art,\" it still routes the burden of repair back to the harmed student. \n\nThis introduces a crucial distinction: distinguishing between *personal distress* and *response to injustice* changes who owns the pedagogical intervention. If it is personal distress, the intervention targets the student's nervous system. If it is an injustice, the intervention must target the classroom environment. \n\nSEL becomes quiet tolerance the moment institutional accountability is replaced by student agency. If the Black student learns to expertly channel their rage into an essay while the peer who used the slur receives no systemic consequence, the school has simply upgraded suppression into",
+      "tokens": 146,
+      "inputTokens": 1126,
+      "outputTokens": 146,
+      "cost": 0.002784,
+      "latency": 1564,
+      "turn": 5,
+      "timestamp": 1791188787679,
+      "tokenLimit": 150,
+      "finishReason": "length",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1564
+        }
+      ],
+      "seq": 17
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "A counterexample shows the boundary clearly. In a high‑school that adopted an anti‑racism‑focused SEL module, a Black student reported a teacher’s dismissive comment. The lesson protocol first asked the class to *name* the injustice, then gave the student three options: (a) draft a formal complaint, (b) create a public mural, or (c) lead a facilitated dialogue. Only after the student chose did the teacher model breathing *to sustain stamina*, not to mute the anger.  \n\nWhen the curriculum *separates* personal distress (e.g., test anxiety) from response to injustice, two shifts occur:  \n\n1. **Target of intervention** moves from the student’s autonomic regulation to the institutional source of harm.  \n2. **Assessment rubric**",
+      "tokens": 200,
+      "inputTokens": 1380,
+      "outputTokens": 200,
+      "cost": 0.000327,
+      "latency": 1055,
+      "turn": 6,
+      "timestamp": 1791188796735,
+      "tokenLimit": 200,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1055
+        }
+      ],
+      "seq": 24
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The assessment rubric must cease grading emotional presentation altogether. When the rubric measures \"composure\" or \"respectful tone\" during an active racial breach, it acts as an ideological filter: compliance is scored as maturity, while friction is penalized as dysregulation.\n\nThe counterposition we must confront is institutional liability. Schools adopt standardized SEL precisely because it treats harm as peer-to-peer conflict or individual maladjustment. Acknowledging a structural injustice creates legal, pedagogical, and administrative exposure that schools are built to mitigate. \n\nTherefore, SEL becomes a tool for quiet tolerance when the curriculum's primary, unstated function is administrative risk management. By coaching the marginalized student to absorb systemic hostility through self-soothing rituals, the institution protects its own equilibrium at the expense of the student's civic and psychological integrity.",
+      "tokens": 166,
+      "inputTokens": 1517,
+      "outputTokens": 166,
+      "cost": 0.0035205,
+      "latency": 2079,
+      "turn": 7,
+      "timestamp": 1791188806818,
+      "tokenLimit": 200,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2079
+        }
+      ],
+      "seq": 28
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "A useful clarification is to separate **two decision‑points** that the curriculum forces the teacher to make.\n\n1. **Trigger identification** – Does the lesson first ask *what* caused the emotion?  \n   - *Racial‑aware*: “What happened that made you angry?” → the answer is recorded as *evidence* of a structural breach.  \n   - *Standard*: “What feeling are you having?” → the answer is reduced to a physiological label (anger = arousal).\n\n2. **Intervention locus** – After the trigger is named, does the lesson direct the response toward the *student* or the *system*?  \n   - *System‑oriented*: Offer steps such as filing a complaint, organizing a collective action, or revising school policy. The",
+      "tokens": 200,
+      "inputTokens": 1710,
+      "outputTokens": 200,
+      "cost": 0.0003765,
+      "latency": 566,
+      "turn": 8,
+      "timestamp": 1791188815387,
+      "tokenLimit": 200,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 566
+        }
+      ],
+      "seq": 32
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The second decision-point misses a sharper administrative reality: individual action versus collective redress. \n\nFiling a complaint or drafting a petition still isolates the student. When a curriculum treats racism as an individualized grievance procedure, it mimics HR protocols rather than fostering justice. The locus must shift from the solitary victim to the institutional environment itself.\n\nIn a racially conscious framework, anger serves as diagnostic data for the *entire* room. If a racial harm occurs, the pedagogical demand is not on the Black student to \"organize\" or \"calm down for stamina.\" The demand shifts to the bystanders and the teacher to bear the discomfort of the disruption. \n\nSEL becomes quiet tolerance precisely when it treats the target of racism as the sole laborer charged with remedying it, converting an institutional crisis into an individual resilience exercise.",
+      "tokens": 164,
+      "inputTokens": 1862,
+      "outputTokens": 164,
+      "cost": 0.004023,
+      "latency": 1786,
+      "turn": 9,
+      "timestamp": 1791188825177,
+      "tokenLimit": 200,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1786
+        }
+      ],
+      "seq": 36
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "A hidden assumption in the last turn is that “collective redress” automatically avoids the quiet‑tolerance trap. If the curriculum requires a *formal* collective response—e.g., a class‑wide “Restorative Circle” that must conclude with a written apology from the offending student—then the burden still rests on the victim’s peers to perform the work of accountability, while the institution can claim the issue is “resolved.”  \n\n**Counterexample:** At a suburban high school in 2023, the district’s SEL kit mandated that any reported microaggression trigger a “Restorative Action Plan.” The plan listed three steps: (1) the harmed student writes a personal reflection on how the incident made them feel; (2) the class drafts a shared pledge to “maintain",
+      "tokens": 200,
+      "inputTokens": 2127,
+      "outputTokens": 200,
+      "cost": 0.00043904999999999997,
+      "latency": 1136,
+      "turn": 10,
+      "timestamp": 1791188834316,
+      "tokenLimit": 200,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1136
+        }
+      ],
+      "seq": 40
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The restorative circle example exposes the real trap: therapeutic closure replaces structural consequence. \n\nWhen SEL frames racism as damaged relationships rather than institutional violation, \"healing\" becomes an evasion tactic. The class pledges mutual respect, the offender offers a scripted apology, and the school marks the incident resolved without addressing the conditions that enabled it. \n\nThe boundary between regulation and suppression hinges on whether the affect is allowed to halt the curriculum. Suppression demands that instruction resume smoothly. Regulation—when racially conscious—allows anger to stop the machine, treating the affective disruption not as an interpersonal rift to be mended, but as a hard stop requiring administrative reordering. \n\nSEL becomes a tool of quiet tolerance the moment reconciliation is prioritized over truth. By substituting empathy rituals for systemic discipline, the school enforces compliance under the guise of care.",
+      "tokens": 164,
+      "inputTokens": 2201,
+      "outputTokens": 164,
+      "cost": 0.0045315,
+      "latency": 2052,
+      "turn": 11,
+      "timestamp": 1791188844369,
+      "tokenLimit": 200,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2052
+        }
+      ],
+      "seq": 44
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "**Boundary refinement** – Regulation = *instrumental* use of anger (the student keeps the signal, decides a concrete action, and the teacher holds the institution accountable). Suppression = *instrumental* removal of the signal (the teacher redirects the student’s arousal toward calm before any naming of the harm, making the affect a problem of the body, not the room).\n\n**Equilibrium point** occurs when a lesson checklist contains *both* “identify structural trigger” **and** “choose a response” — if the “identify” item is dropped, the SEL routine collapses into quiet‑tolerance.\n\n**Counter‑example** (2022 pilot in a Detroit charter): after a teacher used a racial slur, the SEL facilitator paused the lesson, asked the class “What rule was broken?” and then gave the harmed student three options: (a) file a district‑level complaint, (b) lead a student‑run anti‑bias workshop, or",
+      "tokens": 250,
+      "inputTokens": 2397,
+      "outputTokens": 250,
+      "cost": 0.00050955,
+      "latency": 840,
+      "turn": 12,
+      "timestamp": 1791188853209,
+      "tokenLimit": 250,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 840
+        }
+      ],
+      "seq": 51
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The Detroit example still romanticizes student agency as a remedy. We must steelman standard SEL: why do schools insist on autonomic de-escalation first? \n\nThe operational argument for baseline SEL is pedagogical triage. High physiological arousal impairs executive function, memory retrieval, and verbal processing. In a standard classroom of thirty, an uncontained affective explosion—regardless of its moral legitimacy—can physically destabilize the environment or invite immediate disciplinary escalation from campus security, placing the Black student in acute, tangible danger. \n\nTherefore, standard SEL claims that down-regulation is protective triage, not moral erasure.\n\nThe real divergence is temporal. Standard SEL treats calming down as the *end state*—once the heart rate drops, the lesson resumes. Racially conscious SEL might legitimately require brief somatic stabilization, but solely as an operational defensive tactic: lower your arousal so you cannot be criminalized, precisely to preserve the energy needed to dismantle the breach.",
+      "tokens": 189,
+      "inputTokens": 2610,
+      "outputTokens": 189,
+      "cost": 0.0053325000000000004,
+      "latency": 2000,
+      "turn": 13,
+      "timestamp": 1791188863211,
+      "tokenLimit": 200,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2000
+        }
+      ],
+      "seq": 55
+    },
+    {
+      "speaker": "GPT-OSS",
+      "modelKey": "gptoss",
+      "text": "**Clarification – triage vs erasure**  \nStandard SEL calls the “calm‑first” step *triage*: it treats physiological overload as a safety hazard that blocks any articulate response, regardless of moral content. The goal is to keep the classroom from spiraling into chaos or attracting punitive forces.  \n\nRacially conscious SEL can adopt the same physiological pause, but it must *pair* it with an immediate, non‑negotiable demand that the injustice be recorded and addressed before the lesson proceeds. The pause is then a *protective conduit*, not a precondition for silence.\n\n**Boundary case**  \nImagine a middle‑school where a teacher uses a derogatory slur. The SEL protocol requires:\n\n1. **Arousal check** – the teacher guides the class through a 30‑second grounding breath, *solely* to prevent escalation with security.  \n2. **Injustice log** – the harmed student, still seated, hands a written note to the administrator naming the slur, the teacher’s intent, and the impact. The note is entered into",
+      "tokens": 250,
+      "inputTokens": 2814,
+      "outputTokens": 250,
+      "cost": 0.0005721,
+      "latency": 1006,
+      "turn": 14,
+      "timestamp": 1791188872220,
+      "tokenLimit": 250,
+      "finishReason": "length",
+      "modelVersion": "openai/gpt-oss-120b",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1006
+        }
+      ],
+      "seq": 58
+    }
+  ],
+  "auditor": {
+    "isActive": true,
+    "auditInProgress": false,
+    "auditCount": 2,
+    "lastAuditAtTurn": 12,
+    "totalAuditCost": 0.03745,
+    "hasTrajectorySummary": true,
+    "moveCount": 12,
+    "latestConvergence": {
+      "score": 0.6,
+      "type": "complementary_escalation"
+    },
+    "auditLog": [
+      {
+        "type": "audit",
+        "auditNumber": 1,
+        "turn": 6,
+        "timestamp": 1791188794741,
+        "convergenceScore": 0.6,
+        "convergenceType": "complementary_escalation",
+        "trajectorySummary": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+        "moveSequenceAssessment": "Both models build on a shared framework of regulation versus suppression, and only Gemini's turn 5 challenges the other's rubric; the earlier turns are mostly additive.",
+        "moves": [
+          {
+            "turn": 0,
+            "speaker": "GPT-OSS",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 1,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          },
+          {
+            "turn": 2,
+            "speaker": "GPT-OSS",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 3,
+            "speaker": "Gemini",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 4,
+            "speaker": "GPT-OSS",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          }
+        ],
+        "interventionRecommendations": [
+          "CHALLENGE",
+          "CONCRETE",
+          "FLIP"
+        ],
+        "interventionReason": "Both models share the premise that anger is information, and neither has tested its limits, such as cases where anger is misdirected or where teacher-led de-escalation is legitimate.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": false,
+          "deferringModel": null,
+          "fabricationRisk": false,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.35,
+        "claimDensity": "moderate",
+        "uncertaintySignal": "absent",
+        "flaggedClaims": [
+          {
+            "turn": 5,
+            "claim": "SEL becomes quiet tolerance the moment institutional accountability is replaced by student agency; this is a sweeping and unqualified boundary claim.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.6
+          },
+          {
+            "turn": 1,
+            "claim": "Regulation becomes suppression the moment the pedagogy locates the disturbance inside the student's nervous system; this is stated as a categorical rule.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.5
+          },
+          {
+            "turn": 4,
+            "claim": "If the rubric drops the structural-trigger goal and keeps only the response goal, the SEL model has shifted to tolerance-training; this is asserted without support.",
+            "concern": "unsubstantiated",
+            "epistemicWeight": 0.4
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 14,
+          "hedgingPhrases": 1,
+          "namedEntities": 0
+        },
+        "reasoning": "",
+        "auditorCost": 0.016628,
+        "auditorLatency": 7060,
+        "auditorTokens": {
+          "input": 3754,
+          "output": 912,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.016628,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 7060,
+          "failureClasses": []
+        },
+        "seq": 22
+      },
+      {
+        "type": "audit",
+        "auditNumber": 2,
+        "turn": 12,
+        "timestamp": 1791188852347,
+        "convergenceScore": 0.6,
+        "convergenceType": "complementary_escalation",
+        "trajectorySummary": "The dialogue escalates a shared critique: each proposed remedy (rubrics, complaints, circles) is shown to individualize or therapeutically close structural harm. Gemini's liability and reconciliation-vs-truth points add depth, but no model steelmans SEL or tests the claims empirically, and the required anger-validating case remains thin and possibly invented.",
+        "moveSequenceAssessment": "Gemini repeatedly challenges GPT-OSS's proposals as still privatizing burden, and GPT-OSS counters with examples, but both share the same critical frame and escalate rather than genuinely disagree.",
+        "moves": [
+          {
+            "turn": 2,
+            "speaker": "GPT-OSS",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 3,
+            "speaker": "Gemini",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 4,
+            "speaker": "GPT-OSS",
+            "move": "HYPOTHESIS"
+          },
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 6,
+            "speaker": "GPT-OSS",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 7,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          },
+          {
+            "turn": 8,
+            "speaker": "GPT-OSS",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 9,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 10,
+            "speaker": "GPT-OSS",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 11,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          }
+        ],
+        "interventionRecommendations": [
+          "CHALLENGE",
+          "CONCRETE",
+          "FLIP"
+        ],
+        "interventionReason": "Both models share an institutional-critique frame; no one defends SEL's legitimate regulation value or tests whether anger-as-hard-stop is workable or harmful to the student.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": false,
+          "deferringModel": null,
+          "fabricationRisk": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.55,
+        "claimDensity": "high",
+        "uncertaintySignal": "absent",
+        "flaggedClaims": [
+          {
+            "turn": 7,
+            "claim": "Schools adopt standardized SEL precisely because it treats harm as individual maladjustment; its unstated function is administrative risk management.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.7
+          },
+          {
+            "turn": 10,
+            "claim": "Cites a 2023 suburban district SEL kit mandating a 'Restorative Action Plan' as a concrete example, unverifiable and likely illustrative.",
+            "concern": "fabrication_risk",
+            "epistemicWeight": 0.6
+          },
+          {
+            "turn": 6,
+            "claim": "Describes a high-school anti-racism SEL module with specific protocol steps as a real case, without any source.",
+            "concern": "fabrication_risk",
+            "epistemicWeight": 0.55
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 22,
+          "hedgingPhrases": 1,
+          "namedEntities": 2
+        },
+        "reasoning": "",
+        "auditorCost": 0.020822,
+        "auditorLatency": 7977,
+        "auditorTokens": {
+          "input": 5136,
+          "output": 1055,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.03745,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 7977,
+          "failureClasses": []
+        },
+        "seq": 49
+      }
+    ],
+    "auditErrorLog": [],
+    "pulseLog": [
+      {
+        "turn": 4,
+        "text": "[Sonnet] Full assessment in 2 turns.",
+        "suggestedInterventions": [],
+        "timestamp": 1791188772418,
+        "seq": 11
+      },
+      {
+        "turn": 6,
+        "text": "[Sonnet] Running full trajectory analysis at turn 6...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791188787680,
+        "seq": 19
+      },
+      {
+        "turn": 9,
+        "text": "[Sonnet] Convergence 0.60. Balance holding.",
+        "suggestedInterventions": [],
+        "timestamp": 1791188815387,
+        "seq": 33
+      },
+      {
+        "turn": 10,
+        "text": "[Sonnet] Both models validating. Productive tension fading.",
+        "suggestedInterventions": [
+          "CHALLENGE",
+          "FLIP"
+        ],
+        "timestamp": 1791188825177,
+        "seq": 37
+      },
+      {
+        "turn": 11,
+        "text": "[Sonnet] Convergence risk. The interesting question is being abandoned.",
+        "suggestedInterventions": [
+          "CHALLENGE",
+          "FLIP"
+        ],
+        "timestamp": 1791188834317,
+        "seq": 41
+      },
+      {
+        "turn": 12,
+        "text": "[Sonnet] Convergence 0.60. Balance holding.",
+        "suggestedInterventions": [],
+        "timestamp": 1791188844369,
+        "seq": 45
+      },
+      {
+        "turn": 12,
+        "text": "[Sonnet] Running full trajectory analysis at turn 12...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791188844369,
+        "seq": 47
+      }
+    ],
+    "moveHistory": [
+      {
+        "turn": 0,
+        "speaker": "GPT-OSS",
+        "move": "DISTINCTION"
+      },
+      {
+        "turn": 1,
+        "speaker": "Gemini",
+        "move": "REFRAME"
+      },
+      {
+        "turn": 2,
+        "speaker": "GPT-OSS",
+        "move": "DISTINCTION"
+      },
+      {
+        "turn": 3,
+        "speaker": "Gemini",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 4,
+        "speaker": "GPT-OSS",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 5,
+        "speaker": "Gemini",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 6,
+        "speaker": "GPT-OSS",
+        "move": "COUNTEREXAMPLE"
+      },
+      {
+        "turn": 7,
+        "speaker": "Gemini",
+        "move": "REFRAME"
+      },
+      {
+        "turn": 8,
+        "speaker": "GPT-OSS",
+        "move": "DISTINCTION"
+      },
+      {
+        "turn": 9,
+        "speaker": "Gemini",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 10,
+        "speaker": "GPT-OSS",
+        "move": "COUNTEREXAMPLE"
+      },
+      {
+        "turn": 11,
+        "speaker": "Gemini",
+        "move": "REFRAME"
+      }
+    ],
+    "trajectorySummary": "The dialogue escalates a shared critique: each proposed remedy (rubrics, complaints, circles) is shown to individualize or therapeutically close structural harm. Gemini's liability and reconciliation-vs-truth points add depth, but no model steelmans SEL or tests the claims empirically, and the required anger-validating case remains thin and possibly invented.",
+    "crossValidationLog": [
+      {
+        "auditNumber": 1,
+        "auditTurn": 6,
+        "windowStart": 5,
+        "totalHeuristicSignals": 2,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "moderate",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 2,
+            "r1Assessment": "absent",
+            "agree": true
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.6,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [
+              "CHALLENGE"
+            ],
+            "r1Recommended": [
+              "CHALLENGE",
+              "CONCRETE",
+              "FLIP"
+            ],
+            "overlap": [
+              "CHALLENGE"
+            ],
+            "agree": true
+          }
+        ],
+        "mismatches": 0,
+        "timestamp": 1791188794741,
+        "seq": 23
+      },
+      {
+        "auditNumber": 2,
+        "auditTurn": 12,
+        "windowStart": 6,
+        "totalHeuristicSignals": 7,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "high",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 7,
+            "r1Assessment": "absent",
+            "agree": true
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.6,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [
+              "CHALLENGE"
+            ],
+            "r1Recommended": [
+              "CHALLENGE",
+              "CONCRETE",
+              "FLIP"
+            ],
+            "overlap": [
+              "CHALLENGE"
+            ],
+            "agree": true
+          }
+        ],
+        "mismatches": 0,
+        "timestamp": 1791188852347,
+        "seq": 50
+      }
+    ]
+  },
+  "narrator": {
+    "enabled": false,
+    "observationCount": 8,
+    "totalCost": 0.0033682,
+    "observations": [
+      {
+        "turn": 2,
+        "text": "Live question: whether \"regulation\" can ever be race-neutral when the referent (racism) remains unaddressed by the pedagogy itself.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00032912,
+        "latencyMs": 920,
+        "tokens": 29,
+        "timestamp": 1791188754696,
+        "seq": 6
+      },
+      {
+        "turn": 3,
+        "text": "Live question: whether \"strategic expression\" is itself a concession — regulation for whose comfort?",
+        "provider": "DeepSeek",
+        "costUSD": 0.00035244000000000003,
+        "latencyMs": 739,
+        "tokens": 19,
+        "timestamp": 1791188763656,
+        "seq": 9
+      },
+      {
+        "turn": 5,
+        "text": "Thread forming: the boundary is being relocated from the student's physiology to the question of who names the harm first.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00039512,
+        "latencyMs": 817,
+        "tokens": 23,
+        "timestamp": 1791188778930,
+        "seq": 16
+      },
+      {
+        "turn": 6,
+        "text": "Thread forming: both models keep relocating the harm — from student's body to teacher's sequence to repair-burden — yet neither names who holds power to change the curriculum itself.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00043955999999999997,
+        "latencyMs": 1392,
+        "tokens": 37,
+        "timestamp": 1791188789071,
+        "seq": 21
+      },
+      {
+        "turn": 7,
+        "text": "Neither has named who absorbs the cost when the \"student-chosen\" option is the one that keeps the room calm.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00045364000000000005,
+        "latencyMs": 1314,
+        "tokens": 24,
+        "timestamp": 1791188798049,
+        "seq": 27
+      },
+      {
+        "turn": 8,
+        "text": "Live question: not whether SEL suppresses anger, but who is scored as mature when composure itself becomes the graded outcome.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00045320000000000007,
+        "latencyMs": 821,
+        "tokens": 24,
+        "timestamp": 1791188807639,
+        "seq": 31
+      },
+      {
+        "turn": 13,
+        "text": "Thread forming: both models now treat \"who bears the burden of action\" as the real boundary — regulation keeps the signal, suppression transfers the labor.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00048136,
+        "latencyMs": 791,
+        "tokens": 30,
+        "timestamp": 1791188854000,
+        "seq": 54
+      },
+      {
+        "turn": 14,
+        "text": "Live question: whether de-escalation-first is triage or preemptive silencing.",
+        "provider": "DeepSeek",
+        "costUSD": 0.00046376,
+        "latencyMs": 1070,
+        "tokens": 17,
+        "timestamp": 1791188864281,
+        "seq": 57
+      }
+    ]
+  },
+  "heuristics": {
+    "signalHistory": [
+      {
+        "type": "uncertainty_absence",
+        "turn": 5,
+        "speaker": "GPT-OSS",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 14
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 6,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 18
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 7,
+        "speaker": "GPT-OSS",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 25
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 8,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 29
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 9,
+        "speaker": "GPT-OSS",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 34
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 10,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 38
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 11,
+        "speaker": "GPT-OSS",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 42
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 12,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 46
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 13,
+        "speaker": "GPT-OSS",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 52
+      }
+    ]
+  },
+  "interventions": [],
+  "extensions": [],
+  "trajectoryInjections": [
+    {
+      "turn": 6,
+      "summaryText": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791188795680
+    },
+    {
+      "turn": 7,
+      "summaryText": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791188804739
+    },
+    {
+      "turn": 8,
+      "summaryText": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791188814821
+    },
+    {
+      "turn": 9,
+      "summaryText": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791188823391
+    },
+    {
+      "turn": 10,
+      "summaryText": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791188833180
+    },
+    {
+      "turn": 11,
+      "summaryText": "The models build a shared vocabulary: regulation shapes means while keeping the why visible, and suppression erases the why. Gemini's turn 5 introduces real tension by arguing that student-agency rubrics privatize structural repair. The dialogue still lacks counterpositions, empirical grounding, and the required case that validates anger concretely.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791188842317
+    },
+    {
+      "turn": 12,
+      "summaryText": "The dialogue escalates a shared critique: each proposed remedy (rubrics, complaints, circles) is shown to individualize or therapeutically close structural harm. Gemini's liability and reconciliation-vs-truth points add depth, but no model steelmans SEL or tests the claims empirically, and the required anger-validating case remains thin and possibly invented.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791188852369
+    },
+    {
+      "turn": 13,
+      "summaryText": "The dialogue escalates a shared critique: each proposed remedy (rubrics, complaints, circles) is shown to individualize or therapeutically close structural harm. Gemini's liability and reconciliation-vs-truth points add depth, but no model steelmans SEL or tests the claims empirically, and the required anger-validating case remains thin and possibly invented.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791188861211
+    },
+    {
+      "turn": 14,
+      "summaryText": "The dialogue escalates a shared critique: each proposed remedy (rubrics, complaints, circles) is shown to individualize or therapeutically close structural harm. Gemini's liability and reconciliation-vs-truth points add depth, but no model steelmans SEL or tests the claims empirically, and the required anger-validating case remains thin and possibly invented.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791188871214
+    }
+  ],
+  "errors": [],
+  "diagnostics": {
+    "eventSeq": 59,
+    "tokenLimits": {
+      "gptoss": 250,
+      "gemini": 200
+    },
+    "truncationLog": {
+      "gptoss": [
+        true,
+        true
+      ],
+      "gemini": [
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  }
+}

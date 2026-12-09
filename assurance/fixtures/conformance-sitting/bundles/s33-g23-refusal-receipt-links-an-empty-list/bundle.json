@@ -1,0 +1,63 @@
+{
+  "bundleVersion": "0.2",
+  "generatedAt": "2026-11-14T12:00:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.2.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "cap_1794651300000_e2e0a1ae",
+    "artifactType": "source_capture",
+    "schemaVersion": "0.1.0",
+    "source": "agora",
+    "origin": "organic",
+    "intent": "capture",
+    "createdBy": "crawl",
+    "runType": "capture",
+    "key": "source_capture/0.1.0/capture/source-capture-a-made-up-public-body-e2e0a1ae-2026-11-14T101500000Z.json",
+    "file": "record/source-capture-a-made-up-public-body-e2e0a1ae-2026-11-14T101500000Z.json",
+    "bytes": 708
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:7eb772ba2c7ee1aff02ef0ad10dd9f367e14f2a18823bd958c25a48ffd350526",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-11-14.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "agora",
+      "createdBy": "crawl"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": null,
+      "carried": false
+    },
+    "instrument": null,
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.5.0"
+    },
+    "profile": null,
+    "profileVersion": null,
+    "verdict": "pass",
+    "codes": []
+  }
+}

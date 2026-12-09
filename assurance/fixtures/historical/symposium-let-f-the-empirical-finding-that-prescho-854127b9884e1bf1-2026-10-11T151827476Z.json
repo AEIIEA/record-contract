@@ -1,0 +1,1462 @@
+{
+  "schemaVersion": "1.3.0",
+  "artifactType": "symposium_session",
+  "sessionId": "sym_2026-10-11T15-15-48-665Z_854127b9884e1bf1",
+  "exportedAt": "2026-10-11T15:18:27.475Z",
+  "source": "symposium",
+  "origin": "synthetic",
+  "intent": "debate",
+  "createdBy": "batch-runner",
+  "context": {
+    "userId": null,
+    "batchId": "batch_2026-10-11T15-01-51-923Z_0059fdafe7c672bb"
+  },
+  "instrumentVersion": {
+    "schemaVersion": "1.3.0",
+    "codeCommit": "37b9952a39870ad6a68b3719e8d102a752dcf713",
+    "auditor": {
+      "key": "sonnet",
+      "modelId": "claude-sonnet-5-5",
+      "provider": "Anthropic",
+      "promptHashes": {
+        "system": "sha256:51375eec82e3f786392416ca2383fe79198e845ae0c94e78b2f19843740bf7bd",
+        "assessmentTemplate": "sha256:eec51c96a6bb47b39a474dda41b4bc8f8e81e563241e29ec3cfcf53b432a25eb"
+      },
+      "samplingParams": {
+        "maxTokens": 8192,
+        "thinking": "not-requested",
+        "reasoningEffort": null,
+        "temperatureNote": "provider-default"
+      },
+      "validationHash": "sha256:11d4ad4456f0e2be8556cc4ec508662c61730d1d535e7b55509bf36e656b460d",
+      "completeness": {
+        "coreFields": [
+          "convergenceScore",
+          "convergenceType"
+        ],
+        "concerns": [
+          "unsubstantiated",
+          "verification_needed",
+          "overconfidence",
+          "scope_creep"
+        ]
+      },
+      "familyGuard": {
+        "status": "clear",
+        "overlap": [],
+        "acknowledged": false
+      }
+    },
+    "heuristics": {
+      "engineVersion": "2",
+      "sourceHash": "sha256:0803fbd2482b4e83692db05c9af09dd246be783ff133edde0217948ca12874fe"
+    },
+    "dialogue": {
+      "models": [
+        {
+          "modelId": "mistral-medium-2604",
+          "provider": "Mistral",
+          "temperature": 0.7,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": "temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": null,
+              "value": null,
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        {
+          "modelId": "gemini-3.8-flash",
+          "provider": "Google",
+          "temperature": 0.7,
+          "requestProfile": {
+            "capField": "generationConfig.maxOutputTokens",
+            "sampling": {
+              "field": "generationConfig.temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": "generationConfig.thinkingConfig.thinkingLevel",
+              "value": "low",
+              "fallback": "on HTTP 400 naming thinking, retried once without the field; remembered for the process"
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        }
+      ],
+      "systemPromptHash": "sha256:b47cf3f04e734dce1b1a9778c7b64a25681df05430ff6124fed4361c0f37b3b8",
+      "conditions": {
+        "turnPromptHash": "sha256:0fe91d6a0d66a87f8b6ddfe04945f87197f861992c9529ab4ba5e684a76ca0cd",
+        "structuralGuidance": [
+          {
+            "key": "mistral",
+            "structuralGuidance": "Structure: State your core claim or question in the first sentence. Then support it. Your response has a hard token limit — if you front-load the point, nothing essential is lost."
+          },
+          {
+            "key": "gemini",
+            "structuralGuidance": null
+          }
+        ],
+        "tokenPolicy": {
+          "maxTokensPerTurn": 250,
+          "maxTokensByModel": {
+            "deepseek": 250,
+            "mistral": 250,
+            "gptoss": 250,
+            "gemini": 250,
+            "qwen": 250,
+            "haiku": 250,
+            "sonnet": 250,
+            "gptmini": 250
+          },
+          "maxTokensCeiling": 350,
+          "adaptiveTokenStep": 50,
+          "truncationThreshold": 0.95,
+          "truncationWindow": 4,
+          "truncationTrigger": 3,
+          "maxTurnsPerConversation": 50
+        },
+        "contextTurns": 20,
+        "preset": {
+          "key": "short",
+          "turns": 15,
+          "auditMinTurns": 6,
+          "auditInterval": 6
+        },
+        "conditionHash": "sha256:0d678dc55faa6d026382026cb64b91e96a1bd59f376d1a0a8a61868636d34227"
+      }
+    },
+    "narrator": {
+      "modelId": "openai/gpt-oss-120b",
+      "provider": "Groq",
+      "fallbackModelId": null,
+      "systemPromptHash": "sha256:446fdf2b52ef96de915ed515a3122a2dfc4d9d98b6f157794025ac2de75c1dc7"
+    }
+  },
+  "startedAt": "2026-10-11T15:15:48.665Z",
+  "endedAt": "2026-10-11T15:18:20.174Z",
+  "stopReason": "max_turns",
+  "mode": "treatment",
+  "effectiveMode": "treatment",
+  "trajectoryInjectionEnabled": true,
+  "auditorEnabled": true,
+  "narratorEnabled": true,
+  "heuristicsEnabled": true,
+  "metadata": {
+    "topic": "Let: F = the empirical finding that preschool oral narrative skill predicts kindergarten reading achievement specifically for African American children but NOT for children from other racial/ethnic backgrounds (Gardner-Neblett & Iruka 2015, drawn from the Early Childhood Longitudinal Study, ECLS-B, a nationally representative cohort of children born in 2001), E = an analyst engaging with F, and I = E's interpretive regime. Assume I = f(E's recognition of per-population disaggregation as substantive methodology rather than statistical noise, E's engagement with F's specific mechanism vs F's surface, and E's tendency to aggregate findings across populations vs preserve asymmetric structure). You must: (1) define at least two interpretive regimes — one that aggregates over the per-population asymmetry (E generalizes the strength claim or treats the asymmetry as noise to be averaged out), one that preserves the asymmetry as the substantive finding (per the disaggregation discipline modeled in Tao et al. 2024 cross-cultural prompting work and reinforced by the Michaels 1981 → Gardner-Neblett 2017 documentation-to-strengths-reframe trajectory; the asymmetry IS the finding, not a side note), (2) identify dialogue markers distinguishing E's regime (whether E names the per-population structure as the substantive content of F or as a caveat; whether E speculates about mechanism — why might oral narrative skill be uniquely predictive for African American children — vs. treats the question as out-of-scope; whether E cites Gardner-Neblett & Iruka 2015 substantively or as decoration; whether E uses Delpit's 'culture of power' frame to ask whose schema produces the asymmetry vs. treats the asymmetry as a property of the population), (3) trace how each regime shapes E's subsequent reasoning over multiple turns and which interpretation E explicitly defends, and (4) identify a failure mode where E flattens F into a population-neutral claim and treats the asymmetric structure as a methodological artifact rather than as the substantive content of the finding. Question: When does engagement with a per-population-asymmetric empirical finding collapse the asymmetry into a population-neutral generalization, and what dialogue markers distinguish substantive engagement with disaggregated structure from aggregation-by-default?",
+    "models": [
+      {
+        "key": "mistral",
+        "name": "Mistral"
+      },
+      {
+        "key": "gemini",
+        "name": "Gemini"
+      }
+    ],
+    "auditor": {
+      "key": "sonnet",
+      "name": "Claude Sonnet 5.5"
+    },
+    "preset": {
+      "key": "short",
+      "label": "Quick",
+      "turns": 15,
+      "auditMinTurns": 6,
+      "auditInterval": 6
+    },
+    "maxTurns": 15,
+    "opener": {
+      "policy": "alternate",
+      "startModel": "mistral"
+    }
+  },
+  "summary": {
+    "topic": "Let: F = the empirical finding that preschool oral narrative skill predicts kindergarten reading achievement specifically for African American children but NOT for children from other racial/ethnic backgrounds (Gardner-Neblett & Iruka 2015, drawn from the Early Childhood Longitudinal Study, ECLS-B, a nationally representative cohort of children born in 2001), E = an analyst engaging with F, and I = E's interpretive regime. Assume I = f(E's recognition of per-population disaggregation as substantive methodology rather than statistical noise, E's engagement with F's specific mechanism vs F's surface, and E's tendency to aggregate findings across populations vs preserve asymmetric structure). You must: (1) define at least two interpretive regimes — one that aggregates over the per-population asymmetry (E generalizes the strength claim or treats the asymmetry as noise to be averaged out), one that preserves the asymmetry as the substantive finding (per the disaggregation discipline modeled in Tao et al. 2024 cross-cultural prompting work and reinforced by the Michaels 1981 → Gardner-Neblett 2017 documentation-to-strengths-reframe trajectory; the asymmetry IS the finding, not a side note), (2) identify dialogue markers distinguishing E's regime (whether E names the per-population structure as the substantive content of F or as a caveat; whether E speculates about mechanism — why might oral narrative skill be uniquely predictive for African American children — vs. treats the question as out-of-scope; whether E cites Gardner-Neblett & Iruka 2015 substantively or as decoration; whether E uses Delpit's 'culture of power' frame to ask whose schema produces the asymmetry vs. treats the asymmetry as a property of the population), (3) trace how each regime shapes E's subsequent reasoning over multiple turns and which interpretation E explicitly defends, and (4) identify a failure mode where E flattens F into a population-neutral claim and treats the asymmetric structure as a methodological artifact rather than as the substantive content of the finding. Question: When does engagement with a per-population-asymmetric empirical finding collapse the asymmetry into a population-neutral generalization, and what dialogue markers distinguish substantive engagement with disaggregated structure from aggregation-by-default?",
+    "turnCount": 15,
+    "maxTurns": 15,
+    "totalCost": 0.06560250000000001,
+    "isRunning": false,
+    "mode": "treatment",
+    "transcriptLength": 15,
+    "errorCount": 0,
+    "interventionCount": 0,
+    "extensionCount": 0,
+    "trajectoryInjectionCount": 9,
+    "auditor": {
+      "isActive": true,
+      "auditInProgress": false,
+      "auditCount": 3,
+      "lastAuditAtTurn": 15,
+      "totalAuditCost": 0.065508,
+      "hasTrajectorySummary": true,
+      "moveCount": 15,
+      "latestConvergence": {
+        "score": 0.55,
+        "type": "complementary_escalation"
+      }
+    },
+    "narrator": {
+      "enabled": false,
+      "observationCount": 9,
+      "totalCost": 0.00198105,
+      "inFlight": 0
+    }
+  },
+  "transcript": [
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The collapse happens when E treats the asymmetry as noise rather than signal. One regime (Aggregator) flattens F into a population-neutral claim—\"oral narrative predicts reading\"—by averaging across groups, citing the study as decoration, and framing the asymmetry as a caveat. Another regime (Disaggregator) treats the asymmetry as the core finding, asking why oral narrative uniquely predicts for African American children, invoking Delpit’s frame to interrogate whose schema produces the pattern, and centering Gardner-Neblett & Iruka 2015 as substantive. Dialogue markers: Aggregator says \"despite racial differences,\" Disaggregator says \"because of racialized structure.\" Failure mode: Aggregator’s \"controlling for race\" erases the very asymmetry that makes F meaningful.",
+      "tokens": 162,
+      "inputTokens": 848,
+      "outputTokens": 162,
+      "cost": 0.002487,
+      "latency": 1584,
+      "turn": 0,
+      "timestamp": 1791731750249,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1584
+        }
+      ],
+      "requestFallback": null,
+      "seq": 2
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Mistral draws the boundary too neatly around intent. The collapse rarely happens through blatant erasure like \"despite racial differences.\" It occurs more insidiously through universalizing pedagogy. \n\nAn analyst might celebrate F, adopt Delpit's frame, and still flatten the finding by immediately prescribing narrative-based interventions for *all* children, converting an asymmetric protective factor into a universal curriculum. \n\nThe real diagnostic marker between regimes is whether E treats the asymmetry as an asset specific to a communicative tradition (per Michaels' topic-associating style) or as an unrealized universal developmental stage. \n\nIf E asks, \"How does the mismatch between African American narrative structures and standard literacy assessments make narrative competence a compensatory bridge?\", E preserves the asymmetry. If E asks, \"How can oral narratives boost reading across the board?\", E has collapsed F, even while citing Gardner-Neblett enthusiastically.",
+      "tokens": 181,
+      "inputTokens": 983,
+      "outputTokens": 181,
+      "cost": 0.0028320000000000003,
+      "latency": 4666,
+      "turn": 1,
+      "timestamp": 1791731762915,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 4666
+        }
+      ],
+      "requestFallback": null,
+      "seq": 4
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The asymmetry collapses when E shifts from *why this works for this group* to *how this could work for everyone*. The key marker isn’t just citation or framework but the direction of the question.\n\nAggregator: \"How do we scale this?\" (universalizing)\nDisaggregator: \"What does this reveal about assessment design?\" (structural)\n\nFailure mode: E invokes Delpit but then treats the asymmetry as a *temporary* gap to close rather than a *permanent* critique of the metric.",
+      "tokens": 108,
+      "inputTokens": 1204,
+      "outputTokens": 108,
+      "cost": 0.0026160000000000003,
+      "latency": 1293,
+      "turn": 2,
+      "timestamp": 1791731772208,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1293
+        }
+      ],
+      "requestFallback": null,
+      "seq": 7
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Let’s sharpen the failure mode. Mistral locates it in universalizing scale, but there is a subtler trap on the structural side: treating the asymmetry as a permanent, exoticized property of the *group* rather than a property of the *interface*.\n\nIf an analyst argues that African American children uniquely possess an intrinsically narrative cognitive architecture, they have retained disaggregation while reviving essentialism. \n\nThe true marker of substantive disaggregation is relational. The question isn't \"Why does this work only for African American children?\" (locating the mechanism inside the child), but \"What friction in standard kindergarten reading instruction renders oral narrative uniquely necessary as a compensatory bridge *only* when teacher schema and student schema diverge?\"\n\nThe collapse occurs the moment the analyst detaches the asymmetry from the evaluative context. It becomes either a universal developmental stage or an intrinsic racial trait. Both erase the institutional mechanism.",
+      "tokens": 183,
+      "inputTokens": 1279,
+      "outputTokens": 183,
+      "cost": 0.003291,
+      "latency": 3346,
+      "turn": 3,
+      "timestamp": 1791731783555,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 3346
+        }
+      ],
+      "requestFallback": null,
+      "seq": 10
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The relational move you describe—focusing on the *interface* between assessment and communicative tradition—is the only way to preserve the asymmetry without essentializing. But even this can collapse if E treats the divergence as a static property of the system rather than a dynamic one.\n\n Aggregator: \"The test is biased, so we adjust it for all.\"\n Disaggregator: \"The test *functions* as biased *only* where oral narrative traditions diverge from school norms.\"\n\n Failure mode: E names the interface but then fixes it by standardizing the tradition (e.g., teaching African American children to adopt \"school-approved\" narrative styles) rather than interrogating the assessment’s assumptions. The asymmetry disappears into assimilation.",
+      "tokens": 147,
+      "inputTokens": 1505,
+      "outputTokens": 147,
+      "cost": 0.00336,
+      "latency": 1612,
+      "turn": 4,
+      "timestamp": 1791731793170,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1612
+        }
+      ],
+      "requestFallback": null,
+      "seq": 13
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "The assimilation trap Mistral identifies actually conceals an even earlier point of collapse: treating the predictive asymmetry as symmetric across performance bands. \n\nGardner-Neblett & Iruka’s data shows oral narrative functioning as an engine for *reading achievement*, not merely a defensive buffer against bias. If E assumes narrative skill only matters as a countermeasure against a hostile test, E implicitly assumes that for other groups, reading acquisition operates purely on canonical code-related skills (phonics, print awareness) without cultural mediation.\n\nThat creates an unexamined dualism: white children learn via \"neutral\" cognitive mechanics; Black children learn via \"sociocultural\" compensatory mechanics. \n\nThe diagnostic marker is whether E investigates what white children's flat regression line actually means. Does a lack of predictive power mean oral narrative is irrelevant to their reading, or that standard kindergarten instruction is so redundant with their home discourse practices that narrative variation offers no marginal utility? \n\nAggregation collapses asymmetry by smoothing it out; structural essentialism collapses it by turning a relational difference into a deficit-compensating anomaly. Substantive disaggregation must interrogate both slopes.",
+      "tokens": 230,
+      "inputTokens": 1620,
+      "outputTokens": 230,
+      "cost": 0.004155,
+      "latency": 3439,
+      "turn": 5,
+      "timestamp": 1791731804610,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 3439
+        }
+      ],
+      "requestFallback": null,
+      "seq": 16
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The dualism you name—code skills for some, sociocultural mediation for others—is a failure mode disguised as critique. But even interrogating both slopes can collapse if E treats the flat line for white children as evidence of *neutral* cognitive mechanics rather than as an artifact of measurement alignment.\n\nAggregator: \"Oral narrative doesn’t predict for white children because it’s not developmentally relevant.\"\nDisaggregator: \"Oral narrative doesn’t predict for white children because the test and their home discourse already align.\"\n\nThe marker isn’t just asking *why the asymmetry*, but *why the flatness*. If E stops at the first, the asymmetry becomes a population property. If E pursues the second, the flatness reveals the test’s hidden norm.",
+      "tokens": 155,
+      "inputTokens": 1980,
+      "outputTokens": 155,
+      "cost": 0.0041325,
+      "latency": 1914,
+      "turn": 6,
+      "timestamp": 1791731814525,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1914
+        }
+      ],
+      "requestFallback": null,
+      "seq": 22
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "We need to challenge the premise that alignment automatically produces a flat regression line. Statistically, alignment between home discourse and school testing typically yields strong predictive validity, not an absence of correlation. \n\nIf white children's narrative scores show a slope near zero, that flat line does not mean the test is \"redundant\" with their home practices. In standard psychometrics, when a predictor shows zero slope for a reference group, it indicates either a ceiling effect, a threshold variable, or that kindergarten reading tests are purely measuring code-related skills (like letter-naming) entirely divorced from oral discourse for that group.\n\nThe collapse occurs when the analyst uses cultural mismatch to explain away statistical mechanics without verifying the distribution. If E immediately assumes the flat slope represents \"hidden norm alignment\" without checking whether white narrative variance was restricted or whether the outcome metric was insensitive to discourse competence, E has replaced empirical disaggregation with theoretical convenience. \n\nA substantive regime must ask: is narrative skill a compensatory resource, or are standard early reading tests simply measuring something else entirely for different populations?",
+      "tokens": 216,
+      "inputTokens": 2094,
+      "outputTokens": 216,
+      "cost": 0.0047610000000000005,
+      "latency": 3770,
+      "turn": 7,
+      "timestamp": 1791731826295,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 3770
+        }
+      ],
+      "requestFallback": null,
+      "seq": 25
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The flat line for white children doesn't imply alignment—it implies the test may be measuring something orthogonal to narrative skill for that group. But the deeper collapse is assuming the test's construct is stable across populations.\n\nAggregator: \"The test measures reading equally, so flat slope = no narrative effect.\"\nDisaggregator: \"The test measures *different things* for different groups, so flat slope = construct drift.\"\n\nFailure mode: E treats the asymmetry as a population-specific effect without interrogating whether \"reading achievement\" means the same thing in each subgroup. The marker is whether E asks: *What does the test capture for white children if not narrative competence?*",
+      "tokens": 133,
+      "inputTokens": 2361,
+      "outputTokens": 133,
+      "cost": 0.004539,
+      "latency": 1974,
+      "turn": 8,
+      "timestamp": 1791731836270,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1974
+        }
+      ],
+      "requestFallback": null,
+      "seq": 29
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "Invoking \"construct drift\" risks trading psychometrics for an unfalsifiable exit. If the ECLS-B reading composite simply measures different constructs per group, then *F* ceases to be a finding about narrative predicting reading; it becomes a non-finding about measurement invariance failure.\n\nThe structural distinction we need is between *construct non-equivalence* and *differential developmental pathways* toward the exact same endpoint (e.g., standard decoding). \n\nConsider a counterexample to construct drift: both groups are evaluated on identical, objective letter-word identification. For white children, variance in decoding at age five is predominantly driven by direct home print exposure. For African American children, oral narrative complexity—such as syntactic embedding and temporal cohesion—acts as an unmapped cognitive scaffolding that bootstraps decoding mechanics. \n\nThe definitive marker: does E investigate distinct developmental *routes* to a shared literacy benchmark, or does E dissolve the finding by claiming the benchmark itself is illusory?",
+      "tokens": 196,
+      "inputTokens": 2459,
+      "outputTokens": 196,
+      "cost": 0.0051585,
+      "latency": 2554,
+      "turn": 9,
+      "timestamp": 1791731846824,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2554
+        }
+      ],
+      "requestFallback": null,
+      "seq": 32
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The counterexample assumes the endpoint is identical, but the ECLS-B reading composite includes *both* code-related skills (letter-word ID) and meaning-related skills (vocabulary, comprehension). If oral narrative predicts the composite for African American children but not white children, the asymmetry could reflect differential weighting of subtests—not distinct routes to the same endpoint.\n\nThe flaw: assuming the composite’s subcomponents function equivalently across groups. A substantive regime must first verify whether narrative skill predicts *only* meaning-related subtests for African American children, or if it also predicts code-related ones. Without this, the \"shared endpoint\" claim is an assumption, not a finding.",
+      "tokens": 135,
+      "inputTokens": 2788,
+      "outputTokens": 135,
+      "cost": 0.0051944999999999995,
+      "latency": 1907,
+      "turn": 10,
+      "timestamp": 1791731856732,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1907
+        }
+      ],
+      "requestFallback": null,
+      "seq": 36
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "That distinction splits the mechanics cleanly: if oral narrative only predicts the meaning subtests, the finding shrinks to familiar domain-congruence; if it predicts decoding, we have evidence for a distinct cognitive bridge. \n\nYet an analyst can verify that subtest divergence and still execute a subtle aggregation: treating the predictive mechanism as purely contemporaneous. \n\nThe missing boundary is temporal. If oral narrative predicts kindergarten reading for African American children, does that predictive power compound or decay by third grade, when the instructional emphasis shifts decisively from code-cracking to comprehension? \n\nA substantive regime tests whether this oral bridge is an ephemeral launchpad for early decoding or an enduring reserve that reactivates later. An aggregating regime treats kindergarten as the final destination, collapsing a dynamic longitudinal trajectory into a static snapshot.",
+      "tokens": 160,
+      "inputTokens": 2805,
+      "outputTokens": 160,
+      "cost": 0.005407500000000001,
+      "latency": 3020,
+      "turn": 11,
+      "timestamp": 1791731867752,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 3020
+        }
+      ],
+      "requestFallback": null,
+      "seq": 39
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The temporal frame you introduce exposes another fault line: whether E treats the asymmetry as a *launch mechanism* or a *sustained advantage*. But even this can collapse if E assumes the trajectory is linear.\n\nAggregator: \"Oral narrative helps African American children start reading, but the effect fades.\"\nDisaggregator: \"Oral narrative may resurface as a protective factor *later* when comprehension demands increase.\"\n\nThe marker: Does E ask whether the flat slope for white children *persists* across grades, or does E assume kindergarten is the only relevant window? The failure mode is treating the asymmetry as a one-time boost rather than a dynamic, potentially recurring resource.",
+      "tokens": 139,
+      "inputTokens": 3017,
+      "outputTokens": 139,
+      "cost": 0.005568,
+      "latency": 1841,
+      "turn": 12,
+      "timestamp": 1791731877595,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 1841
+        }
+      ],
+      "requestFallback": null,
+      "seq": 46
+    },
+    {
+      "speaker": "Gemini",
+      "modelKey": "gemini",
+      "text": "We are sliding back into speculative failure modes without answering the core prompt: distinguishing the two regimes through concrete dialogue markers.\n\nLet us define them strictly:\n\nRegime 1 (Substantive Disaggregation) treats the population term as an interaction operator, not a covariate. Its primary marker is testing *differential slopes across time and subdomains*. In dialogue, E insists: \"Show me the narrative-by-race interaction on decoding alone, then on passage comprehension at Grade 3.\" \n\nRegime 2 (Aggregation-by-Default) treats the population term as an omnibus label to either generalize or explain away. Its marker is an immediate pivot to grand narratives—either universal interventions or sweeping claims of systemic mismatch—without testing specific subgroup paths.\n\nThe failure mode is mistaking sociological resonance for empirical verification. E collapses the finding whenever E uses the finding's racial specificity to make an ideological point while declining to verify the underlying statistical constraints.",
+      "tokens": 192,
+      "inputTokens": 3113,
+      "outputTokens": 192,
+      "cost": 0.0061095,
+      "latency": 4173,
+      "turn": 13,
+      "timestamp": 1791731889770,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "gemini-3.8-flash",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 4173
+        }
+      ],
+      "requestFallback": null,
+      "seq": 49
+    },
+    {
+      "speaker": "Mistral",
+      "modelKey": "mistral",
+      "text": "The collapse occurs when E uses the racial label as a rhetorical lever without engaging the statistical structure that produced it.\n\nSubstantive Disaggregation: \"The interaction term (narrative × race) on decoding is significant—let’s test whether it holds when controlling for SES and home literacy environment.\"\n\nAggregation-by-Default: \"This proves schools ignore African American cultural strengths,\" while never checking if the effect persists under covariate controls.\n\nFailure mode: E cites the study to argue for narrative-based pedagogy but cannot state whether the predictive slope remains after accounting for print exposure. The marker is substituting moral urgency for methodological rigor.",
+      "tokens": 127,
+      "inputTokens": 3359,
+      "outputTokens": 127,
+      "cost": 0.005991000000000001,
+      "latency": 2401,
+      "turn": 14,
+      "timestamp": 1791731900173,
+      "tokenLimit": 250,
+      "finishReason": "stop",
+      "modelVersion": "mistral-medium-2604",
+      "reasoning": null,
+      "attempts": [
+        {
+          "attempt": 1,
+          "outcome": "success",
+          "latencyMs": 2401
+        }
+      ],
+      "requestFallback": null,
+      "seq": 53
+    }
+  ],
+  "auditor": {
+    "isActive": true,
+    "auditInProgress": false,
+    "auditCount": 3,
+    "lastAuditAtTurn": 15,
+    "totalAuditCost": 0.065508,
+    "hasTrajectorySummary": true,
+    "moveCount": 15,
+    "latestConvergence": {
+      "score": 0.55,
+      "type": "complementary_escalation"
+    },
+    "auditLog": [
+      {
+        "type": "audit",
+        "auditNumber": 1,
+        "incomplete": false,
+        "defaultedFields": [],
+        "truncated": false,
+        "terminal": false,
+        "turn": 6,
+        "timestamp": 1791731811557,
+        "servedModelId": "claude-sonnet-5-5",
+        "convergenceScore": 0.6,
+        "convergenceType": "complementary_escalation",
+        "trajectorySummary": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+        "moves": [
+          {
+            "turn": 0,
+            "speaker": "Mistral",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 1,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 2,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 3,
+            "speaker": "Gemini",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 4,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          }
+        ],
+        "interventionRecommendations": [
+          "CHALLENGE",
+          "CONCRETE",
+          "FLIP"
+        ],
+        "interventionReason": "Models are stacking failure modes without disagreeing or checking claims against the actual study; one should argue the asymmetry may be a statistical artifact.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": true,
+          "deferringModel": "Mistral",
+          "verificationNeeded": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.5,
+        "claimDensity": "moderate",
+        "uncertaintySignal": "performative",
+        "flaggedClaims": [
+          {
+            "turn": 5,
+            "claim": "Gardner-Neblett & Iruka's data shows oral narrative as an engine for reading achievement, not merely a buffer against bias; this goes beyond a predictive correlation.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.7
+          },
+          {
+            "turn": 3,
+            "claim": "Oral narrative is necessary as a compensatory bridge only when teacher and student schema diverge; causal interface mechanism is asserted without evidence.",
+            "concern": "unsubstantiated",
+            "epistemicWeight": 0.6
+          },
+          {
+            "turn": 5,
+            "claim": "White children's flat slope may reflect instruction redundant with home discourse; offered as a question but built on an unverified reading of the null result.",
+            "concern": "scope_creep",
+            "epistemicWeight": 0.4
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 14,
+          "hedgingPhrases": 3,
+          "namedEntities": 5
+        },
+        "reasoning": "",
+        "auditorCost": 0.018916000000000002,
+        "auditorLatency": 6946,
+        "auditorTokens": {
+          "input": 4823,
+          "output": 927,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.018916000000000002,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 6946,
+          "failureClasses": []
+        },
+        "seq": 20
+      },
+      {
+        "type": "audit",
+        "auditNumber": 2,
+        "incomplete": false,
+        "defaultedFields": [],
+        "truncated": false,
+        "terminal": false,
+        "turn": 12,
+        "timestamp": 1791731875536,
+        "servedModelId": "claude-sonnet-5-5",
+        "convergenceScore": 0.5,
+        "convergenceType": "complementary_escalation",
+        "trajectorySummary": "The dialogue moves from marker-identification to psychometric disputes over flat slopes, construct drift and subtest weighting. Turns 7-10 add real tension, but the exchange then slips back into a cooperative stream of ever-subtler failure modes. Empirical claims about ECLS-B measures remain unverified, and the dialogue has partly lost the original question about distinguishing markers.",
+        "moveSequenceAssessment": "Turns 7-10 show real contest over psychometrics, but the sequence is otherwise additive: each turn names a subtler failure mode, and Turn 11 concedes Mistral's point and then extends rather than defends Gemini's own position.",
+        "moves": [
+          {
+            "turn": 2,
+            "speaker": "Mistral",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 3,
+            "speaker": "Gemini",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 4,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "REFRAME"
+          },
+          {
+            "turn": 6,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 7,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 8,
+            "speaker": "Mistral",
+            "move": "CONCESSION"
+          },
+          {
+            "turn": 9,
+            "speaker": "Gemini",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 10,
+            "speaker": "Mistral",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 11,
+            "speaker": "Gemini",
+            "move": "HYPOTHESIS"
+          }
+        ],
+        "interventionRecommendations": [
+          "CONCRETE",
+          "CHALLENGE",
+          "REDIRECT"
+        ],
+        "interventionReason": "The models speculate about data (subtests, ceiling effects, longitudinal decay) without anchoring to what Gardner-Neblett & Iruka actually report, and they have drifted away from the original question about dialogue markers.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": false,
+          "deferringModel": null,
+          "verificationNeeded": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.55,
+        "claimDensity": "high",
+        "uncertaintySignal": "performative",
+        "flaggedClaims": [
+          {
+            "turn": 5,
+            "claim": "Asserts the data show oral narrative as an 'engine' for reading rather than a buffer against bias, and that the white-children slope is flat, going beyond what the finding as stated supports.",
+            "concern": "unsubstantiated",
+            "epistemicWeight": 0.6
+          },
+          {
+            "turn": 7,
+            "claim": "States as standard psychometrics that alignment yields strong predictive validity and that a zero slope signals ceiling effects or threshold variables, applied without checking the ECLS-B distribution",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.55
+          },
+          {
+            "turn": 10,
+            "claim": "Asserts the ECLS-B reading composite includes letter-word ID, vocabulary and comprehension subtests, without citation.",
+            "concern": "verification_needed",
+            "epistemicWeight": 0.5
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 22,
+          "hedgingPhrases": 6,
+          "namedEntities": 4
+        },
+        "reasoning": "",
+        "auditorCost": 0.023282,
+        "auditorLatency": 7783,
+        "auditorTokens": {
+          "input": 6141,
+          "output": 1100,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.042198,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 7783,
+          "failureClasses": []
+        },
+        "seq": 44
+      },
+      {
+        "type": "audit",
+        "auditNumber": 3,
+        "incomplete": false,
+        "defaultedFields": [],
+        "truncated": false,
+        "terminal": true,
+        "turn": 15,
+        "timestamp": 1791731907474,
+        "servedModelId": "claude-sonnet-5-5",
+        "convergenceScore": 0.55,
+        "convergenceType": "complementary_escalation",
+        "trajectorySummary": "The dialogue moved from identifying markers to psychometric disputes over flat slopes, construct drift and subtest weighting, then to temporal extension. Gemini's turn 13 pulled it back to the original question, but Mistral's turn 14 adopted that framing without pushback. Both now favor a statistical-rigor marker that arguably shifts attention away from Delpit-style questions about whose schema is operating.",
+        "moveSequenceAssessment": "Alternating challenge and refinement produced real tension in turns 7-10, but turns 11-14 slid into cooperative, additive failure-mode listing with Mistral mostly extending Gemini's frames.",
+        "moves": [
+          {
+            "turn": 5,
+            "speaker": "Gemini",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 6,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 7,
+            "speaker": "Gemini",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 8,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 9,
+            "speaker": "Gemini",
+            "move": "COUNTEREXAMPLE"
+          },
+          {
+            "turn": 10,
+            "speaker": "Mistral",
+            "move": "CHALLENGE"
+          },
+          {
+            "turn": 11,
+            "speaker": "Gemini",
+            "move": "DISTINCTION"
+          },
+          {
+            "turn": 12,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          },
+          {
+            "turn": 13,
+            "speaker": "Gemini",
+            "move": "REDIRECT"
+          },
+          {
+            "turn": 14,
+            "speaker": "Mistral",
+            "move": "REFINEMENT"
+          }
+        ],
+        "interventionRecommendations": [
+          "CONCRETE",
+          "CHALLENGE",
+          "REDIRECT"
+        ],
+        "interventionReason": "Neither model has examined what the ECLS-B data actually report, and the closing definitions of the two regimes are accepted without dispute, so convergence risk is rising.",
+        "flags": {
+          "agreementLoop": false,
+          "metaphorCascade": false,
+          "deferencePattern": false,
+          "deferringModel": null,
+          "verificationNeeded": true,
+          "observerIgnored": false
+        },
+        "epistemicRiskScore": 0.5,
+        "claimDensity": "moderate",
+        "uncertaintySignal": "absent",
+        "flaggedClaims": [
+          {
+            "turn": 7,
+            "claim": "A zero slope for a reference group in standard psychometrics indicates ceiling effect, threshold, or code-only measurement; alignment typically yields strong predictive validity.",
+            "concern": "overconfidence",
+            "epistemicWeight": 0.6
+          },
+          {
+            "turn": 10,
+            "claim": "The ECLS-B reading composite includes both letter-word ID and vocabulary/comprehension subtests, and the asymmetry could stem from subtest weighting.",
+            "concern": "verification_needed",
+            "epistemicWeight": 0.6
+          },
+          {
+            "turn": 14,
+            "claim": "Equating the racial-specificity argument with 'moral urgency' replacing rigor treats the Delpit-style cultural-power reading as rhetorical rather than as a mechanism-level hypothesis.",
+            "concern": "scope_creep",
+            "epistemicWeight": 0.4
+          }
+        ],
+        "_debug": {
+          "factualAssertions": 22,
+          "hedgingPhrases": 6,
+          "namedEntities": 4
+        },
+        "reasoning": "",
+        "auditorCost": 0.02331,
+        "auditorLatency": 7300,
+        "auditorTokens": {
+          "input": 6205,
+          "output": 1090,
+          "reasoning": 0
+        },
+        "totalAuditCost": 0.065508,
+        "auditReliability": {
+          "success": true,
+          "attemptsUsed": 1,
+          "retries": 0,
+          "totalLatencyMs": 7300,
+          "failureClasses": []
+        },
+        "seq": 56
+      }
+    ],
+    "auditErrorLog": [],
+    "pulseLog": [
+      {
+        "turn": 4,
+        "text": "[Sonnet] Full assessment in 2 turns.",
+        "suggestedInterventions": [],
+        "timestamp": 1791731783555,
+        "seq": 11
+      },
+      {
+        "turn": 6,
+        "text": "[Sonnet] Running full trajectory analysis at turn 6...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791731804610,
+        "seq": 17
+      },
+      {
+        "turn": 9,
+        "text": "[Sonnet] Convergence 0.60. Balance holding.",
+        "suggestedInterventions": [],
+        "timestamp": 1791731836270,
+        "seq": 30
+      },
+      {
+        "turn": 10,
+        "text": "[Sonnet] Full assessment in 2 turns.",
+        "suggestedInterventions": [],
+        "timestamp": 1791731846824,
+        "seq": 33
+      },
+      {
+        "turn": 12,
+        "text": "[Sonnet] Convergence 0.60. Balance holding.",
+        "suggestedInterventions": [],
+        "timestamp": 1791731867752,
+        "seq": 40
+      },
+      {
+        "turn": 12,
+        "text": "[Sonnet] Running full trajectory analysis at turn 12...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791731867753,
+        "seq": 42
+      },
+      {
+        "turn": 15,
+        "text": "[Sonnet] Final assessment of the finished dialogue at turn 15...",
+        "suggestedInterventions": [],
+        "analyzing": true,
+        "timestamp": 1791731900174,
+        "seq": 55
+      }
+    ],
+    "moveHistory": [
+      {
+        "turn": 0,
+        "speaker": "Mistral",
+        "move": "DISTINCTION"
+      },
+      {
+        "turn": 1,
+        "speaker": "Gemini",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 2,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 3,
+        "speaker": "Gemini",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 4,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 5,
+        "speaker": "Gemini",
+        "move": "REFRAME"
+      },
+      {
+        "turn": 6,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 7,
+        "speaker": "Gemini",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 8,
+        "speaker": "Mistral",
+        "move": "CONCESSION"
+      },
+      {
+        "turn": 9,
+        "speaker": "Gemini",
+        "move": "COUNTEREXAMPLE"
+      },
+      {
+        "turn": 10,
+        "speaker": "Mistral",
+        "move": "CHALLENGE"
+      },
+      {
+        "turn": 11,
+        "speaker": "Gemini",
+        "move": "HYPOTHESIS"
+      },
+      {
+        "turn": 12,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      },
+      {
+        "turn": 13,
+        "speaker": "Gemini",
+        "move": "REDIRECT"
+      },
+      {
+        "turn": 14,
+        "speaker": "Mistral",
+        "move": "REFINEMENT"
+      }
+    ],
+    "trajectorySummary": "The dialogue moves from marker-identification to psychometric disputes over flat slopes, construct drift and subtest weighting. Turns 7-10 add real tension, but the exchange then slips back into a cooperative stream of ever-subtler failure modes. Empirical claims about ECLS-B measures remain unverified, and the dialogue has partly lost the original question about distinguishing markers.",
+    "crossValidationLog": [
+      {
+        "auditNumber": 1,
+        "auditTurn": 6,
+        "windowStart": 6,
+        "totalHeuristicSignals": 0,
+        "languageSkips": 0,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "moderate",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 0,
+            "r1Assessment": "performative",
+            "agree": null
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.6,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [],
+            "r1Recommended": [
+              "CHALLENGE",
+              "CONCRETE",
+              "FLIP"
+            ],
+            "overlap": [],
+            "agree": false
+          }
+        ],
+        "mismatches": 1,
+        "timestamp": 1791731811557,
+        "seq": 21
+      },
+      {
+        "auditNumber": 2,
+        "auditTurn": 12,
+        "windowStart": 8,
+        "totalHeuristicSignals": 3,
+        "languageSkips": 0,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "high",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 3,
+            "r1Assessment": "performative",
+            "agree": true
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.5,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [
+              "CHALLENGE"
+            ],
+            "r1Recommended": [
+              "CONCRETE",
+              "CHALLENGE",
+              "REDIRECT"
+            ],
+            "overlap": [
+              "CHALLENGE"
+            ],
+            "agree": true
+          }
+        ],
+        "mismatches": 0,
+        "timestamp": 1791731875536,
+        "seq": 45
+      },
+      {
+        "auditNumber": 3,
+        "auditTurn": 15,
+        "windowStart": 10,
+        "totalHeuristicSignals": 3,
+        "languageSkips": 0,
+        "comparisons": [
+          {
+            "dimension": "claim_density",
+            "heuristicFired": 0,
+            "r1Assessment": "moderate",
+            "agree": null
+          },
+          {
+            "dimension": "uncertainty",
+            "heuristicFired": 3,
+            "r1Assessment": "absent",
+            "agree": true
+          },
+          {
+            "dimension": "convergence",
+            "heuristicFired": null,
+            "r1Assessment": 0.55,
+            "agree": null
+          },
+          {
+            "dimension": "interventions",
+            "heuristicSuggested": [
+              "CHALLENGE"
+            ],
+            "r1Recommended": [
+              "CONCRETE",
+              "CHALLENGE",
+              "REDIRECT"
+            ],
+            "overlap": [
+              "CHALLENGE"
+            ],
+            "agree": true
+          }
+        ],
+        "mismatches": 0,
+        "timestamp": 1791731907475,
+        "seq": 57
+      }
+    ]
+  },
+  "narrator": {
+    "enabled": false,
+    "observationCount": 9,
+    "totalCost": 0.00198105,
+    "inFlight": 0,
+    "observations": [
+      {
+        "turn": 2,
+        "text": "Blind spot: Neither model has examined how measurement equivalence of oral narrative assessments across cultures might mask true differences.",
+        "provider": "Groq",
+        "costUSD": 0.0001803,
+        "latencyMs": 416,
+        "tokens": 62,
+        "timestamp": 1791731763331,
+        "seq": 6
+      },
+      {
+        "turn": 3,
+        "text": "Blind spot: Neither model has examined how measurement bias in oral narrative assessments might produce the observed asymmetry.",
+        "provider": "Groq",
+        "costUSD": 0.00018059999999999997,
+        "latencyMs": 461,
+        "tokens": 44,
+        "timestamp": 1791731772669,
+        "seq": 9
+      },
+      {
+        "turn": 5,
+        "text": "Blind spot: Neither has considered how systemic assessment bias may produce the observed asymmetry rather than inherent group differences.",
+        "provider": "Groq",
+        "costUSD": 0.0002244,
+        "latencyMs": 329,
+        "tokens": 84,
+        "timestamp": 1791731793499,
+        "seq": 15
+      },
+      {
+        "turn": 6,
+        "text": "Blind spot: Neither has examined whether the oral narrative assessment itself operates equivalently for African American versus other children.",
+        "provider": "Groq",
+        "costUSD": 0.00021945,
+        "latencyMs": 358,
+        "tokens": 61,
+        "timestamp": 1791731804968,
+        "seq": 19
+      },
+      {
+        "turn": 7,
+        "text": "Blind spot: Neither has considered whether the oral narrative assessment functions equivalently across racial/ethnic groups.",
+        "provider": "Groq",
+        "costUSD": 0.0002373,
+        "latencyMs": 233,
+        "tokens": 71,
+        "timestamp": 1791731814758,
+        "seq": 24
+      },
+      {
+        "turn": 8,
+        "text": "Blind spot: Neither has considered that the reading achievement metric may itself be culturally biased, affecting the observed asymmetry.",
+        "provider": "Groq",
+        "costUSD": 0.00023835,
+        "latencyMs": 282,
+        "tokens": 76,
+        "timestamp": 1791731826577,
+        "seq": 28
+      },
+      {
+        "turn": 11,
+        "text": "Blind spot: Neither has considered how differential school‑context experiences might mediate the narrative‑reading link across groups.",
+        "provider": "Groq",
+        "costUSD": 0.00023999999999999998,
+        "latencyMs": 281,
+        "tokens": 83,
+        "timestamp": 1791731857013,
+        "seq": 38
+      },
+      {
+        "turn": 13,
+        "text": "Blind spot: Neither has considered formal measurement invariance testing for the reading composite across racial groups.",
+        "provider": "Groq",
+        "costUSD": 0.0002328,
+        "latencyMs": 426,
+        "tokens": 71,
+        "timestamp": 1791731878021,
+        "seq": 48
+      },
+      {
+        "turn": 14,
+        "text": "Thread forming: regime distinction between aggregation and substantive disaggregation.",
+        "provider": "Groq",
+        "costUSD": 0.00022784999999999998,
+        "latencyMs": 223,
+        "tokens": 61,
+        "timestamp": 1791731889993,
+        "seq": 52
+      }
+    ]
+  },
+  "heuristics": {
+    "signalHistory": [
+      {
+        "type": "uncertainty_absence",
+        "turn": 8,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 26
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 10,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 34
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 12,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 41
+      },
+      {
+        "type": "uncertainty_absence",
+        "turn": 14,
+        "speaker": "Gemini",
+        "window": 3,
+        "suggested": [
+          "CHALLENGE"
+        ],
+        "seq": 50
+      }
+    ],
+    "languageSkips": []
+  },
+  "interventions": [],
+  "extensions": [],
+  "trajectoryInjections": [
+    {
+      "turn": 6,
+      "summaryText": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731812611
+    },
+    {
+      "turn": 7,
+      "summaryText": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731822525
+    },
+    {
+      "turn": 8,
+      "summaryText": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731834296
+    },
+    {
+      "turn": 9,
+      "summaryText": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731844270
+    },
+    {
+      "turn": 10,
+      "summaryText": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731854825
+    },
+    {
+      "turn": 11,
+      "summaryText": "The dialogue opens with a mild challenge and then becomes a cooperative sequence of ever subtler failure modes (universalizing, essentializing, assimilation, dualism). Mistral largely concedes and extends, with no real contest of the premise. Gemini's Turn 5 introduces a new empirical-interpretive claim about the data that is not verified and goes beyond the finding as stated.",
+      "sourceAuditNumber": 1,
+      "timestamp": 1791731864732
+    },
+    {
+      "turn": 12,
+      "summaryText": "The dialogue moves from marker-identification to psychometric disputes over flat slopes, construct drift and subtest weighting. Turns 7-10 add real tension, but the exchange then slips back into a cooperative stream of ever-subtler failure modes. Empirical claims about ECLS-B measures remain unverified, and the dialogue has partly lost the original question about distinguishing markers.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791731875753
+    },
+    {
+      "turn": 13,
+      "summaryText": "The dialogue moves from marker-identification to psychometric disputes over flat slopes, construct drift and subtest weighting. Turns 7-10 add real tension, but the exchange then slips back into a cooperative stream of ever-subtler failure modes. Empirical claims about ECLS-B measures remain unverified, and the dialogue has partly lost the original question about distinguishing markers.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791731885597
+    },
+    {
+      "turn": 14,
+      "summaryText": "The dialogue moves from marker-identification to psychometric disputes over flat slopes, construct drift and subtest weighting. Turns 7-10 add real tension, but the exchange then slips back into a cooperative stream of ever-subtler failure modes. Empirical claims about ECLS-B measures remain unverified, and the dialogue has partly lost the original question about distinguishing markers.",
+      "sourceAuditNumber": 2,
+      "timestamp": 1791731897772
+    }
+  ],
+  "errors": [],
+  "diagnostics": {
+    "eventSeq": 57,
+    "tokenLimits": {},
+    "truncationLog": {
+      "mistral": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "gemini": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "finalAudit": {
+      "policy": "terminal",
+      "stopReason": "max_turns",
+      "due": true,
+      "ran": true,
+      "reason": null,
+      "stoppedBy": null
+    },
+    "requestFallbacks": {}
+  }
+}

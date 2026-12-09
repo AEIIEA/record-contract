@@ -1,0 +1,1 @@
+manifest/synthetic_stage_2b/2026-10-14.jsonl c3ludGhldGljLTJiLXYx sha256:d5ea612edc5ca9ff7737638fa42a7ef0bf31f08f38d942d0a117f4ac3c91c764

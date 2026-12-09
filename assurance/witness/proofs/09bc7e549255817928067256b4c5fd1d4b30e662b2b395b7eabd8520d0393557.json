@@ -1,0 +1,8 @@
+{
+  "kind": "rfc3161",
+  "authority": "digicert",
+  "snapshot": "sha256:d1d424a4a0b196025412f4aab03adfdb66d50bdc0dade0e41bd13533ec687296",
+  "formatVersion": 1,
+  "request": "09bb6d062b6029d90b08768f698a49621c04e355cf96081b204cf2969522b0ff",
+  "obtainedAt": "2026-11-10T21:03:39.054Z"
+}

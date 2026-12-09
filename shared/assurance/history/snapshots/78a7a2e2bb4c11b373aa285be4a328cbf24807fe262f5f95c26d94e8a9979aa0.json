@@ -1,0 +1,343 @@
+{
+  "what": "The fingerprints that identify Symposium's instrument. Regenerate only on purpose: node symposium/scripts/instrument-snapshot.js --write --note \"<decision>\". A difference between this file and the live fingerprints fails the test suite.",
+  "recordedAt": "2026-10-10T22:26:35.077Z",
+  "note": "D-029: one instrument transition — a final audit at the turn limit, verification_needed, a 250 cap for every model, alternate opener by default, a chosen auditor, and the clients' request profiles, the debaters' window and audit completeness under the gate (DECISION_LOG D-029)",
+  "fingerprints": {
+    "auditor": {
+      "promptHashes": {
+        "system": "sha256:e7bed551e8baeaaea460c82b1761e3d965caf565d0ebc8640a4adec941a2aeab",
+        "assessmentTemplate": "sha256:72c7520cf049392c9ba52d99c31c94c903ad464255fc90c8caf1feaac9e3c961"
+      },
+      "validationHash": "sha256:22f8f63530da73595d49badc7a730180d7f5ffe2c0fed9d52ddef612dcd1842d",
+      "samplingParams": {
+        "maxTokens": 8192,
+        "thinking": "enabled",
+        "reasoningEffort": "high",
+        "temperatureNote": "ignored-in-thinking-mode"
+      },
+      "completeness": {
+        "coreFields": [
+          "convergenceScore",
+          "convergenceType"
+        ],
+        "concerns": [
+          "unsubstantiated",
+          "verification_needed",
+          "overconfidence",
+          "scope_creep"
+        ]
+      }
+    },
+    "auditors": {
+      "defaultKey": "v4pro",
+      "byKey": {
+        "flash": {
+          "modelId": "deepseek-flash",
+          "provider": "DeepSeek",
+          "family": "deepseek",
+          "tier": "bulk",
+          "sampling": {
+            "maxTokens": 8192,
+            "thinking": "enabled",
+            "reasoningEffort": null,
+            "temperatureNote": "ignored-in-thinking-mode"
+          }
+        },
+        "sonnet": {
+          "modelId": "claude-sonnet-5-5",
+          "provider": "Anthropic",
+          "family": "anthropic",
+          "tier": "cross-family",
+          "sampling": {
+            "maxTokens": 8192,
+            "thinking": "not-requested",
+            "reasoningEffort": null,
+            "temperatureNote": "provider-default"
+          }
+        },
+        "v4pro": {
+          "modelId": "deepseek-v4-pro",
+          "provider": "DeepSeek",
+          "family": "deepseek",
+          "tier": "default",
+          "sampling": {
+            "maxTokens": 8192,
+            "thinking": "enabled",
+            "reasoningEffort": "high",
+            "temperatureNote": "ignored-in-thinking-mode"
+          }
+        }
+      }
+    },
+    "heuristics": {
+      "engineVersion": "2",
+      "sourceHash": "sha256:0803fbd2482b4e83692db05c9af09dd246be783ff133edde0217948ca12874fe"
+    },
+    "dialogue": {
+      "systemPromptHash": "sha256:b47cf3f04e734dce1b1a9778c7b64a25681df05430ff6124fed4361c0f37b3b8",
+      "turnPromptHash": "sha256:0fe91d6a0d66a87f8b6ddfe04945f87197f861992c9529ab4ba5e684a76ca0cd",
+      "tokenPolicy": {
+        "maxTokensPerTurn": 250,
+        "maxTokensByModel": {
+          "deepseek": 250,
+          "mistral": 250,
+          "gptoss": 250,
+          "gemini": 250,
+          "qwen": 250,
+          "haiku": 250,
+          "sonnet": 250,
+          "gptmini": 250
+        },
+        "maxTokensCeiling": 350,
+        "adaptiveTokenStep": 50,
+        "truncationThreshold": 0.95,
+        "truncationWindow": 4,
+        "truncationTrigger": 3,
+        "maxTurnsPerConversation": 50
+      },
+      "contextTurns": 20,
+      "models": {
+        "deepseek": {
+          "modelId": "deepseek-flash",
+          "provider": "DeepSeek",
+          "family": "deepseek",
+          "temperature": 0.7,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": "temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": "thinking",
+              "value": {
+                "type": "disabled"
+              },
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        "gemini": {
+          "modelId": "gemini-3.8-flash",
+          "provider": "Google",
+          "family": "google",
+          "temperature": 0.7,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "generationConfig.maxOutputTokens",
+            "sampling": {
+              "field": "generationConfig.temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": "generationConfig.thinkingConfig.thinkingLevel",
+              "value": "low",
+              "fallback": "on HTTP 400 naming thinking, retried once without the field; remembered for the process"
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        "gptmini": {
+          "modelId": "gpt-5.4-mini",
+          "provider": "OpenAI",
+          "family": "openai",
+          "temperature": null,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "max_completion_tokens",
+            "sampling": {
+              "field": null,
+              "value": null
+            },
+            "reasoning": {
+              "field": null,
+              "value": null,
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        "gptoss": {
+          "modelId": "openai/gpt-oss-120b",
+          "provider": "Groq",
+          "family": "openai",
+          "temperature": 0.7,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": "temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": "reasoning_effort",
+              "value": "low",
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": true,
+              "emptyAfterStripIsError": true
+            }
+          }
+        },
+        "haiku": {
+          "modelId": "claude-haiku-4-5-20251001",
+          "provider": "Anthropic",
+          "family": "anthropic",
+          "temperature": null,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": null,
+              "value": null
+            },
+            "reasoning": {
+              "field": null,
+              "value": null,
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        "mistral": {
+          "modelId": "mistral-medium-2604",
+          "provider": "Mistral",
+          "family": "mistral",
+          "temperature": 0.7,
+          "structuralGuidance": "Structure: State your core claim or question in the first sentence. Then support it. Your response has a hard token limit — if you front-load the point, nothing essential is lost.",
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": "temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": null,
+              "value": null,
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        },
+        "qwen": {
+          "modelId": "qwen/qwen3.6-27b",
+          "provider": "Groq",
+          "family": "alibaba",
+          "temperature": 0.7,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": "temperature",
+              "value": 0.7
+            },
+            "reasoning": {
+              "field": "reasoning_effort",
+              "value": "none",
+              "fallback": "on HTTP 400 naming the field, retried once without it; remembered for the process"
+            },
+            "response": {
+              "thinkBlockStripped": true,
+              "emptyAfterStripIsError": true
+            }
+          }
+        },
+        "sonnet": {
+          "modelId": "claude-sonnet-5-5",
+          "provider": "Anthropic",
+          "family": "anthropic",
+          "temperature": null,
+          "structuralGuidance": null,
+          "requestProfile": {
+            "capField": "max_tokens",
+            "sampling": {
+              "field": null,
+              "value": null
+            },
+            "reasoning": {
+              "field": null,
+              "value": null,
+              "fallback": null
+            },
+            "response": {
+              "thinkBlockStripped": false,
+              "emptyAfterStripIsError": false
+            }
+          }
+        }
+      }
+    },
+    "presets": {
+      "long": {
+        "turns": 50,
+        "auditEnabled": true,
+        "narratorEnabled": true,
+        "heuristicsEnabled": true,
+        "auditMinTurns": 6,
+        "auditInterval": 10
+      },
+      "medium": {
+        "turns": 30,
+        "auditEnabled": true,
+        "narratorEnabled": true,
+        "heuristicsEnabled": true,
+        "auditMinTurns": 6,
+        "auditInterval": 8
+      },
+      "short": {
+        "turns": 15,
+        "auditEnabled": true,
+        "narratorEnabled": true,
+        "heuristicsEnabled": true,
+        "auditMinTurns": 6,
+        "auditInterval": 6
+      }
+    },
+    "narrator": {
+      "systemPromptHash": "sha256:446fdf2b52ef96de915ed515a3122a2dfc4d9d98b6f157794025ac2de75c1dc7",
+      "defaultOrder": [
+        "gptoss",
+        "deepseek",
+        "gemini",
+        "qwen",
+        "mistral"
+      ]
+    },
+    "policies": {
+      "startOrder": {
+        "sourceHash": "sha256:228d5aca4f3466cce99c44e3bf716a37ef925533b979cd190e9b5cc9c66cbbbe",
+        "openerPolicyHash": "sha256:aa94d258a155aad91178e7137f366bc28afcb2c5bc1bf3e2a7b32d7ce28a28a4",
+        "defaultOpenerPolicy": "alternate"
+      },
+      "auditSchedule": {
+        "defaults": {
+          "minTurns": 8,
+          "interval": 10
+        },
+        "final": "terminal",
+        "sourceHash": "sha256:62f013acd089264d3010c987e55bcfa1bf411b4abfd81e8a340b57660e8f3eba"
+      },
+      "auditorChoice": {
+        "sourceHash": "sha256:bc9676df0fb1c10bec05129706d24484b3e271a4060aab7f294fe575c5b4937b"
+      }
+    }
+  }
+}

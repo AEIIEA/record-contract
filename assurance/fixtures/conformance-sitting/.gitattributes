@@ -1,0 +1,2 @@
+# The targets a bundle carries under linked/ are kept byte for byte: check 8 hashes each against its name (stop 4).
+bundles/*/linked/* -text

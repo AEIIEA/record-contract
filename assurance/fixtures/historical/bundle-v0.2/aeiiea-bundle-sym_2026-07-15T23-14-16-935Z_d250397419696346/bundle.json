@@ -1,0 +1,71 @@
+{
+  "bundleVersion": "0.2",
+  "generatedAt": "2026-10-11T18:40:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.2.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "sym_2026-07-15T23-14-16-935Z_d250397419696346",
+    "artifactType": "symposium_session",
+    "schemaVersion": "1.3.0",
+    "source": "symposium",
+    "origin": "synthetic",
+    "intent": "debate",
+    "createdBy": "batch-runner",
+    "runType": "runtime",
+    "key": "symposium_session/1.3.0/runtime/symposium-how-might-validation-systems-differ-acro-d250397419696346-2026-07-15T231629420Z.json",
+    "file": "record/symposium-how-might-validation-systems-differ-acro-d250397419696346-2026-07-15T231629420Z.json",
+    "bytes": 45354
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:4b206eda25b6d9413e0db54f10aa0f9160b528b4d989225141db76ef6c30096f",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-07-15.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false,
+    "instrumentMatch": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "symposium",
+      "createdBy": "batch-runner"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": null,
+      "carried": false
+    },
+    "instrument": {
+      "resolution": "commit-unknown",
+      "snapshot": null,
+      "file": null,
+      "note": null
+    },
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.2.0"
+    },
+    "profile": "symposium-session-assurance",
+    "profileVersion": "0.2.0",
+    "verdict": "partial",
+    "codes": [
+      "producer_commit_unknown"
+    ]
+  }
+}

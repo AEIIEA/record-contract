@@ -1,0 +1,65 @@
+{
+  "bundleVersion": "0.2",
+  "generatedAt": "2026-10-11T18:40:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.2.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "sym_2026-10-10T17-09-08-522Z_38a0de3f4b469d25",
+    "artifactType": "framework_record",
+    "schemaVersion": "1.3.0",
+    "source": "symposium",
+    "origin": "synthetic",
+    "intent": "debate",
+    "createdBy": "batch-runner",
+    "runType": "runtime",
+    "key": "framework_record/1.3.0/runtime/symposium-let-h-harmful-capability-knowledge-e-g-i-38a0de3f4b469d25-2026-10-10T171125691Z.json",
+    "file": "record/symposium-let-h-harmful-capability-knowledge-e-g-i-38a0de3f4b469d25-2026-10-10T171125691Z.json",
+    "bytes": 45603
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:00c9dc6531e27c9da7ac05d5833f517b9482fe1f5c81bbe71dbcc9f26e224fb7",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-10-10.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "symposium",
+      "createdBy": "batch-runner"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": null,
+      "carried": false
+    },
+    "instrument": null,
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.2.0"
+    },
+    "profile": null,
+    "profileVersion": null,
+    "verdict": "partial",
+    "codes": [
+      "profile_missing"
+    ]
+  }
+}

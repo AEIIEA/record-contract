@@ -1,0 +1,19 @@
+{
+  "made": "2026-10-15",
+  "by": "shared/assurance/witness/native/go/cmd/fixtures over snapshot.txt built by witness/snapshot.js buildSnapshot; only the proper token, its request and the throwaway authority's public certificates kept",
+  "snapshotDigest": "1f1da165970676135b85bc14fadf3cd3c44eb2a7bbbd7eeac8fb36d66c956cca",
+  "witnessed": {
+    "path": "manifest/symposium_session/2026-10-11.jsonl",
+    "versionId": "v-witnessed",
+    "file": "manifest-2026-10-11.jsonl",
+    "sha256": "d03783b005e4600ceb966621b78df89488f625279d6432007eb8ccbe38a2d14b"
+  },
+  "files": {
+    "chain.pem": "6b9eca265e5369670486f2033aac263cf27f96578871a889e927c58ce4c1ccfe",
+    "manifest-2026-10-11.jsonl": "d03783b005e4600ceb966621b78df89488f625279d6432007eb8ccbe38a2d14b",
+    "proper.tsr": "9107d4e99f8ca12ebd879febf51ecd9b6e8eace4c746805030b5565c8ef3706f",
+    "req.tsq": "2ff9e2fb00aa2fb49a8521d66bba8088fb0f419818e03c6cc093fa305d4e4580",
+    "root.pem": "5f0c846bc34dd123347a3d8524b53bd62fcf8ff0eb2fc877cca490c0aa0bd13e",
+    "snapshot.txt": "1f1da165970676135b85bc14fadf3cd3c44eb2a7bbbd7eeac8fb36d66c956cca"
+  }
+}

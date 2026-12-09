@@ -1,0 +1,82 @@
+{
+  "formatVersion": 1,
+  "authority": "digicert",
+  "kind": "rfc3161",
+  "trustAnchors": [
+    {
+      "fingerprint": "sha256:552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988",
+      "subject": "C=US, O=DigiCert Inc, OU=www.digicert.com, CN=DigiCert Trusted Root G4"
+    }
+  ],
+  "acceptedPolicies": [
+    "2.16.840.1.114412.7.1"
+  ],
+  "acceptedAlgorithms": {
+    "digest": ["sha256"],
+    "signature": ["sha256WithRSAEncryption"],
+    "publicKey": ["rsaEncryption"]
+  },
+  "decisions": [
+    {
+      "date": "2026-10-14",
+      "decision": "trust anchor pinned",
+      "subject": "sha256:552f7bdcf1a7af9e6ce672017f4f12abf77240c78e761ac203d1d9d20ac89988 (DigiCert Trusted Root G4, serial 059B1B579E8E2132E23907BDA777755C)",
+      "basis": "Captured from DigiCert's own certificate repository on 2026-10-14 and preserved as published (trust/digicert/root-2026-10-14.pem, CAPTURE-2026-10-14.txt); confirmed independently by the outside reader against DigiCert's root-certificate directory, fingerprint and serial agreeing; never taken from a token."
+    },
+    {
+      "date": "2026-10-14",
+      "decision": "policy identifier approved",
+      "subject": "2.16.840.1.114412.7.1 (DigiCert Trusted Time-stamping)",
+      "basis": "Observed in the first token on 2026-10-14; confirmed independently by the outside reader in DigiCert's official identifier registry, which DigiCert's Public Trust CP/CPS v7.09 names as the maintained source; approved by the owner's word of 2026-10-14 for the Stage 2B synthetic experiment (assurance/WITNESS-RUN-2026-10-14-digicert-synthetic.md)."
+    },
+    {
+      "date": "2026-10-14",
+      "decision": "use over archive evidence approved",
+      "subject": "one submission of req-8c5d1b0792c7ce04078d751e311a8a58fd5767ab1ac48e427457a178a04198ac.tsq over the archive snapshot sha256:2e9a579b683d45e1687badea672696beebe76a5d606183a99cf52d9629e2b440",
+      "basis": "The owner's separate word of 2026-10-14, given after the outside reader's pre-submission inspection, for Stage 2C's first archive experiment only (assurance/WITNESS-INVENTORY-2026-10-14.md, 'The submission'); any further use is a further word."
+    },
+    {
+      "date": "2026-10-15",
+      "decision": "algorithms accepted",
+      "subject": "digest sha256 (the message imprint, and the digest the token's signer hashes with); signature sha256WithRSAEncryption (the token's own signature, RSA PKCS #1 v1.5 with SHA-256, and the signatures of the certificates on the verified path); public key rsaEncryption (the verifier's table requires 2048 bits or more; the path and the anchor use 4096)",
+      "basis": "The algorithms met in the two preserved DigiCert tokens, read from the evidence by the reference tool and named: the token's own CMS signer digest and signature, and along the path the tool verified from the responder's certificate through the intermediate to the pinned anchor each certificate's signature and key (the anchor's own signature is not part of the verified path; a cross-signed copy of the root the token carries is read and left out); accepted as current practice under the verifier's algorithm-status table (shared/assurance/witness/receipts.js), each with its basis there; Stage 3 step 2, HOW_WE_BUILD §2 rule 12 (assurance/ASSESSMENT-2026-10-14-cryptographic-agility.md §6), the token's own signing algorithms added after the outside reader's review of 2026-10-15 (P3-S2-01). A change of standing is a dated decision here, never a token's appearance."
+    },
+    {
+      "date": "2026-10-30",
+      "decision": "use over archive evidence approved, standing, for closing timestamps",
+      "subject": "each closing timestamp of a rule change run by symposium/scripts/witness-close.js under explorer/docs/build-2026-10/core-sitting/PAUSE.md, from the day that procedure's outside read is done",
+      "basis": "The owner's word of 2026-10-30. Each run is recorded here as a decision entry of its own, dated, naming its request and snapshot digests. Any other use over archive evidence still needs the owner's word."
+    },
+    {
+      "date": "2026-11-02",
+      "decision": "closing timestamp run",
+      "subject": "request sha256:737ad469cf8db515ede0ee0744803a0c87f54e35d06d04307ed6a3cabf5eb755 over the archive snapshot sha256:d1d424a4a0b196025412f4aab03adfdb66d50bdc0dade0e41bd13533ec687296 (85 day files), deploy c3c5fbe9 in force; established_before_the_switch, signed 2026-11-02T16:27:03.000Z",
+      "basis": "The owner's standing approval of 2026-10-30, for closing timestamps run by witness-close.js under core-sitting/PAUSE.md."
+    },
+    {
+      "date": "2026-11-10",
+      "decision": "closing timestamp run",
+      "subject": "request sha256:09bb6d062b6029d90b08768f698a49621c04e355cf96081b204cf2969522b0ff over the archive snapshot sha256:d1d424a4a0b196025412f4aab03adfdb66d50bdc0dade0e41bd13533ec687296 (85 day files), deploy 6efabf23 in force; established_before_the_switch, signed 2026-11-10T21:03:38.000Z",
+      "basis": "The owner's standing approval of 2026-10-30, for closing timestamps run by witness-close.js under core-sitting/PAUSE.md."
+    },
+    {
+      "date": "2026-11-13",
+      "decision": "closing timestamp run",
+      "subject": "request sha256:e5abd97179d2b78e99347859b374f54ed72bd265508e123c3f51b8e8ffd006ef over the archive snapshot sha256:d1d424a4a0b196025412f4aab03adfdb66d50bdc0dade0e41bd13533ec687296 (85 day files), deploy 57823905 in force; established_before_the_switch, signed 2026-11-13T17:00:58.000Z",
+      "basis": "The owner's standing approval of 2026-10-30, for closing timestamps run by witness-close.js under core-sitting/PAUSE.md."
+    },
+    {
+      "date": "2026-11-16",
+      "decision": "closing timestamp run",
+      "subject": "request sha256:69072b70248fbe36c992c2dfe0d57acfb5a94d899a0cfc9c70e0a73a948d9b60 over the archive snapshot sha256:d1d424a4a0b196025412f4aab03adfdb66d50bdc0dade0e41bd13533ec687296 (85 day files), deploy bd8f523a in force; established_before_the_switch, signed 2026-11-16T21:35:52.000Z",
+      "basis": "The owner's standing approval of 2026-10-30, for closing timestamps run by witness-close.js under core-sitting/PAUSE.md."
+    },
+    {
+      "date": "2026-11-21",
+      "decision": "closing timestamp run",
+      "subject": "request sha256:22c8c238ea9ebca5de65c4db320afc1b7c71a50d5de2568140e9cea184f8c8ed over the archive snapshot sha256:d1d424a4a0b196025412f4aab03adfdb66d50bdc0dade0e41bd13533ec687296 (85 day files), deploy 8292707a in force; established_before_the_switch, signed 2026-11-21T12:54:38.000Z",
+      "basis": "The owner's standing approval of 2026-10-30, for closing timestamps run by witness-close.js under core-sitting/PAUSE.md."
+    }
+  ],
+  "notes": "The verifier's own pinned trust for DigiCert's RFC 3161 timestamp service (shared/assurance/witness/PROCEDURE.md §6; the run record assurance/WITNESS-RUN-2026-10-14-digicert-synthetic.md). ANCHOR: DigiCert's self-signed Trusted Root G4, captured 2026-10-14 from DigiCert's own certificate repository (https://cacerts.digicert.com/DigiCertTrustedRootG4.crt.pem, 1988 bytes as served, sha256 ce7d6b44f5d510391be98c8d76b18709400a30cd87659bfebe1c6f97ff5181ee; assurance/witness/trust/digicert/root-2026-10-14.pem); pinned by the lab's reviewed decision of 2026-10-14; confirmed independently by the outside reader on 2026-10-14 against DigiCert's root-certificate directory (https://knowledge.digicert.com/general-information/digicert-trusted-root-authority-certificates), fingerprint and serial agreeing; never taken from a token. The intermediate the token chains through (DigiCert Trusted G4 TimeStamping RSA4096 SHA256 2025 CA1) is preserved as published beside it and is given to the tool as untrusted, never as an anchor. ACCEPTED IDENTIFIER: 2.16.840.1.114412.7.1, DigiCert's Trusted Time-stamping policy. Observed in the first token on 2026-10-14; confirmed independently by the outside reader on 2026-10-14 in DigiCert's official identifier registry (https://github.com/digicert/digicert_official_oids/blob/8affbfca677f27dd2b33e3fba2302841a262c8c0/README.md), which DigiCert's current Public Trust CP/CPS version 7.09 (https://www.digicert.com/content/dam/digicert/pdfs/legal/digicert-public-trust-cp-cps-v7-09.pdf) names as the maintained source, and in DigiCert's Certificate Policy version 5.6; approved by the owner's word of 2026-10-14 for the preserved Stage 2B synthetic timestamp experiment, recorded as a decision entry in the run record (assurance/WITNESS-RUN-2026-10-14-digicert-synthetic.md). USE OVER ARCHIVE EVIDENCE: approved by the owner's separate word of 2026-10-14, given after the outside reader's pre-submission inspection, for Stage 2C's first archive experiment only: one submission of the preserved request req-8c5d1b0792c7ce04078d751e311a8a58fd5767ab1ac48e427457a178a04198ac.tsq over the archive snapshot sha256:2e9a579b683d45e1687badea672696beebe76a5d606183a99cf52d9629e2b440 (assurance/WITNESS-INVENTORY-2026-10-14.md, 'The submission'); any further use is a further word. Approval of an identifier here says nothing about DigiCert endorsing, certifying or evaluating anything of ours; it says only that the identifier is the one DigiCert publishes for its time-stamping policy. FORMAT AND ALGORITHMS (2026-10-15, Stage 3 step 2): formatVersion 1; the algorithms accepted are listed by role in acceptedAlgorithms and the decisions are dated entries in decisions; the prose here is kept as it was written and is not the record of a decision, the entries are."
+}

@@ -1,0 +1,70 @@
+{
+  "bundleVersion": "0.3",
+  "generatedAt": "2026-11-14T12:00:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.2.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "cap_1792795992000_b87471c4",
+    "artifactType": "source_capture",
+    "schemaVersion": "0.1.0",
+    "source": "agora",
+    "origin": "organic",
+    "intent": "capture",
+    "createdBy": "crawl",
+    "runType": "capture",
+    "key": "source_capture/0.1.0/capture/source-capture-north-carolina-general-assembly-b87471c4-2026-10-23T225312Z.json",
+    "file": "record/source-capture-north-carolina-general-assembly-b87471c4-2026-10-23T225312Z.json",
+    "bytes": 1896
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:99afa5113caf2a24dfb7e5d94afa7abd7f6f648daf6f7fe7d681e2cfed109248",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-10-23.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "agora",
+      "createdBy": "crawl"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": null,
+      "carried": false
+    },
+    "instrument": null,
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [
+    {
+      "type": "derivedFrom",
+      "target": {
+        "sha256": "sha256:b87471c4abee2acf437f7d7bd20c45eb19dfa6ad5ad5ef906eaffc33e20f9157"
+      }
+    }
+  ],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.5.0"
+    },
+    "profile": null,
+    "profileVersion": null,
+    "verdict": "pass",
+    "codes": []
+  }
+}

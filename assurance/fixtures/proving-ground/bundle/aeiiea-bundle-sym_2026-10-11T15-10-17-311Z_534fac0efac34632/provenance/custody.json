@@ -1,0 +1,24 @@
+{
+  "fetchedAt": "2026-10-11T15:18:28Z",
+  "fetchedBy": "the owner's read-only AWS session, by GetObject under its read-only identity policy",
+  "record": {
+    "key": "symposium_session/1.3.0/runtime/symposium-let-s-sherry-a-black-first-grade-student-534fac0efac34632-2026-10-11T151306451Z.json",
+    "versionId": "SBjM6gw38t5iyjrwmCkGVw1rW0VZJyWR",
+    "lastModified": "2026-10-11T15:13:07Z"
+  },
+  "index": {
+    "path": "manifest/symposium_session/2026-10-11.jsonl",
+    "versionsRead": [
+      "YkOkGplw… at 15:15:49Z",
+      "sJ6XJwpZ… at 15:18:28Z"
+    ],
+    "note": "The day's index is rewritten whole on every append (registry Q50 D1, D2) and versioning keeps every copy; a batch was adding lines during the read, so two versions were seen, and this record's line is byte-identical in both. The version ids are recorded as the README of the export kept them, by their first eight characters."
+  },
+  "keyPrefix": "",
+  "repository": "https://github.com/DeMEdPit/personal-lab",
+  "locator": null,
+  "notes": [
+    "fetchedAt is the time of the second read of the day's index; the record's own download was not timed to the second.",
+    "These facts say where the bytes were fetched from and when, never what the record is. The verifier reports them and checks nothing against them in v0.1."
+  ]
+}

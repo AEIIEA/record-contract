@@ -1,0 +1,24 @@
+{
+  "fetchedAt": "2026-10-13T00:53:17.735Z",
+  "fetchedBy": "the Explorer's read-only path (s3)",
+  "record": {
+    "key": "symposium_session/1.3.0/runtime/symposium-let-f-the-empirical-finding-that-prescho-854127b9884e1bf1-2026-10-11T151827476Z.json",
+    "versionId": "0y0ETfZWIk0IaZDdBIvo1SJrkHkaDVGT",
+    "lastModified": "2026-10-11T15:18:28.000Z"
+  },
+  "index": {
+    "path": "manifest/symposium_session/2026-10-11.jsonl",
+    "versionRead": "sJ6XJwpZPwoMTEyeoTBOVwjcOl9avXrg",
+    "lastModified": "2026-10-11T15:18:28.000Z",
+    "datesTried": [
+      "2026-10-11"
+    ],
+    "note": "the day's index is rewritten whole on every append and versioning keeps every copy; this line was taken verbatim from the version read"
+  },
+  "keyPrefix": "",
+  "repository": "https://github.com/DeMEdPit/personal-lab",
+  "locator": null,
+  "notes": [
+    "instrument/snapshot.json is the snapshot committed with the record's code, commit 37b9952a (sha256:f26bbaf477edf550aa5f44795e12c2bed96f6081a7b7c1642c81e3622a42a2e3), from the store of committed snapshots"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fetchedAt": "2026-10-13T00:49:57.182Z",
+  "fetchedBy": "the Explorer's read-only path (s3)",
+  "record": {
+    "key": "symposium_session/1.3.0/runtime/symposium-how-might-validation-systems-differ-acro-d250397419696346-2026-07-15T231629420Z.json",
+    "versionId": "rsLxodhTFFaF2Ey_CdbdVYMVr8Pg1Sm4",
+    "lastModified": "2026-07-15T23:16:30.000Z"
+  },
+  "index": {
+    "path": "manifest/symposium_session/2026-07-15.jsonl",
+    "versionRead": "6wdm5FjwTDwF32mGyFpKd5CPdPC5Khr5",
+    "lastModified": "2026-07-15T23:59:17.000Z",
+    "datesTried": [
+      "2026-07-15"
+    ],
+    "note": "the day's index is rewritten whole on every append and versioning keeps every copy; this line was taken verbatim from the version read"
+  },
+  "keyPrefix": "",
+  "repository": "https://github.com/DeMEdPit/personal-lab",
+  "locator": null,
+  "notes": [
+    "no instrument snapshot is carried: the record names no code commit"
+  ]
+}

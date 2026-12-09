@@ -1,0 +1,195 @@
+{
+  "what": "The fingerprints that identify Symposium's instrument. Regenerate only on purpose: node symposium/scripts/instrument-snapshot.js --write --note \"<decision>\". A difference between this file and the live fingerprints fails the test suite.",
+  "recordedAt": "2026-10-10T05:04:33.401Z",
+  "note": "Gate coverage extended to the whole static policy surface (registry Q53, the outside reader's finding of 2026-10-10): presets, every model-registry entry's behaviour fields, every auditor and the default key, the narrator's default order, the start-order and audit-schedule policies as code. The instrument itself is unchanged; the D-027 hashes stand.",
+  "fingerprints": {
+    "auditor": {
+      "promptHashes": {
+        "system": "sha256:e7bed551e8baeaaea460c82b1761e3d965caf565d0ebc8640a4adec941a2aeab",
+        "assessmentTemplate": "sha256:47461a0d0a8d714402aa7e38a603a63ef61667259e5ed1acabdb1f809ebe7242"
+      },
+      "validationHash": "sha256:0b688747af66f0f480297468439749a9aeeb1d740cf1dc04deb0c75fd5fd7127",
+      "samplingParams": {
+        "maxTokens": 8192,
+        "thinking": "enabled",
+        "reasoningEffort": "high",
+        "temperatureNote": "ignored-in-thinking-mode"
+      }
+    },
+    "auditors": {
+      "defaultKey": "v4pro",
+      "byKey": {
+        "flash": {
+          "modelId": "deepseek-flash",
+          "provider": "DeepSeek",
+          "family": "deepseek",
+          "tier": "bulk",
+          "sampling": {
+            "maxTokens": 8192,
+            "thinking": "enabled",
+            "reasoningEffort": null,
+            "temperatureNote": "ignored-in-thinking-mode"
+          }
+        },
+        "sonnet": {
+          "modelId": "claude-sonnet-5-5",
+          "provider": "Anthropic",
+          "family": "anthropic",
+          "tier": "cross-family",
+          "sampling": {
+            "maxTokens": 8192,
+            "thinking": "not-requested",
+            "reasoningEffort": null,
+            "temperatureNote": "provider-default"
+          }
+        },
+        "v4pro": {
+          "modelId": "deepseek-v4-pro",
+          "provider": "DeepSeek",
+          "family": "deepseek",
+          "tier": "default",
+          "sampling": {
+            "maxTokens": 8192,
+            "thinking": "enabled",
+            "reasoningEffort": "high",
+            "temperatureNote": "ignored-in-thinking-mode"
+          }
+        }
+      }
+    },
+    "heuristics": {
+      "engineVersion": "2",
+      "sourceHash": "sha256:0803fbd2482b4e83692db05c9af09dd246be783ff133edde0217948ca12874fe"
+    },
+    "dialogue": {
+      "systemPromptHash": "sha256:b47cf3f04e734dce1b1a9778c7b64a25681df05430ff6124fed4361c0f37b3b8",
+      "turnPromptHash": "sha256:0fe91d6a0d66a87f8b6ddfe04945f87197f861992c9529ab4ba5e684a76ca0cd",
+      "tokenPolicy": {
+        "maxTokensPerTurn": 150,
+        "maxTokensByModel": {
+          "deepseek": 150,
+          "mistral": 250,
+          "gptoss": 150,
+          "gemini": 150,
+          "qwen": 150,
+          "haiku": 150,
+          "sonnet": 150,
+          "gptmini": 150
+        },
+        "maxTokensCeiling": 350,
+        "adaptiveTokenStep": 50,
+        "truncationThreshold": 0.95,
+        "truncationWindow": 4,
+        "truncationTrigger": 3,
+        "maxTurnsPerConversation": 50
+      },
+      "models": {
+        "deepseek": {
+          "modelId": "deepseek-flash",
+          "provider": "DeepSeek",
+          "family": "deepseek",
+          "temperature": 0.7,
+          "structuralGuidance": null
+        },
+        "gemini": {
+          "modelId": "gemini-3.8-flash",
+          "provider": "Google",
+          "family": "google",
+          "temperature": 0.7,
+          "structuralGuidance": null
+        },
+        "gptmini": {
+          "modelId": "gpt-5.4-mini",
+          "provider": "OpenAI",
+          "family": "openai",
+          "temperature": null,
+          "structuralGuidance": null
+        },
+        "gptoss": {
+          "modelId": "openai/gpt-oss-120b",
+          "provider": "Groq",
+          "family": "openai",
+          "temperature": 0.7,
+          "structuralGuidance": null
+        },
+        "haiku": {
+          "modelId": "claude-haiku-4-5-20251001",
+          "provider": "Anthropic",
+          "family": "anthropic",
+          "temperature": null,
+          "structuralGuidance": null
+        },
+        "mistral": {
+          "modelId": "mistral-medium-2604",
+          "provider": "Mistral",
+          "family": "mistral",
+          "temperature": 0.7,
+          "structuralGuidance": "Structure: State your core claim or question in the first sentence. Then support it. Your response has a hard token limit — if you front-load the point, nothing essential is lost."
+        },
+        "qwen": {
+          "modelId": "qwen/qwen3.6-27b",
+          "provider": "Groq",
+          "family": "alibaba",
+          "temperature": 0.7,
+          "structuralGuidance": null
+        },
+        "sonnet": {
+          "modelId": "claude-sonnet-5-5",
+          "provider": "Anthropic",
+          "family": "anthropic",
+          "temperature": null,
+          "structuralGuidance": null
+        }
+      }
+    },
+    "presets": {
+      "long": {
+        "turns": 50,
+        "auditEnabled": true,
+        "narratorEnabled": true,
+        "heuristicsEnabled": true,
+        "auditMinTurns": 6,
+        "auditInterval": 10
+      },
+      "medium": {
+        "turns": 30,
+        "auditEnabled": true,
+        "narratorEnabled": true,
+        "heuristicsEnabled": true,
+        "auditMinTurns": 6,
+        "auditInterval": 8
+      },
+      "short": {
+        "turns": 15,
+        "auditEnabled": true,
+        "narratorEnabled": true,
+        "heuristicsEnabled": true,
+        "auditMinTurns": 6,
+        "auditInterval": 6
+      }
+    },
+    "narrator": {
+      "systemPromptHash": "sha256:446fdf2b52ef96de915ed515a3122a2dfc4d9d98b6f157794025ac2de75c1dc7",
+      "defaultOrder": [
+        "gptoss",
+        "deepseek",
+        "gemini",
+        "qwen",
+        "mistral"
+      ]
+    },
+    "policies": {
+      "startOrder": {
+        "sourceHash": "sha256:228d5aca4f3466cce99c44e3bf716a37ef925533b979cd190e9b5cc9c66cbbbe"
+      },
+      "auditSchedule": {
+        "defaults": {
+          "minTurns": 8,
+          "interval": 10
+        },
+        "final": "none",
+        "sourceHash": "sha256:5f94b295a7cd0db4635d81b05645c3f6151ca34c1361f0e5588993d8ce5bc473"
+      }
+    }
+  }
+}

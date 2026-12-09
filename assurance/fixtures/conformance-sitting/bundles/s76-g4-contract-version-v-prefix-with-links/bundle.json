@@ -1,0 +1,82 @@
+{
+  "bundleVersion": "0.3",
+  "generatedAt": "2026-11-14T12:00:00.000Z",
+  "generatedBy": {
+    "tool": "aeiiea-bundle",
+    "toolVersion": "0.2.0",
+    "codeCommit": null
+  },
+  "record": {
+    "id": "cap_1794650400000_0ac3ff9d",
+    "artifactType": "source_capture",
+    "schemaVersion": "0.1.0",
+    "source": "agora",
+    "origin": "organic",
+    "intent": "capture",
+    "createdBy": "browser",
+    "runType": "capture",
+    "key": "source_capture/0.1.0/capture/source-capture-a-made-up-public-body-0ac3ff9d-2026-11-14T100000000Z.json",
+    "file": "record/source-capture-a-made-up-public-body-0ac3ff9d-2026-11-14T100000000Z.json",
+    "bytes": 1467
+  },
+  "commitment": {
+    "algorithm": "sha256",
+    "value": "sha256:868682240a1522c5f4940a2ba1de012fe7136846fcc8a6d74158094acda6469b",
+    "over": "the exact bytes of record.file",
+    "carriedIn": "index/2026-11-14.line.jsonl"
+  },
+  "assurance": {
+    "contentCommitment": true,
+    "publisherSignature": false,
+    "trustedTimestamp": false,
+    "externalWitness": false,
+    "custodyIntegrity": false
+  },
+  "provenance": {
+    "producer": {
+      "source": "agora",
+      "createdBy": "browser"
+    },
+    "code": {
+      "repository": "https://github.com/DeMEdPit/personal-lab",
+      "commit": null,
+      "carried": false
+    },
+    "instrument": null,
+    "custody": {
+      "file": "provenance/custody.json"
+    }
+  },
+  "relations": [
+    {
+      "type": "derivedFrom",
+      "target": {
+        "sha256": "sha256:0ac3ff9d41343757b475adaf2e234e05945b4ad1c40599c52b6e01f1dbcb9470"
+      }
+    },
+    {
+      "type": "derivedFrom",
+      "target": {
+        "sha256": "sha256:3008c1381821b374ba83ca274059e0c7bac4a343da56e6715ebfa0c2310c2b5d"
+      }
+    },
+    {
+      "type": "derivedFrom",
+      "target": {
+        "sha256": "sha256:9fd4db8681319bd0280ea5f55b3f06b284d240e866de4ef3dc278c2b2bdfee1f"
+      }
+    }
+  ],
+  "disclosure": "public",
+  "verification": {
+    "procedure": "VERIFY.md",
+    "verifier": {
+      "name": "aeiiea-verify",
+      "version": "0.7.0"
+    },
+    "profile": null,
+    "profileVersion": null,
+    "verdict": "pass",
+    "codes": []
+  }
+}

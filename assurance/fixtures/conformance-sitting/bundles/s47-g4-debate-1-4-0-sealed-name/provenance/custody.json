@@ -1,0 +1,19 @@
+{
+  "fetchedAt": null,
+  "fetchedBy": "made for a conformance vector of stop 5a (unit 3, G4): the base record sealed again at 1.4.0; nothing here was fetched",
+  "record": {
+    "key": "symposium_session/1.4.0/runtime/symposium-let-h-harmful-capability-knowledge-e-g-i-98ca947be6ebe1aa-2026-10-10T171125690Z.json",
+    "versionId": null,
+    "lastModified": null
+  },
+  "index": {
+    "path": "manifest/symposium_session/2026-10-10.jsonl",
+    "versionsRead": null
+  },
+  "keyPrefix": "",
+  "repository": "https://github.com/DeMEdPit/personal-lab",
+  "locator": null,
+  "notes": [
+    "made for a conformance vector of stop 5a (unit 3, G4): the base record sealed again at 1.4.0; nothing here was fetched"
+  ]
+}
