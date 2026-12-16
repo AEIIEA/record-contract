@@ -1,0 +1,46 @@
+name: A checker disagrees
+description: A checker, ours or yours, gives an answer the case package does not expect.
+title: "Disagreement: <case id>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please never paste a whole `report.json`, a private bundle, a key or a token here: the lines asked for below are enough.
+        A security problem goes privately, as `SECURITY.md` says, not in an issue.
+  - type: input
+    id: release
+    attributes:
+      label: Release and manifest digest
+      description: The release number, and the SHA-256 of its MANIFEST.json from the release's commit message or tag.
+      placeholder: "Release 2, sha256:…"
+    validations:
+      required: true
+  - type: input
+    id: checker
+    attributes:
+      label: Checker, and its version or commit
+      placeholder: "aeiiea-verify 0.7.0, or checkers/rust, or your own"
+    validations:
+      required: true
+  - type: input
+    id: case
+    attributes:
+      label: Case id
+      placeholder: "n01-integrity-file-altered"
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: The runner's expected and got lines
+      description: The lines the runner printed for this case, as printed. Not the whole report.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and toolchain
+      placeholder: "Ubuntu 24.04, Node 22, Python 3.12, OpenSSL 3.0"
+    validations:
+      required: true

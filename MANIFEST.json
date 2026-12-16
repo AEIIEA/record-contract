@@ -1,11 +1,19 @@
 {
-  "release": "1",
+  "release": "2",
   "name": "aeiiea-verify 0.7.0, contract 0.3.0",
-  "note": "Every file of this release with its SHA-256. \"source\" files are byte for byte the file at the source commit of the lab's private repository; \"deploy\" files at its deploy commit; \"release\" files are this repository's own. The private commits are asserted, not yet attested: they are in a private repository and cannot be checked by a reader today.",
+  "note": "Every file of this release with its SHA-256. \"source\" files are byte for byte the file at the source commit of the lab's private repository; \"deploy\" files at its deploy commit; \"release\" files are this repository's own; \"review\" and \"design\" files are byte for byte the file at two more commits of the same private repository, where the checkers are kept, and \"builder\" files at a third, which carries the fix to one test helper of the lab's checker and its test; each label says where a file was kept, not who wrote it. The private commits are asserted, not yet attested: they are in a private repository and cannot be checked by a reader today.",
   "sources": {
     "source": "5220d879f26239caf50affc2f0b02bd7710c094b",
     "deploy": "4e2c0239b973b39d141f38351f90368984a99aa5",
-    "release": "cd86313faddc96a08cbb97ba1b47b5cc8f1bf8af"
+    "release": "6c8aa21652884f36accded65ce18d72c75d24791",
+    "review": "9cb10a38c0b4140266ccb61d61851d145a8e1b0c",
+    "design": "ca7e099187f7d79276e8b8884bfb03f741d71242",
+    "builder": "2292688b8f3699d76b3f471ad8f1eb7c2af334bb"
+  },
+  "previous": {
+    "release": "1",
+    "commit": "df07b69a44b6fdbda4de85d183d316b7e5eae6a6",
+    "manifest": "fab9203d4425a8b5bc7b986c58474bcd752990c7366d5d5f0afe8e1cb64732d3"
   },
   "figures": {
     "cases": 231,
@@ -20,8 +28,16 @@
     "kind.reading": 12,
     "kind.framework": 1,
     "kind.total": 191,
+    "kind.session.madeUp": 0,
+    "kind.capture.madeUp": 30,
+    "kind.reading.madeUp": 6,
+    "kind.framework.madeUp": 0,
+    "kind.session.fail": 107,
+    "kind.capture.fail": 23,
+    "kind.reading.fail": 8,
+    "kind.framework.fail": 1,
     "kind.broken": 8,
-    "tests.public": 40,
+    "tests.public": 41,
     "tests.private": 9,
     "tests.privateList": "`historical`, `history-store`, `history-tool`, `kinds`, `resolve`, `schemas`, `second-kind`, `witness-evidence`, `witness-trust-dates`",
     "map.pinned": "b6071b95",
@@ -30,7 +46,14 @@
     "map.added": 105,
     "package.sha256": "d2149e577e64d17506ef4eee898397b9af62b2a3beb47b529cd4303e01de7194",
     "wasm.sha256": "d288b82f950c552aac5b5245b804aec4401d2cc0f196aeb82f1c962184f9d264",
-    "browser.sha256": "f45c18254284419d2e4eadb53bfe49161bad7c13646335282dcaf3033f705b2b"
+    "browser.sha256": "f45c18254284419d2e4eadb53bfe49161bad7c13646335282dcaf3033f705b2b",
+    "examples.table": "| Case | Expected verdict | Why |\n|---|---|---|\n| `p11-reference-v0.2` | `pass` | every check passes |\n| `n01-integrity-file-altered` | `fail` | `bundle-integrity`: fail (`checksums_mismatch`) |\n| `p12-historical-2026-07-15` | `partial` | `source`, `instrument`, `invariants`: not_checked (`producer_commit_unknown`) |\n| `p11-reference-v0.2#no-map` | `unresolved` | `projection-consistency`: not_checked (`resolution_not_covered`); `source`, `instrument`, `invariants`: unresolved (`archive_coverage_unresolved`) |",
+    "examples.ids": "--case 'p11-reference-v0.2' --case 'n01-integrity-file-altered' --case 'p12-historical-2026-07-15' --case 'p11-reference-v0.2#no-map'",
+    "results.table": "| Checker | Language | Written by | Cases agreeing | Vectors agreeing |\n|---|---|---|---|---|\n| **`aeiiea-verify` 0.7.0** | JavaScript (Node) | the lab (its checker) | 231 of 231 | 217 of 217 |\n| [`chatgpt-python`](checkers/outside/chatgpt-python/) | Python | ChatGPT (OpenAI), outside the lab | 231 of 231 | 217 of 217 |\n| [`kimi-go`](checkers/outside/kimi-go/) | Go | Kimi (Moonshot AI), outside the lab | 231 of 231 | 217 of 217 |\n| [`rust`](checkers/rust/) | Rust | the lab's review session | 231 of 231 | 217 of 217 |\n| [`go`](checkers/go/) | Go | the lab's review session | 231 of 231 | 217 of 217 |\n| [`python`](checkers/python/) | Python | the lab's review session | 231 of 231 | 217 of 217 |",
+    "examples.line": "cases: 4 required, 4 ran, 4 agree; vectors: 3 of 3 agree",
+    "vectors": 217,
+    "verify.total": 167,
+    "verify.private": 165
   },
   "files": [
     {
@@ -40,21 +63,69 @@
       "from": "release"
     },
     {
+      "path": ".github/ISSUE_TEMPLATE/checker-disagreement.yml",
+      "sha256": "3abd3763c333e2bb6d26a26ef09406ae3f4bb151327fcb65d2bb1086204c686f",
+      "bytes": 1511,
+      "from": "release"
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "sha256": "7dd6a558ea1f95dbf0a8466ee282c356cd340afe8a5b44f279b45d93702b8754",
+      "bytes": 987,
+      "from": "release"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "e97910e5d900909d013fcf7928a0ee02db51a065308fec1e4b43381d31f1b291",
+      "bytes": 259,
+      "from": "release"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "2ab9c7673536636a18a510690aaf802c94d33ed061fde9fc309bd44a66f19ace",
+      "bytes": 3544,
+      "from": "release"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "b3c2a64969d4fcfb771387a07a4be8bd30774ebc70821e2aac9895fd2524f72a",
+      "bytes": 802,
+      "from": "release"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "7bd2bb548e95c971e6adeaa2a5ac49a0337c5d9623e9dcb395672c84edfa559f",
+      "bytes": 1092,
+      "from": "release"
+    },
+    {
       "path": "LICENSE.md",
-      "sha256": "8812127c6ae913d65d4791e283bec73375c8e4baeb7a0a044ff7ea6977db637f",
-      "bytes": 1598,
+      "sha256": "d0c8a60731d2e2224b20b85622047f12983203cbb8e781cdaadce813a8392b43",
+      "bytes": 2010,
+      "from": "release"
+    },
+    {
+      "path": "LIMITS.md",
+      "sha256": "cc4916d845476d2f3e6b336f1ac7efde262d1cc66ec627216c90f7d4caa40c49",
+      "bytes": 3633,
       "from": "release"
     },
     {
       "path": "NOTICE",
-      "sha256": "102ce919432c81cfa5bd7570f8c59593e1e195458338a966c4b5c5121a41d910",
-      "bytes": 2874,
+      "sha256": "32c925ce743c85e670451bf41e04d76ddbd376a6c526aff1982330306c1f9ce3",
+      "bytes": 3620,
       "from": "release"
     },
     {
       "path": "README.md",
-      "sha256": "46efdec73ab021fccc2f8039daa4e8ebd5d70497791ca7aef437d995a48a118a",
-      "bytes": 16683,
+      "sha256": "28c2533d397745c0ca62994406f5d2da69753f3cf4c0ae6c5494b442d8b7bc16",
+      "bytes": 26011,
+      "from": "release"
+    },
+    {
+      "path": "RESULTS.json",
+      "sha256": "de7f5e2900df322f54133c9dc8589a71ee0d99baab9290d001b1d349f6f30479",
+      "bytes": 2159,
       "from": "release"
     },
     {
@@ -10046,9 +10117,403 @@
       "from": "source"
     },
     {
+      "path": "check-manifest.sh",
+      "sha256": "a5defedebb613304975b104481e20a8c047feadeffc254ab896c036b23e5aa25",
+      "bytes": 2997,
+      "from": "release",
+      "executable": true
+    },
+    {
       "path": "check.sh",
       "sha256": "1fb2296eabfca4420a1f6585416da59b98abfa1f867bff5d0d63cd26fb80410a",
       "bytes": 3455,
+      "from": "release",
+      "executable": true
+    },
+    {
+      "path": "checkers/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "from": "release"
+    },
+    {
+      "path": "checkers/README.md",
+      "sha256": "75ca10ab044f418d8a637a41ed16b2a7e71a74e1621ef4fc5d238966dbed1aed",
+      "bytes": 2960,
+      "from": "release"
+    },
+    {
+      "path": "checkers/go/README.md",
+      "sha256": "a01c84c20fd21b511b64a342d9768615545cc6dbe4d8729a1512dacad5b34e3f",
+      "bytes": 1265,
+      "from": "release"
+    },
+    {
+      "path": "checkers/go/build.sh",
+      "sha256": "0bbba849392f05c214b7197818bdd158af58895602b7ab2b64ca481e7d11201e",
+      "bytes": 460,
+      "from": "review",
+      "executable": true
+    },
+    {
+      "path": "checkers/go/checker/bundle.go",
+      "sha256": "1cf54820b67ec73c9f29e26e413ee14982263d7b0d90ab423385181b10bb658d",
+      "bytes": 34935,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/checker_test.go",
+      "sha256": "53a56190e6a5b5afaae3ecdbd19252bf60091ad54ccc103739d88bba6504354d",
+      "bytes": 5538,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/coverage.go",
+      "sha256": "608682d0e48b801ae6c0371e4ab179c261739ff1b3470d8f7933911d3e742671",
+      "bytes": 7763,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/go.mod",
+      "sha256": "f653737d28a86c00a1ae2d25df9694cd34b7fe1a1e359d37c36da6606802bc0c",
+      "bytes": 31,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/json.go",
+      "sha256": "af7ca5af756754a983112ed34651e7f73845034df26c7ea59735b0c4536317df",
+      "bytes": 18857,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/kinds.go",
+      "sha256": "15d36d339475821e119553afb8fd9ee0dc9d9365530c79c854e62134506dea81",
+      "bytes": 12458,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/main.go",
+      "sha256": "bb2fef0b691ac0913dd06fcc624e831ad75ef8612039337f407eff025e58ece5",
+      "bytes": 5890,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/profile.go",
+      "sha256": "0465cd067a67868775f8a286ec540922a6449fcc2de8507edceb329aa00317f9",
+      "bytes": 17309,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/18e3b827e66a14605591fc345eb82192544a1bfd06f6c7f10efab140914b1754.json",
+      "sha256": "18e3b827e66a14605591fc345eb82192544a1bfd06f6c7f10efab140914b1754",
+      "bytes": 2622,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/2a00ddfdda009d650d342cdfa15e47d2c434d973aed795bb05326d0a8171dc44.json",
+      "sha256": "2a00ddfdda009d650d342cdfa15e47d2c434d973aed795bb05326d0a8171dc44",
+      "bytes": 1898,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/80aa1deee9b81ff160ade98bfee18ba9d50dc6b6652f00b571732122ff958dec.json",
+      "sha256": "80aa1deee9b81ff160ade98bfee18ba9d50dc6b6652f00b571732122ff958dec",
+      "bytes": 3628,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/96e6ac72f434308c64553055914161ba774d2d1ce09a2345ba5d987fc6ee49a2.json",
+      "sha256": "96e6ac72f434308c64553055914161ba774d2d1ce09a2345ba5d987fc6ee49a2",
+      "bytes": 3530,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/adc721c04d21b2833b0bbf6b3d3674cac15603af5e368ad78e0f4eeb17dbff43.json",
+      "sha256": "adc721c04d21b2833b0bbf6b3d3674cac15603af5e368ad78e0f4eeb17dbff43",
+      "bytes": 3218,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/bad850a6dcb1761726998eaf54889b620bf882cf6eb3a2a3cc5dd19b56df52aa.json",
+      "sha256": "bad850a6dcb1761726998eaf54889b620bf882cf6eb3a2a3cc5dd19b56df52aa",
+      "bytes": 1925,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b.json",
+      "sha256": "bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+      "bytes": 1774,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41.json",
+      "sha256": "bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41",
+      "bytes": 1551,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/published/e933fed8d1f64c24a3d38fc806227a0d040efec0a876e160e235b3ad5e621d86.json",
+      "sha256": "e933fed8d1f64c24a3d38fc806227a0d040efec0a876e160e235b3ad5e621d86",
+      "bytes": 1923,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/schema.go",
+      "sha256": "394bc27adeca843903e2dc84c9098bd20c17bc40f39bfd249172df1a34146179",
+      "bytes": 6632,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/checker/witness.go",
+      "sha256": "6860a8beeaffe22dd70ae9470f2b8ddc50e94ea0098be30cc22db4dbccb9af05",
+      "bytes": 26070,
+      "from": "review"
+    },
+    {
+      "path": "checkers/go/gotool.sh",
+      "sha256": "1aa20dc9eeef94889187f7697f6fb7cd6e53313e8c9ed5f766fcf2ebd9d73959",
+      "bytes": 398,
+      "from": "review",
+      "executable": true
+    },
+    {
+      "path": "checkers/outside/chatgpt-python/README.md",
+      "sha256": "5cfa06d174646eb2c5b275012818ecbf5e751e52917dadcd86a1321551b88c88",
+      "bytes": 865,
+      "from": "release"
+    },
+    {
+      "path": "checkers/outside/chatgpt-python/chatgpt-checker-updated-2026-11-22.py",
+      "sha256": "16bff45f41eb284954bfa4c922f155d7fb2adddf701761503b85b621e8196b66",
+      "bytes": 56283,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/README.md",
+      "sha256": "dc54b07476677e17a765b1171bbbff85a59d44bbee0b28c164a121c4e5a83d7f",
+      "bytes": 937,
+      "from": "release"
+    },
+    {
+      "path": "checkers/outside/kimi-go/bundle.go",
+      "sha256": "3e8c0903795f40847b866be395e6a5070caa58c7a33c2be7c4bdbacec29961da",
+      "bytes": 25578,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/coverage.go",
+      "sha256": "805a6adb3d62c4b199dc5b0f39846971e4239dfa8c880cef15905c136934f0aa",
+      "bytes": 5224,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/filename.go",
+      "sha256": "63b57f2af8adf5c47da1f4c92985746748cc235a94dacbb1dae395e1a8719bc4",
+      "bytes": 1552,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/go.mod",
+      "sha256": "0206af831d8f3a3a61819d0f34e8ccfdf0f4740f157e091e5f16b9477da7f5e4",
+      "bytes": 31,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/json.go",
+      "sha256": "be01a52f5b6ab7d763de1661a9e2e7a560fbd8075c002eebe96d3dfa2edc32b1",
+      "bytes": 12824,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/main.go",
+      "sha256": "db149d440c43ad2dd8f039957d3628b09547a68347a4275bb1ca185ebd5976d4",
+      "bytes": 4442,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/profile.go",
+      "sha256": "29191e6c48d5b4531f9d7a508a39f3c187bd9d4f0065c6b66b3a9018ca094129",
+      "bytes": 12762,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/schema.go",
+      "sha256": "65eca0abba992f6d959334e6be403ebde1043f2f0fe3e0b8639235cfb52c0328",
+      "bytes": 3741,
+      "from": "design"
+    },
+    {
+      "path": "checkers/outside/kimi-go/witness.go",
+      "sha256": "45b17bf5296365ccc3c14962bd1ca57b4b46c3fbcdb805eafe294ac35b9f3018",
+      "bytes": 11923,
+      "from": "design"
+    },
+    {
+      "path": "checkers/python/README.md",
+      "sha256": "c40584e16d5b4f4dc039bba1d623fc381fcea32d5b5eb14998ea098d04da62ea",
+      "bytes": 741,
+      "from": "release"
+    },
+    {
+      "path": "checkers/python/aeiiea_check.py",
+      "sha256": "ee3daa6e8747f47a6d10ffeb6713ad7619554dc60d478607d7c6584d49a89a03",
+      "bytes": 104671,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/Cargo.lock",
+      "sha256": "af5f9cd50a58d3022a8603ea46d70b4a2e1529986bde123c16cf9fd96b4ecbe5",
+      "bytes": 156,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/Cargo.toml",
+      "sha256": "899ee215cfb8033319e396a510a31c3c24e3bcbe4749ba84eb45aefa8d6cdfbb",
+      "bytes": 267,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/README.md",
+      "sha256": "71ec29edf50eb6f6b7c141ae1ddb32cd047230623f2a83084b27c107e994e7bf",
+      "bytes": 1103,
+      "from": "release"
+    },
+    {
+      "path": "checkers/rust/schemas/18e3b827e66a14605591fc345eb82192544a1bfd06f6c7f10efab140914b1754.json",
+      "sha256": "18e3b827e66a14605591fc345eb82192544a1bfd06f6c7f10efab140914b1754",
+      "bytes": 2622,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/2a00ddfdda009d650d342cdfa15e47d2c434d973aed795bb05326d0a8171dc44.json",
+      "sha256": "2a00ddfdda009d650d342cdfa15e47d2c434d973aed795bb05326d0a8171dc44",
+      "bytes": 1898,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/80aa1deee9b81ff160ade98bfee18ba9d50dc6b6652f00b571732122ff958dec.json",
+      "sha256": "80aa1deee9b81ff160ade98bfee18ba9d50dc6b6652f00b571732122ff958dec",
+      "bytes": 3628,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/96e6ac72f434308c64553055914161ba774d2d1ce09a2345ba5d987fc6ee49a2.json",
+      "sha256": "96e6ac72f434308c64553055914161ba774d2d1ce09a2345ba5d987fc6ee49a2",
+      "bytes": 3530,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/adc721c04d21b2833b0bbf6b3d3674cac15603af5e368ad78e0f4eeb17dbff43.json",
+      "sha256": "adc721c04d21b2833b0bbf6b3d3674cac15603af5e368ad78e0f4eeb17dbff43",
+      "bytes": 3218,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/bad850a6dcb1761726998eaf54889b620bf882cf6eb3a2a3cc5dd19b56df52aa.json",
+      "sha256": "bad850a6dcb1761726998eaf54889b620bf882cf6eb3a2a3cc5dd19b56df52aa",
+      "bytes": 1925,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b.json",
+      "sha256": "bcef5b907712bb6ec2879f1440937d4ccf085402ebffc57b016f1b2f9bd5d06b",
+      "bytes": 1774,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41.json",
+      "sha256": "bdb07eb7d51afac028e3571c0d681f846cc504e387ac3b379705025357585e41",
+      "bytes": 1551,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/schemas/e933fed8d1f64c24a3d38fc806227a0d040efec0a876e160e235b3ad5e621d86.json",
+      "sha256": "e933fed8d1f64c24a3d38fc806227a0d040efec0a876e160e235b3ad5e621d86",
+      "bytes": 1923,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/bundle.rs",
+      "sha256": "37eb5eecfba39d8955b47a65a1bc5a9130a7c9225b459835470ada8312027c6e",
+      "bytes": 44812,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/coverage.rs",
+      "sha256": "763f028a4c96165897322ad5b50fc2fe161022ac75a43f32195a830b8e1febac",
+      "bytes": 9816,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/datetime.rs",
+      "sha256": "f344aebc39c1dbffb242b131b75f209794f888b5e8f5792c936354136fea792f",
+      "bytes": 5703,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/filename.rs",
+      "sha256": "03c627862b29a4e816b24df3caa237a8dc5427ffe1065aa12c04888ad0f95c1e",
+      "bytes": 5575,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/json.rs",
+      "sha256": "bce9a5f409020b05772c0deaf1137b8fdb86cfdef4d4e035dc985b1286d6c0d3",
+      "bytes": 23393,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/kinds.rs",
+      "sha256": "46f58c009200cc2c22a42e2b813902144e7a65f630e70c96f2814f51c87e2f61",
+      "bytes": 8033,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/main.rs",
+      "sha256": "6b7aa742bde13e8f626a2b156d26692bc34ac8e6397c89b5e2a7f40dbb60cff9",
+      "bytes": 6654,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/profile.rs",
+      "sha256": "8998a109837d2c198dc45550ee7a8519d10e6a12f71000a0d64ed342508763e2",
+      "bytes": 23013,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/regex.rs",
+      "sha256": "065d5f1871b35e40de08e011ffe9f2a9f4f7f9820c352f62885743b55423eeac",
+      "bytes": 14360,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/schema.rs",
+      "sha256": "c8f05699b4f9f5c507ee119cb1156dbf1340822b17cef9b2451f2516f68475bc",
+      "bytes": 9909,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/sha256.rs",
+      "sha256": "5e61d5b8d2d94710a918be8769a12ef2939addba1438f21d6ccf40d660a3d9ab",
+      "bytes": 3757,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/tests.rs",
+      "sha256": "22c123119a959f6b857e4f7cc46d327531a3349f4d5f35386f6d2c44466f4b7d",
+      "bytes": 20309,
+      "from": "review"
+    },
+    {
+      "path": "checkers/rust/src/witness.rs",
+      "sha256": "c6a1ced81c57717a53e5c633c9f48795c9335ffa931d5cc67005b803d610f971",
+      "bytes": 33145,
+      "from": "review"
+    },
+    {
+      "path": "run-checkers.sh",
+      "sha256": "d1348a10d4be7739cf670bfe58827218f847ffff8fc655bb5e02803fe9b00a19",
+      "bytes": 5692,
       "from": "release",
       "executable": true
     },
@@ -10391,9 +10856,9 @@
     },
     {
       "path": "shared/assurance/test/_chromium.js",
-      "sha256": "9ccba0fbd023e01c4b22095ea2e3610f22bca6bb47be1e46364c3f2bac9b8170",
-      "bytes": 5291,
-      "from": "source"
+      "sha256": "522a24dc7e29fb21e51db9787b68a1e451a59c24f867e78927ae1e288319498d",
+      "bytes": 10200,
+      "from": "builder"
     },
     {
       "path": "shared/assurance/test/_fixture.js",
@@ -10418,6 +10883,12 @@
       "sha256": "295cd1e018c9e2496ef9f14c6c9d4bd37e5f3767e7c55b1c9887fb97c93c6129",
       "bytes": 14781,
       "from": "source"
+    },
+    {
+      "path": "shared/assurance/test/chromium-helper.test.js",
+      "sha256": "98c61d197ff222624f31aa60b2c7cf60528a50a28de6a71b9fecb2dbde002642",
+      "bytes": 4918,
+      "from": "builder"
     },
     {
       "path": "shared/assurance/test/conformance-vectors.test.js",

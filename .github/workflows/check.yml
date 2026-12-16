@@ -1,0 +1,27 @@
+# Runs the release's two checks on every push and pull request: check.sh (the lab's checker, all the
+# cases and its tests) and run-checkers.sh (the five checkers written from the package). Read-only;
+# no secrets; each action pinned to a full commit (its version beside it).
+name: check
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - run: openssl version && python3 --version && node --version && go version && cargo --version
+      - run: sh check.sh
+      - run: sh run-checkers.sh

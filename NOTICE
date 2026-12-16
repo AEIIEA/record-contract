@@ -1,4 +1,4 @@
-AEIIEA record contract, Release 1
+AEIIEA record contract, Release 2
 Copyright 2026 DeMar Pitman (AEIIEA)
 
 The contract's text is licensed under CC BY 4.0, the checker's code under the Apache License 2.0,
@@ -36,11 +36,23 @@ The models, through their providers' paid APIs, each with the exact id the recor
 These names identify where the text came from. No provider sponsors, endorses or is affiliated with
 this repository. Each provider's own terms continue to govern the use of its service.
 
+CODE WRITTEN BY AI MODELS
+
+The five checkers in checkers/ were written by AI models from the published case package:
+  - checkers/outside/chatgpt-python/: ChatGPT (OpenAI), outside the lab
+  - checkers/outside/kimi-go/: Kimi (Moonshot AI), outside the lab
+  - checkers/rust/, checkers/go/, checkers/python/: the lab's review session, Anthropic's Claude,
+    the same model family as the lab's builder
+Each is offered under the Apache License 2.0, to the extent of the rights AEIIEA holds in it. No
+provider sponsors, endorses or is affiliated with this repository.
+
 OTHER PEOPLE'S WORK, UNDER THEIR OWN TERMS
 
   - DigiCert's timestamp responses and certificates, carried unchanged (assurance/witness/,
-    assurance/fixtures/).
-  - The North Carolina General Assembly's publication of G.S. 115C-242, carried unchanged, and its
+    assurance/fixtures/), but one copy of a response with its last byte changed, for a case
+    that must fail.
+  - The North Carolina General Assembly's publication of G.S. 115C-242, carried unchanged, but two
+    copies with their line endings converted, for cases that must fail (s30 and s42); and its
     words where a reading quotes them.
   - The Go modules vendored under shared/assurance/witness/native/go/vendor/ (each with its own
     licence file), the Go distribution's wasm_exec.js, and what is compiled into verify.wasm

@@ -1,0 +1,12 @@
+[package]
+name = "aeiiea-check"
+version = "0.2.0"
+edition = "2021"
+description = "A clean-room checker for the AEIIEA record contract 0.3.0, written from the contract's text alone"
+license = "Apache-2.0"
+
+[dependencies]
+
+[profile.release]
+opt-level = 2
+debug = false

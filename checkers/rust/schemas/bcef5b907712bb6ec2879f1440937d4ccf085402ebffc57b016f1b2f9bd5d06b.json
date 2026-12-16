@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEIIEA record envelope, v0.1",
+  "description": "The seven identity fields every AEIIEA record carries (symposium/docs/corpus/ARTIFACT_CONTRACT.md) and their rules as the harness enforces them at write time: each a non-empty string; schemaVersion a semver triple; artifactType one of the registered types (shared/storage/layout.js); origin one of two classes, fixed by the source where the source is known (symposium/src/server/storage/origin.js). The two reserved optional fields are constrained when present. Everything else in a record is its body and is not constrained here.",
+  "type": "object",
+  "required": ["artifactType", "schemaVersion", "sessionId", "source", "origin", "intent", "createdBy"],
+  "properties": {
+    "artifactType": { "type": "string", "enum": ["symposium_session"] },
+    "schemaVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "sessionId": { "type": "string", "minLength": 1 },
+    "source": { "type": "string", "minLength": 1 },
+    "origin": { "type": "string", "enum": ["synthetic", "organic"] },
+    "intent": { "type": "string", "minLength": 1 },
+    "createdBy": { "type": "string", "minLength": 1 },
+    "accessPolicy": { "type": "string", "enum": ["public", "community", "paid", "private"] },
+    "ownerId": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "source": { "const": "symposium" } }, "required": ["source"] },
+      "then": { "properties": { "origin": { "const": "synthetic" } } }
+    },
+    {
+      "if": { "properties": { "source": { "const": "evaluation_engine" } }, "required": ["source"] },
+      "then": { "properties": { "origin": { "const": "synthetic" } } }
+    }
+  ]
+}

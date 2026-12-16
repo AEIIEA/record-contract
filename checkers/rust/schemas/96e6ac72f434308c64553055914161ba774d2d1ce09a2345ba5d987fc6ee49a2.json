@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEIIEA record envelope, reading 0.1.0",
+  "description": "The identity fields of a reading record, what was read from a capture: figures, passages or an item's state, as the source states them, as many as were read (Atlas/Agora's layer 3; research/atlas-agora/EVIDENCE-TYPES.md §1, on claude/atlas-agora-planning; the design session, 14 Nov, item 4), and their rules: each a non-empty string; artifactType reading; schemaVersion a semver triple; sessionId read_<reading time in ms>_<first 8 hex of the reading's fingerprint>; source one of the kind's own (shared/assurance/kinds.js), and origin the class its source is fixed to; and contractVersion, the written contract's version the record was made under, from the kind's first record (G4; the design session's answer 6, 14 Nov). The two reserved optional fields are constrained when present. Of the body, the kind's own: the record's links, at least one, each `derivedFrom`, to the receipts (source_capture records) it was read from, never straight to an original, so a chain can be followed where the original can't be served; that each target is a receipt is the kind's rule, not checked here. Where in an original a value was read (page and line, table, column and row) is the body's, keyed by the fingerprint of the original it points into, one the record reaches through a receipt it links to; that it does reads two records' bodies, a profile's work, not this schema's or the core's. Its origin is synthetic: what is read is the reader's, not the source's. Whether the record's links are well formed, and whether each target carried is the bytes its link names, is the core's to check (check 8, references), not this schema's. Everything else in a record is its body and is not constrained here.",
+  "type": "object",
+  "required": [
+    "artifactType",
+    "schemaVersion",
+    "sessionId",
+    "source",
+    "origin",
+    "intent",
+    "createdBy",
+    "contractVersion",
+    "relations"
+  ],
+  "properties": {
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "reading"
+      ]
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^read_[0-9]+_[0-9a-f]{8}$"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "atlas"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "synthetic"
+      ]
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "accessPolicy": {
+      "type": "string",
+      "enum": [
+        "public",
+        "community",
+        "paid",
+        "private"
+      ]
+    },
+    "ownerId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "const": "derivedFrom"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "atlas"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "synthetic"
+          }
+        }
+      }
+    }
+  ]
+}

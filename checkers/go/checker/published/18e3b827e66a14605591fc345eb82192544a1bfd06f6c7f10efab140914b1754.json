@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEIIEA record envelope, model_snapshot 0.1.0",
+  "description": "The identity fields of a model_snapshot record, the receipt for one model captured from its publisher at a pinned revision: its files, their fingerprints and its licence (research/atlas-agora/model-snapshots/README.md, \"What a receipt says\", on claude/atlas-agora-planning), and their rules: each a non-empty string; artifactType model_snapshot; schemaVersion a semver triple; sessionId msnap_<capture start in ms>_<first 8 hex of the combined fingerprint>; source one of the kind's own (shared/assurance/kinds.js), and origin the class its source is fixed to; and contractVersion, the written contract's version the record was made under, from the kind's first record (G4; the design session's answer 6, 14 Nov). The two reserved optional fields are constrained when present. Whether the record's links are well formed, and whether each target carried is the bytes its link names, is the core's to check (check 8, references), not this schema's. Everything else in a record is its body and is not constrained here.",
+  "type": "object",
+  "required": [
+    "artifactType",
+    "schemaVersion",
+    "sessionId",
+    "source",
+    "origin",
+    "intent",
+    "createdBy",
+    "contractVersion"
+  ],
+  "properties": {
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "model_snapshot"
+      ]
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^msnap_[0-9]+_[0-9a-f]{8}$"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "agora"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "organic"
+      ]
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contractVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "accessPolicy": {
+      "type": "string",
+      "enum": [
+        "public",
+        "community",
+        "paid",
+        "private"
+      ]
+    },
+    "ownerId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "agora"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "properties": {
+          "origin": {
+            "const": "organic"
+          }
+        }
+      }
+    }
+  ]
+}

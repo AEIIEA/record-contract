@@ -1,0 +1,94 @@
+{
+  "note": "Each checker through the case package's own runner, on this release's files, run by the script that assembled the release. A fresh clone gives the same lines with check.sh and run-checkers.sh. Agreement means each gave the package's expected answer on every case: not proof that it is right on records outside the package.",
+  "package": "d2149e577e64d17506ef4eee898397b9af62b2a3beb47b529cd4303e01de7194",
+  "toolchain": {
+    "node": "22",
+    "go": "1.27.5"
+  },
+  "checkers": [
+    {
+      "name": "aeiiea-verify 0.7.0",
+      "language": "JavaScript (Node)",
+      "author": "the lab (its checker)",
+      "cases": {
+        "required": 231,
+        "ran": 231,
+        "agree": 231
+      },
+      "vectors": {
+        "agree": 217,
+        "total": 217
+      }
+    },
+    {
+      "name": "chatgpt-python",
+      "language": "Python",
+      "author": "ChatGPT (OpenAI), outside the lab",
+      "cases": {
+        "required": 231,
+        "ran": 231,
+        "agree": 231
+      },
+      "vectors": {
+        "agree": 217,
+        "total": 217
+      }
+    },
+    {
+      "name": "kimi-go",
+      "language": "Go",
+      "author": "Kimi (Moonshot AI), outside the lab",
+      "cases": {
+        "required": 231,
+        "ran": 231,
+        "agree": 231
+      },
+      "vectors": {
+        "agree": 217,
+        "total": 217
+      }
+    },
+    {
+      "name": "rust",
+      "language": "Rust",
+      "author": "the lab's review session",
+      "cases": {
+        "required": 231,
+        "ran": 231,
+        "agree": 231
+      },
+      "vectors": {
+        "agree": 217,
+        "total": 217
+      }
+    },
+    {
+      "name": "go",
+      "language": "Go",
+      "author": "the lab's review session",
+      "cases": {
+        "required": 231,
+        "ran": 231,
+        "agree": 231
+      },
+      "vectors": {
+        "agree": 217,
+        "total": 217
+      }
+    },
+    {
+      "name": "python",
+      "language": "Python",
+      "author": "the lab's review session",
+      "cases": {
+        "required": 231,
+        "ran": 231,
+        "agree": 231
+      },
+      "vectors": {
+        "agree": 217,
+        "total": 217
+      }
+    }
+  ]
+}

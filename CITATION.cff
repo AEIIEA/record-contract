@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite a release by its number and the SHA-256 of its MANIFEST.json, which the release's commit message and tag give."
+title: "AEIIEA record contract"
+type: software
+authors:
+  - name: "AEIIEA"
+version: "Release 2"
+repository-code: "https://github.com/AEIIEA/record-contract"
+# As the README's licence table: the contract's text CC BY 4.0; the conformance cases and the session
+# records they carry CC0 1.0, to the extent of the lab's rights; the lab's checker and the five
+# checkers and the repository's own scripts Apache 2.0. Vendored and third-party files keep their own terms. Each licence covers its
+# own part, so no single licence is named here: LICENSE.md says which covers what.
+license-url: "https://github.com/AEIIEA/record-contract/blob/main/LICENSE.md"

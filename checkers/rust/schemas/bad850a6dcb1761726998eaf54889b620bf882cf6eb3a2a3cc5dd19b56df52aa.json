@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEIIEA index line, model_snapshot 0.1.0",
+  "description": "One line of a day's manifest for a model_snapshot record (manifest/model_snapshot/<YYYY-MM-DD>.jsonl, shared/storage/layout.js): when the record was persisted, the seven identity fields as the record carries them, the run type, one of the kind's own (capture), the storage key, the seal over the record's exact bytes (\"sha256:\" and 64 lowercase hex characters), and the producer's summary. The key is reconstructed and compared exactly by the verifier's key check, not constrained here beyond being present.",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "artifactType",
+    "runType",
+    "sessionId",
+    "schemaVersion",
+    "source",
+    "origin",
+    "intent",
+    "createdBy",
+    "key",
+    "sha256"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "artifactType": {
+      "type": "string",
+      "enum": [
+        "model_snapshot"
+      ]
+    },
+    "runType": {
+      "type": "string",
+      "enum": [
+        "capture"
+      ]
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^msnap_[0-9]+_[0-9a-f]{8}$"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "agora"
+      ]
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "organic"
+      ]
+    },
+    "intent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdBy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "summary": {
+      "type": "object"
+    }
+  }
+}

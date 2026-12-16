@@ -1,0 +1,8 @@
+# Build leftovers, if a checker is built in place (run-checkers.sh builds in a temporary folder).
+/checkers/rust/target/
+/checkers/go/.home/
+/checkers/go/.gocache/
+/checkers/go/.gopath/
+/checkers/go/.gomodcache/
+/checkers/go/checker/aeiiea-check
+__pycache__/
